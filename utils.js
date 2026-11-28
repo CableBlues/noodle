@@ -45,6 +45,50 @@ function escapeAttr(str) {
 }
 
 /**
+ * Sicheres HTML-Template: html`<b>${wert}</b>` maskiert jeden eingesetzten Wert
+ * automatisch mit escapeHtml. Ergebnisse von html`` (und html.raw()) gelten als
+ * bereits sicher und werden beim Verschachteln nicht doppelt maskiert.
+ * Arrays werden elementweise eingesetzt, null/undefined/false ergeben ''.
+ *
+ * Wichtig: Werte NIE in Inline-Handler (onclick="...('${x}')") einsetzen –
+ * dort hilft HTML-Maskierung nicht, weil der Browser die Entities vor dem
+ * Ausführen zurückwandelt. Stattdessen data-Attribute + addEventListener nutzen.
+ *
+ * @returns {{__html: string, toString(): string}} Sicheres HTML (innerHTML-tauglich)
+ */
+const SAFE_HTML_MARK = Symbol.for('noodle.safeHtml');
+
+function makeSafeHtml(str) {
+  const s = String(str);
+  return { [SAFE_HTML_MARK]: true, __html: s, toString: () => s, valueOf: () => s };
+}
+
+function isSafeHtml(value) {
+  return !!(value && typeof value === 'object' && value[SAFE_HTML_MARK] === true);
+}
+
+function interpolateHtmlValue(value) {
+  if (value === null || value === undefined || value === false) return '';
+  if (isSafeHtml(value)) return value.__html;
+  if (Array.isArray(value)) return value.map(interpolateHtmlValue).join('');
+  return escapeHtml(value);
+}
+
+function html(strings, ...values) {
+  let out = strings[0];
+  for (let i = 0; i < values.length; i++) {
+    out += interpolateHtmlValue(values[i]) + strings[i + 1];
+  }
+  return makeSafeHtml(out);
+}
+
+/** Markiert vertrauenswürdiges, statisches Markup (z. B. Icons) als sicher. Nie für Benutzerdaten! */
+html.raw = function rawHtml(str) {
+  return makeSafeHtml(str === null || str === undefined ? '' : str);
+};
+html.isSafe = isSafeHtml;
+
+/**
  * Validiert, ob ein Hostname oder eine URL zu einer erlaubten Domain gehört.
  * Verhindert unsichere Substring-Prüfungen wie includes('github.io').
  * @param {string} urlOrHost - URL oder Hostname
@@ -106,6 +150,7 @@ function isValidHttpUrl(url) {
 if (typeof window !== 'undefined') {
   window.escapeHtml = escapeHtml;
   window.escapeAttr = escapeAttr;
+  window.html = html;
   window.sanitizeUrl = sanitizeUrl;
   window.sanitizeIdentifier = sanitizeIdentifier;
   window.isAllowedDomain = isAllowedDomain;
@@ -115,6 +160,7 @@ if (typeof window !== 'undefined') {
 if (typeof globalThis !== 'undefined') {
   globalThis.escapeHtml = escapeHtml;
   globalThis.escapeAttr = escapeAttr;
+  globalThis.html = html;
   globalThis.sanitizeUrl = sanitizeUrl;
   globalThis.sanitizeIdentifier = sanitizeIdentifier;
   globalThis.isAllowedDomain = isAllowedDomain;
