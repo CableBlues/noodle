@@ -157,7 +157,7 @@ function renderRoutinePresetsModalContent() {
           <div class="flex flex-wrap gap-1.5" id="custom-chips-daily">
             ${activeDaily.map((t, idx) => `
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-500/40 text-xs font-semibold">
-                <span>${t}</span>
+                <span>${escapeHtml(t)}</span>
                 <button onclick="removeCustomDefaultChip('daily', ${idx})" class="hover:text-rose-400 cursor-pointer transition p-0.5">
                   <i data-lucide="x" class="w-3 h-3"></i>
                 </button>
@@ -184,7 +184,7 @@ function renderRoutinePresetsModalContent() {
           <div class="flex flex-wrap gap-1.5" id="custom-chips-weekly">
             ${activeWeekly.map((t, idx) => `
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-teal-500/20 text-teal-200 border border-teal-500/40 text-xs font-semibold">
-                <span>${t}</span>
+                <span>${escapeHtml(t)}</span>
                 <button onclick="removeCustomDefaultChip('weekly', ${idx})" class="hover:text-rose-400 cursor-pointer transition p-0.5">
                   <i data-lucide="x" class="w-3 h-3"></i>
                 </button>
@@ -211,7 +211,7 @@ function renderRoutinePresetsModalContent() {
           <div class="flex flex-wrap gap-1.5" id="custom-chips-occasionally">
             ${activeOccasionally.map((t, idx) => `
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-indigo-500/20 text-indigo-200 border border-indigo-500/40 text-xs font-semibold">
-                <span>${t}</span>
+                <span>${escapeHtml(t)}</span>
                 <button onclick="removeCustomDefaultChip('occasionally', ${idx})" class="hover:text-rose-400 cursor-pointer transition p-0.5">
                   <i data-lucide="x" class="w-3 h-3"></i>
                 </button>

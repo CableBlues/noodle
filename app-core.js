@@ -1757,7 +1757,7 @@ function renderMobileQuickAddChips() {
   container.innerHTML = activeOrder.map(([id, iconKey, customTitle]) => {
     const isSel = id === selectedMobileQuickAddCat;
     const title = customTitle || t(id);
-    return `<button type="button" onclick="selectMobileQuickAddCategory('${id}')" class="px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${isSel ? 'bg-purple-600 text-white border border-purple-400 shadow-sm scale-105' : 'bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10'}"><i data-lucide="${iconKey}" class="w-3.5 h-3.5"></i><span>${title}</span></button>`;
+    return `<button type="button" ${safeOnClick('selectMobileQuickAddCategory', [id])} class="px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${isSel ? 'bg-purple-600 text-white border border-purple-400 shadow-sm scale-105' : 'bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10'}"><i data-lucide="${escapeHtml(iconKey)}" class="w-3.5 h-3.5"></i><span>${escapeHtml(title)}</span></button>`;
   }).join('');
   
   if (typeof renderLucideIcons === 'function') renderLucideIcons();

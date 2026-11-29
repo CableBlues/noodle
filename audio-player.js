@@ -446,7 +446,7 @@ function renderMusicPlaylist() {
       <div onclick="playMusicTrack(${idx})" class="p-1.5 px-2 rounded-xl border transition flex items-center justify-between gap-2 cursor-pointer ${isSelected ? 'bg-purple-500/20 border-purple-500/40 text-white' : 'bg-black/30 hover:bg-white/5 border-white/5 text-gray-300'}">
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-[10px] font-mono ${isActive ? 'text-[#00ff66] font-bold' : 'text-gray-500'} w-4 shrink-0">${idx + 1}.</span>
-          <div class="truncate text-xs font-semibold ${isSelected ? 'text-purple-200' : ''}">${track.name}</div>
+          <div class="truncate text-xs font-semibold ${isSelected ? 'text-purple-200' : ''}">${escapeHtml(track.name)}</div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <span class="text-[9px] font-mono text-gray-400">${durStr}</span>
@@ -1279,7 +1279,7 @@ function formatSpotifyEmbedUrl(input) {
   // spotify:playlist:ID or spotify:track:ID or spotify:album:ID
   if (str.startsWith('spotify:')) {
     const parts = str.split(':');
-    if (parts.length >= 3) {
+    if (parts.length >= 3 && /^[a-z]+$/i.test(parts[1]) && /^[a-zA-Z0-9]+$/.test(parts[2])) {
       return `https://open.spotify.com/embed/${parts[1]}/${parts[2]}`;
     }
   }
@@ -1294,7 +1294,7 @@ function formatSpotifyEmbedUrl(input) {
   }
 
   // If already open.spotify.com/embed/...
-  if (cleanUrl.includes('open.spotify.com/embed/')) {
+  if (/^https:\/\/open\.spotify\.com\/embed\/[a-zA-Z0-9\/_-]+$/.test(cleanUrl)) {
     return cleanUrl;
   }
 
@@ -1326,7 +1326,7 @@ function loadSpotifyEmbed(urlOrId) {
   }
 
   container.innerHTML = `
-    <iframe style="border-radius:14px" src="${embedUrl}?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    <iframe style="border-radius:14px" src="${escapeHtml(embedUrl)}?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
   `;
 
   if (typeof AppStorage !== 'undefined') {
@@ -1413,7 +1413,7 @@ function loadYoutubeEmbed(urlOrId) {
 
   container.innerHTML = `
     <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black shadow-lg">
-      <iframe class="w-full h-full" src="${srcUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      <iframe class="w-full h-full" src="${escapeHtml(srcUrl)}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
     </div>
   `;
 

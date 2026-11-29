@@ -775,13 +775,13 @@
     const allPacks = getAllPacks();
     let packsHtml = Object.values(allPacks).map(pack => {
       const isActive = activeLearningSession.packId === pack.id && !activeLearningSession.customTopic;
-      return '<button onclick="LearningHubEngine.selectLearningPack(\'' + pack.id + '\')" class="px-2.5 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ' +
+      return '<button ' + safeOnClick('LearningHubEngine.selectLearningPack', [pack.id]) + ' class="px-2.5 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ' +
         (isActive 
           ? 'bg-purple-500/30 text-white border border-purple-400 shadow-sm' 
           : 'bg-white/5 hover:bg-white/10 text-gray-400 hover:text-gray-200 border border-white/5') +
         '">' +
-        '<span>' + (pack.icon || '📚') + '</span>' +
-        '<span class="truncate max-w-[130px]">' + pack.title.split(',')[0] + '</span>' +
+        '<span>' + escapeHtml(pack.icon || '📚') + '</span>' +
+        '<span class="truncate max-w-[130px]">' + escapeHtml(String(pack.title || '').split(',')[0]) + '</span>' +
         '</button>';
     }).join('');
 
@@ -807,7 +807,7 @@
           '<div>' +
             '<span class="text-xs font-mono font-bold uppercase tracking-wider ' + badgeColor + '">' + badgeEmoji + '</span>' +
             '<h3 class="text-xl font-black text-white font-display mt-1">Lern-Session erfolgreich!</h3>' +
-            '<p class="text-xs text-gray-400 mt-0.5">Thema: <span class="text-purple-300 font-bold">' + (activeLearningSession.customTopic || allPacks[activeLearningSession.packId]?.title) + '</span></p>' +
+            '<p class="text-xs text-gray-400 mt-0.5">Thema: <span class="text-purple-300 font-bold">' + escapeHtml(activeLearningSession.customTopic || allPacks[activeLearningSession.packId]?.title) + '</span></p>' +
           '</div>' +
           '<div class="grid grid-cols-3 gap-2 max-w-md mx-auto pt-1">' +
             '<div class="p-2.5 rounded-2xl bg-white/[0.03] border border-white/10">' +
@@ -854,7 +854,7 @@
           }
 
           return '<button onclick="LearningHubEngine.handleSelectAnswer(' + optIdx + ')" ' + (isAnswered ? 'disabled' : '') + ' class="w-full p-3 rounded-2xl border ' + btnStyle + ' transition-all duration-200 text-left flex items-center gap-2.5 cursor-pointer active:scale-[0.99] text-xs sm:text-sm">' +
-            icon + '<span class="flex-1 leading-snug">' + optText + '</span></button>';
+            icon + '<span class="flex-1 leading-snug">' + escapeHtml(optText) + '</span></button>';
         }).join('');
 
         let explanationHtml = '';
@@ -866,9 +866,9 @@
               '</span>' +
               '<button onclick="LearningHubEngine.speakQuestionAloud()" class="text-gray-400 hover:text-white text-[10px] flex items-center gap-1 cursor-pointer font-normal">🔊 Vorlesen</button>' +
             '</div>' +
-            '<p class="text-gray-200 leading-relaxed text-[11.5px]">' + currentQ.explanation + '</p>' +
-            (currentQ.mnemonic ? '<div class="p-2 bg-black/40 rounded-xl border border-white/10 text-amber-200 text-[11px] font-medium">' + currentQ.mnemonic + '</div>' : '') +
-            (currentQ.pitfall ? '<div class="text-[10.5px] text-gray-400 italic">⚠️ Typischer Fehler: ' + currentQ.pitfall + '</div>' : '') +
+            '<p class="text-gray-200 leading-relaxed text-[11.5px]">' + escapeHtml(currentQ.explanation) + '</p>' +
+            (currentQ.mnemonic ? '<div class="p-2 bg-black/40 rounded-xl border border-white/10 text-amber-200 text-[11px] font-medium">' + escapeHtml(currentQ.mnemonic) + '</div>' : '') +
+            (currentQ.pitfall ? '<div class="text-[10.5px] text-gray-400 italic">⚠️ Typischer Fehler: ' + escapeHtml(currentQ.pitfall) + '</div>' : '') +
           '</div>';
         }
 
@@ -879,7 +879,7 @@
             '<div class="flex items-center justify-between text-xs font-semibold text-gray-400">' +
               '<div class="flex items-center gap-2">' +
                 '<span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-mono font-bold text-[10.5px]">Frage ' + (currentIdx + 1) + ' von ' + totalQ + '</span>' +
-                '<span class="text-white font-bold truncate max-w-[200px] text-xs">' + (activeLearningSession.customTopic || allPacks[activeLearningSession.packId]?.title) + '</span>' +
+                '<span class="text-white font-bold truncate max-w-[200px] text-xs">' + escapeHtml(activeLearningSession.customTopic || allPacks[activeLearningSession.packId]?.title) + '</span>' +
               '</div>' +
               '<div class="flex items-center gap-2">' +
                 '<button onclick="LearningHubEngine.speakQuestionAloud()" class="text-gray-400 hover:text-white p-1 cursor-pointer" title="Frage vorlesen">🔊</button>' +
@@ -895,7 +895,7 @@
           '</div>' +
 
           '<div class="p-4 rounded-3xl bg-gradient-to-br from-[#141420] to-[#0f0e18] border border-white/10 shadow-xl space-y-3">' +
-            '<h3 class="text-xs sm:text-sm font-bold text-white leading-snug">' + currentQ.question + '</h3>' +
+            '<h3 class="text-xs sm:text-sm font-bold text-white leading-snug">' + escapeHtml(currentQ.question) + '</h3>' +
             '<div class="space-y-1.5 pt-0.5">' + optionsHtml + '</div>' +
             explanationHtml +
           '</div>' +
@@ -945,15 +945,15 @@
             '</div>' +
             (isFlashcardFlipped ? (
               '<div class="space-y-2 text-xs leading-relaxed text-gray-100">' +
-                '<p class="font-medium">' + currentQ.explanation + '</p>' +
-                (currentQ.mnemonic ? '<div class="p-2 bg-black/50 rounded-xl border border-amber-500/30 text-amber-200 text-[11px] font-medium">' + currentQ.mnemonic + '</div>' : '') +
+                '<p class="font-medium">' + escapeHtml(currentQ.explanation) + '</p>' +
+                (currentQ.mnemonic ? '<div class="p-2 bg-black/50 rounded-xl border border-amber-500/30 text-amber-200 text-[11px] font-medium">' + escapeHtml(currentQ.mnemonic) + '</div>' : '') +
               '</div>'
             ) : (
-              '<div class="text-sm sm:text-base font-bold text-white leading-relaxed pt-2">' + currentQ.question + '</div>'
+              '<div class="text-sm sm:text-base font-bold text-white leading-relaxed pt-2">' + escapeHtml(currentQ.question) + '</div>'
             )) +
           '</div>' +
           '<div class="pt-3 border-t border-white/5 flex items-center justify-between text-[10px] text-gray-500">' +
-            '<span>' + (allPacks[activeLearningSession.packId]?.title || 'Lernkarten') + '</span>' +
+            '<span>' + escapeHtml(allPacks[activeLearningSession.packId]?.title || 'Lernkarten') + '</span>' +
             '<span>Wiederholungen: ' + (qEntry.reps || 0) + '</span>' +
           '</div>' +
         '</div>' +
@@ -963,15 +963,15 @@
           '<div class="space-y-1.5 animate-fade-in">' +
             '<div class="text-[9px] font-bold uppercase tracking-wider text-gray-400 text-center">Wie gut wusstest du die Antwort?</div>' +
             '<div class="grid grid-cols-3 gap-2">' +
-              '<button onclick="LearningHubEngine.rateQuestionSR(\'' + currentQ.id + '\', \'again\'); LearningHubEngine.nextLearningQuestion();" class="py-2 px-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold transition flex flex-col items-center cursor-pointer shadow-sm">' +
+              '<button ' + safeOnClick('LearningHubEngine.rateQuestionSR;LearningHubEngine.nextLearningQuestion', [[currentQ.id, 'again'], []]) + ' class="py-2 px-1 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold transition flex flex-col items-center cursor-pointer shadow-sm">' +
                 '<span>🔴 Nochmal</span>' +
                 '<span class="text-[9px] opacity-75 font-normal">Box 1 (1 Tag)</span>' +
               '</button>' +
-              '<button onclick="LearningHubEngine.rateQuestionSR(\'' + currentQ.id + '\', \'good\'); LearningHubEngine.nextLearningQuestion();" class="py-2 px-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex flex-col items-center cursor-pointer shadow-sm">' +
+              '<button ' + safeOnClick('LearningHubEngine.rateQuestionSR;LearningHubEngine.nextLearningQuestion', [[currentQ.id, 'good'], []]) + ' class="py-2 px-1 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition flex flex-col items-center cursor-pointer shadow-sm">' +
                 '<span>🟡 Gut</span>' +
                 '<span class="text-[9px] opacity-75 font-normal">+1 Box (' + daysUntilReview + 'T)</span>' +
               '</button>' +
-              '<button onclick="LearningHubEngine.rateQuestionSR(\'' + currentQ.id + '\', \'master\'); LearningHubEngine.nextLearningQuestion();" class="py-2 px-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition flex flex-col items-center cursor-pointer shadow-sm">' +
+              '<button ' + safeOnClick('LearningHubEngine.rateQuestionSR;LearningHubEngine.nextLearningQuestion', [[currentQ.id, 'master'], []]) + ' class="py-2 px-1 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition flex flex-col items-center cursor-pointer shadow-sm">' +
                 '<span>🟢 Gemastert</span>' +
                 '<span class="text-[9px] opacity-75 font-normal">Box 5 (30 Tage)</span>' +
               '</button>' +
@@ -1028,12 +1028,12 @@
           '<div class="text-xs font-bold text-gray-300">📚 Verfügbare Decks (' + Object.keys(allPacks).length + ')</div>' +
           '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[220px] overflow-y-auto pr-1">' +
             Object.values(allPacks).map(pack => `
-              <div onclick="LearningHubEngine.selectLearningPack('${pack.id}'); LearningHubEngine.switchLearningMode('quiz');" class="p-2.5 rounded-2xl border ${activeLearningSession.packId === pack.id ? 'border-purple-500/60 bg-purple-950/20' : 'border-white/5 bg-white/[0.02] hover:border-purple-500/30'} transition cursor-pointer flex flex-col justify-between gap-1 group">
+              <div ${safeOnClick('LearningHubEngine.selectLearningPack;LearningHubEngine.switchLearningMode', [[pack.id], ['quiz']])} class="p-2.5 rounded-2xl border ${activeLearningSession.packId === pack.id ? 'border-purple-500/60 bg-purple-950/20' : 'border-white/5 bg-white/[0.02] hover:border-purple-500/30'} transition cursor-pointer flex flex-col justify-between gap-1 group">
                 <div class="flex items-start justify-between gap-1">
-                  <div class="font-bold text-xs text-white group-hover:text-purple-300 truncate">${pack.icon || '📚'} ${pack.title}</div>
-                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-gray-400 shrink-0 font-mono">${pack.questions.length} Karten</span>
+                  <div class="font-bold text-xs text-white group-hover:text-purple-300 truncate">${escapeHtml(pack.icon || '📚')} ${escapeHtml(pack.title)}</div>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-gray-400 shrink-0 font-mono">${(pack.questions || []).length} Karten</span>
                 </div>
-                <div class="text-[10px] text-gray-400 line-clamp-1">${pack.desc || ''}</div>
+                <div class="text-[10px] text-gray-400 line-clamp-1">${escapeHtml(pack.desc || '')}</div>
               </div>
             `).join('') +
           '</div>' +

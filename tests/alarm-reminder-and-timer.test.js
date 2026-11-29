@@ -7,6 +7,7 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import '../utils.js'; // stellt escapeHtml/html/safeOnClick bereit (in der App immer geladen)
 
 describe('Alarm-, Reminder- und Timer-Engine (app-alarm.js)', () => {
   beforeEach(async () => {

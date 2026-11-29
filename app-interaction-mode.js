@@ -427,7 +427,7 @@
             </div>
             <span class="text-[9px] font-mono px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300">Live</span>
           </div>
-          <p class="text-[11px] text-gray-300 leading-snug">${summaryText}</p>
+          <p class="text-[11px] text-gray-300 leading-snug">${escapeHtml(summaryText)}</p>
           <div class="text-[9.5px] text-gray-400 font-medium pt-0.5 flex items-center gap-1">
             <span>Klick zum Wiederherstellen</span>
           </div>

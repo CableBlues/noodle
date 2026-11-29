@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 // Load config, storage, state, translations, and feature bridge
 import '../config.js';
+import '../utils.js'; // stellt escapeHtml/html/safeOnClick bereit (in der App immer geladen)
 import '../storage.js';
 import '../state.js';
 import '../data-translations.js';

@@ -918,7 +918,7 @@ function printReport() {
           </style>
         </head>
         <body>
-          <pre>${text}</pre>
+          <pre>${escapeHtml(text)}</pre>
         </body>
       </html>
     `);
@@ -980,8 +980,8 @@ function renderZenSubtasks(taskText) {
     const color = STEP_TASK_COLORS[idx % STEP_TASK_COLORS.length];
     return `
       <label class="flex items-start gap-2 p-1.5 rounded-lg hover:bg-white/5 cursor-pointer text-xs transition ${isChecked ? 'line-through text-gray-500 opacity-60' : color.text}">
-        <input type="checkbox" onchange="toggleZenStepCheck('${taskText.replace(/'/g, "\\'")}', ${idx})" ${isChecked ? 'checked' : ''} class="w-3.5 h-3.5 mt-0.5 rounded bg-black/60 border-white/20 cursor-pointer" style="accent-color: ${color.hex};" />
-        <span class="leading-tight font-medium">${step}</span>
+        <input type="checkbox" ${safeOn('change', 'toggleZenStepCheck', [taskText, idx])} ${isChecked ? 'checked' : ''} class="w-3.5 h-3.5 mt-0.5 rounded bg-black/60 border-white/20 cursor-pointer" style="accent-color: ${color.hex};" />
+        <span class="leading-tight font-medium">${escapeHtml(step)}</span>
       </label>
     `;
   }).join('');

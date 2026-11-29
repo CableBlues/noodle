@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import '../utils.js'; // stellt escapeHtml/html/safeOnClick bereit (in der App immer geladen)
 import '../app-interaction-mode.js';
 
 describe('Multi-Window Studio & Window Management Controls', () => {

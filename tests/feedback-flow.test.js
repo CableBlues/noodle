@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import fs from 'fs';
 import path from 'path';
+import '../utils.js'; // stellt escapeHtml/html/safeOnClick bereit (in der App immer geladen)
 
 describe('Feedback Module & Email Dispatch Verification', () => {
   beforeEach(() => {

@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import fs from 'fs';
 import path from 'path';
+import '../utils.js'; // stellt escapeHtml/html/safeOnClick bereit (in der App immer geladen)
 
 describe('Learning Hub & Spaced Repetition Flashcards Suite', () => {
   beforeEach(() => {

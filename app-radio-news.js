@@ -3336,7 +3336,7 @@
         : '<span class="px-1.5 py-0.5 rounded text-[8.5px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">📍 Lokal</span>';
       
       const transBadge = isTranslated
-        ? `<span class="px-1.5 py-0.5 rounded text-[8px] font-mono bg-purple-500/20 text-purple-300 border border-purple-400/30" title="Automatisch übersetzt">${(item.originLang || '').toUpperCase()} → ${currentNewsLang.toUpperCase()}</span>`
+        ? `<span class="px-1.5 py-0.5 rounded text-[8px] font-mono bg-purple-500/20 text-purple-300 border border-purple-400/30" title="Automatisch übersetzt">${escapeFn((item.originLang || '').toUpperCase())} → ${escapeFn(String(currentNewsLang).toUpperCase())}</span>`
         : '';
 
       const safeTitle = typeof escapeHtml === 'function' ? escapeHtml(item.title) : String(item.title || '');

@@ -207,15 +207,14 @@
     if (!links || links.length === 0) return '';
 
     const badges = links.map(link => {
-      const safeData = JSON.stringify(link.data || {}).replace(/"/g, '&quot;');
       return `
         <button 
-          onclick="executeToolLink('${link.type}', ${safeData}, '${colId}', ${index}, event)"
+          ${safeOnClick('executeToolLink', [link.type, link.data || {}, colId, index, '$event'])}
           class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[9.5px] font-bold transition-all duration-150 cursor-pointer shadow-xs hover:scale-105 active:scale-95 shrink-0 ${link.color}"
           title="${tr({ de: 'Klicken zum Öffnen / Starten dieses verknüpften Tools', en: 'Click to open or trigger this linked tool' })}"
         >
           <i data-lucide="${link.icon}" class="w-2.5 h-2.5"></i>
-          <span>${link.label}</span>
+          <span>${escapeHtml(link.label)}</span>
         </button>
       `;
     }).join('');
