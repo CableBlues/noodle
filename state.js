@@ -1851,7 +1851,7 @@ function openUndoHistoryModal() {
           </div>
           <div class="min-w-0">
             <div class="text-xs font-bold ${isLatest ? 'text-cyan-200' : 'text-gray-100'} group-hover:text-white truncate flex items-center gap-1.5">
-              <span>${label}</span>
+              <span>${(typeof escapeHtml === 'function') ? escapeHtml(label) : String(label).replace(/[&<>"'`]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;', '`': '&#96;' }[c]))}</span>
               ${isLatest ? '<span class="text-[9px] px-1.5 py-0.2 rounded-full bg-cyan-400/20 text-cyan-300 font-mono font-normal">Zuletzt</span>' : ''}
             </div>
             <div class="text-[10px] text-gray-400 mt-0.5">

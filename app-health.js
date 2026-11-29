@@ -423,7 +423,7 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="text-xs font-bold text-white">${profile.age} ${tr({ de: 'Jahre', en: 'years', fr: 'ans', it: 'anni', es: 'años', el: 'χρόνων' })}</span>
+              <span class="text-xs font-bold text-white">${escapeHtml(profile.age)} ${tr({ de: 'Jahre', en: 'years', fr: 'ans', it: 'anni', es: 'años', el: 'χρόνων' })}</span>
               <span class="text-[10px] text-gray-400">•</span>
               <span class="text-[10px] font-semibold text-rose-200 capitalize">${profile.gender === 'female' ? tr({ de: 'Weiblich', en: 'Female', fr: 'Femme', it: 'Femmina', es: 'Femenino', el: 'Γυναίκα' }) : profile.gender === 'male' ? tr({ de: 'Männlich', en: 'Male', fr: 'Homme', it: 'Maschio', es: 'Masculino', el: 'Άνδρας' }) : tr({ de: 'Divers', en: 'Diverse', fr: 'Neutre', it: 'Altro', es: 'Diverso', el: 'Άλλο' })}</span>
             </div>
@@ -479,7 +479,7 @@
                     <div class="flex items-center gap-2 text-[9px] text-gray-500 font-mono mt-1">
                       <span>${c.officialBody}</span>
                       <span>•</span>
-                      <span>${c.lastDone ? `${tr({de:'Zuletzt',en:'Last',fr:'Dernier',it:'Ultimo',es:'Último',el:'Τελευταία'})}: ${c.lastDone}` : tr({de:'Noch nicht erfasst',en:'Not recorded yet',fr:'Pas encore enregistré',it:'Non ancora registrato',es:'Aún no registrado',el:'Δεν έχει καταγραφεί'})}</span>
+                      <span>${c.lastDone ? `${tr({de:'Zuletzt',en:'Last',fr:'Dernier',it:'Ultimo',es:'Último',el:'Τελευταία'})}: ${escapeHtml(c.lastDone)}` : tr({de:'Noch nicht erfasst',en:'Not recorded yet',fr:'Pas encore enregistré',it:'Non ancora registrato',es:'Aún no registrado',el:'Δεν έχει καταγραφεί'})}</span>
                     </div>
                   </div>
                 </div>
@@ -510,15 +510,15 @@
               ${profile.medications.map(m => `
                 <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
-                    <button onclick="HealthEngine.toggleMedication('${m.id}')" class="w-5 h-5 rounded-lg border flex items-center justify-center cursor-pointer transition ${m.takenToday ? 'bg-emerald-500 border-emerald-400 text-white' : 'border-white/20 bg-black/40 text-transparent'}">
+                    <button ${safeOnClick('HealthEngine.toggleMedication', [m.id])} class="w-5 h-5 rounded-lg border flex items-center justify-center cursor-pointer transition ${m.takenToday ? 'bg-emerald-500 border-emerald-400 text-white' : 'border-white/20 bg-black/40 text-transparent'}">
                       <i data-lucide="check" class="w-3 h-3"></i>
                     </button>
                     <div>
-                      <span class="font-bold text-xs ${m.takenToday ? 'line-through text-gray-400' : 'text-white'}">${m.name}</span>
-                      <span class="text-[9.5px] text-gray-400 font-mono ml-1">(${m.dose})</span>
+                      <span class="font-bold text-xs ${m.takenToday ? 'line-through text-gray-400' : 'text-white'}">${escapeHtml(m.name)}</span>
+                      <span class="text-[9.5px] text-gray-400 font-mono ml-1">(${escapeHtml(m.dose)})</span>
                     </div>
                   </div>
-                  <button onclick="HealthEngine.deleteMedication('${m.id}')" class="text-gray-500 hover:text-rose-400 p-1 cursor-pointer">✕</button>
+                  <button ${safeOnClick('HealthEngine.deleteMedication', [m.id])} class="text-gray-500 hover:text-rose-400 p-1 cursor-pointer">✕</button>
                 </div>
               `).join('')}
             </div>
@@ -548,10 +548,10 @@
               ${profile.doctorQuestions.map(q => `
                 <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-2">
                   <div class="flex items-start gap-2 min-w-0">
-                    <span class="px-1.5 py-0.2 rounded bg-teal-500/20 text-teal-300 border border-teal-500/30 text-[9px] font-mono font-bold mt-0.5">${q.doctor}</span>
-                    <span class="text-xs text-gray-200">${q.question}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-teal-500/20 text-teal-300 border border-teal-500/30 text-[9px] font-mono font-bold mt-0.5">${escapeHtml(q.doctor)}</span>
+                    <span class="text-xs text-gray-200">${escapeHtml(q.question)}</span>
                   </div>
-                  <button onclick="HealthEngine.deleteDoctorQuestion('${q.id}')" class="text-gray-500 hover:text-rose-400 p-1 cursor-pointer">✕</button>
+                  <button ${safeOnClick('HealthEngine.deleteDoctorQuestion', [q.id])} class="text-gray-500 hover:text-rose-400 p-1 cursor-pointer">✕</button>
                 </div>
               `).join('')}
             </div>
@@ -596,7 +596,7 @@
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="text-[10px] text-gray-400 block mb-0.5">Alter:</label>
-                <input type="number" id="health-prof-age" value="${profile.age}" min="18" max="100" class="w-full bg-black/50 border border-white/10 rounded-xl px-2.5 py-1 text-xs text-white">
+                <input type="number" id="health-prof-age" value="${escapeHtml(profile.age)}" min="18" max="100" class="w-full bg-black/50 border border-white/10 rounded-xl px-2.5 py-1 text-xs text-white">
               </div>
               <div>
                 <label class="text-[10px] text-gray-400 block mb-0.5">Geschlecht:</label>

@@ -531,7 +531,6 @@ function flipWhatNowDilemma() {
   setTimeout(() => {
     const winner = Math.random() < 0.5 ? optA : optB;
     const loser = (winner === optA) ? optB : optA;
-    const safeWinner = winner.replace(/'/g, "\\'");
 
     resBox.innerHTML = `
       <div class="space-y-2.5 text-center">
@@ -540,7 +539,7 @@ function flipWhatNowDilemma() {
         <p class="text-[11px] text-gray-300 italic px-2 leading-relaxed">
           Spürst du Erleichterung? Dann starte sofort! Fühlt es sich falsch an? Dann nimm dein echtes Ziel: <strong>${escapeHtml(loser)}</strong>.
         </p>
-        <button onclick="startZenWithTask('${safeWinner}', 'todo')" class="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
+        <button ${safeOnClick('startZenWithTask', [winner, 'todo'])} class="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
           <i data-lucide="play" class="w-3.5 h-3.5 fill-black"></i>
           <span>Mit "${escapeHtml(winner)}" im Fokus starten ➔</span>
         </button>
@@ -797,7 +796,6 @@ function pickRandomTask() {
     firstStep = (typeof cleanStepText === 'function') ? cleanStepText(steps[0]) : steps[0];
   }
 
-  const safeTask = chosen.task.replace(/'/g, "\\'");
   const catLabel = typeof t === 'function' ? t(chosen.cat) : chosen.cat;
 
   let stepsListHtml = '';
@@ -813,8 +811,8 @@ function pickRandomTask() {
             const isDone = completedIndices.includes(sIdx);
             const clText = (typeof cleanStepText === 'function') ? cleanStepText(st) : st;
             return `
-              <div onclick="if(typeof toggleCustomStepCheck==='function'){toggleCustomStepCheck('${safeTask}', ${sIdx}, event); pickRandomTask();}" class="flex items-center gap-2 p-1.5 rounded-lg bg-black/40 hover:bg-white/5 border border-white/5 transition cursor-pointer text-left">
-                <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); if(typeof toggleCustomStepCheck==='function'){toggleCustomStepCheck('${safeTask}', ${sIdx}, event); pickRandomTask();}" class="w-3.5 h-3.5 accent-amber-400 rounded cursor-pointer shrink-0" />
+              <div ${safeOnClick('toggleCustomStepCheck;pickRandomTask', [[chosen.task, sIdx, '$event'], []])} class="flex items-center gap-2 p-1.5 rounded-lg bg-black/40 hover:bg-white/5 border border-white/5 transition cursor-pointer text-left">
+                <input type="checkbox" ${isDone ? 'checked' : ''} ${safeOnClick('toggleCustomStepCheck;pickRandomTask', [[chosen.task, sIdx, '$event'], []], { stop: true })} class="w-3.5 h-3.5 accent-amber-400 rounded cursor-pointer shrink-0" />
                 <span class="text-[11px] leading-snug break-words ${isDone ? 'line-through text-emerald-400 opacity-60' : 'text-gray-200'}">${escapeHtml(clText)}</span>
               </div>
             `;
@@ -900,7 +898,7 @@ function pickRandomTask() {
 
       <!-- Footer-Aktionen: Erledigen & Info -->
       <div class="flex items-center justify-between gap-2 text-[10.5px] px-0.5 pt-0.5">
-        <button onclick="completeWhatNowTask('${chosen.cat}', ${chosen.idx})" class="py-1 px-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/25 font-semibold transition flex items-center gap-1 cursor-pointer active:scale-95">
+        <button ${safeOnClick('completeWhatNowTask', [chosen.cat, chosen.idx])} class="py-1 px-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/25 font-semibold transition flex items-center gap-1 cursor-pointer active:scale-95">
           <i data-lucide="check" class="w-3 h-3 text-emerald-400"></i>
           <span>Schon erledigt? Abhaken</span>
         </button>

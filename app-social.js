@@ -584,7 +584,6 @@
                 const safeTitle = typeof escapeHtml === 'function' ? escapeHtml(item.title) : String(item.title || '');
                 const safeUrl = typeof sanitizeUrl === 'function' ? sanitizeUrl(item.url) : String(item.url || '#');
                 const safeUrlAttr = typeof escapeAttr === 'function' ? escapeAttr(safeUrl) : safeUrl;
-                const safeId = typeof sanitizeIdentifier === 'function' ? sanitizeIdentifier(item.id, 'insp') : String(item.id || '').replace(/[^a-zA-Z0-9_-]/g, '');
                 const safePlatform = typeof escapeHtml === 'function' ? escapeHtml(item.platform || '') : String(item.platform || '');
                 return `
                 <div class="p-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/8 hover:border-pink-500/30 transition flex items-center justify-between gap-2 group">
@@ -597,7 +596,7 @@
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
                     <a href="${safeUrlAttr}" target="_blank" rel="noopener noreferrer" class="p-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 text-xs cursor-pointer" title="Öffnen">↗</a>
-                    <button onclick="SocialHubEngine.deleteInspiration('${safeId}')" class="p-1 rounded-lg hover:bg-rose-500/20 text-gray-500 hover:text-rose-400 text-xs cursor-pointer" title="Löschen">✕</button>
+                    <button ${safeOnClick('SocialHubEngine.deleteInspiration', [item.id])} class="p-1 rounded-lg hover:bg-rose-500/20 text-gray-500 hover:text-rose-400 text-xs cursor-pointer" title="Löschen">✕</button>
                   </div>
                 </div>
               `;}).join('')}
