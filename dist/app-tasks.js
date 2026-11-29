@@ -1751,8 +1751,8 @@ function renderApp() {
       <div class="flex items-center justify-between gap-1 mb-1 pb-1 border-b border-white/[0.04]">
         <div class="flex items-center gap-1.5 select-none min-w-0 flex-1 cursor-grab active:cursor-grabbing" title="${tr({ de: 'Spalte durch Ziehen neu anordnen', en: 'Drag to reorder column', fr: 'Glisser pour réorganiser la colonne', it: 'Trascina per riordinare la colonna', es: 'Arrastrar para reordenar columna', el: 'Σύρετε για αναδιάταξη στήλης' })}">
           ${columnIconHTML}
-          <h2 class="${theme.color} hover:brightness-125 font-bold font-display text-[10.5px] 2xl:text-xs tracking-tight uppercase transition whitespace-nowrap overflow-hidden text-ellipsis min-w-0" title="${catName}">
-            ${catName}
+          <h2 class="${theme.color} hover:brightness-125 font-bold font-display text-[10.5px] 2xl:text-xs tracking-tight uppercase transition whitespace-nowrap overflow-hidden text-ellipsis min-w-0" title="${escapeHtml(catName)}">
+            ${escapeHtml(catName)}
           </h2>
         </div>
         <div class="flex items-center gap-1 shrink-0">
@@ -2056,7 +2056,7 @@ function renderApp() {
         ]));
         const pair = hoverPairs[(index + id.charCodeAt(0)) % hoverPairs.length];
         const recurrenceBadge = (taskObj.recurrence && taskObj.recurrence !== 'none')
-          ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0 ml-auto mr-1">🔁 ${t('recurrence_' + taskObj.recurrence) || taskObj.recurrence}</span>`
+          ? `<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0 ml-auto mr-1">🔁 ${escapeHtml(t('recurrence_' + taskObj.recurrence) || taskObj.recurrence)}</span>`
           : '';
         const editTooltip = tr({ de: 'Klicken zum Bearbeiten', en: 'Click to edit', fr: 'Cliquer pour modifier', it: 'Clicca per modificare', es: 'Clic para editar', el: 'Κλικ για επεξεργασία' });
         const completeTooltip = tr({ de: 'Klicke zum Erledigt-Markieren ✔️', en: 'Click to mark as completed ✔️', fr: 'Cliquer pour marquer comme terminé ✔️', it: 'Clicca per segnare come completato ✔️', es: 'Clic para marcar como completada ✔️', el: 'Κλικ για σήμανση ως ολοκληρωμένο ✔️' });
@@ -2206,7 +2206,7 @@ function renderMobileCategoryTabs() {
     return `
       <button onclick="setMobileCategory('${id}')" class="mobile-tab-btn ${isActive ? 'mobile-tab-active' : ''}" data-cat="${id}">
         <i data-lucide="${iconKey}" class="w-3.5 h-3.5"></i>
-        <span>${shortLabel}</span>
+        <span>${escapeHtml(shortLabel)}</span>
         <span class="px-1.5 py-0.2 rounded-full text-[9px] font-mono font-bold ${isActive ? 'bg-white/25 text-white' : 'bg-white/10 text-gray-400'}">${count}</span>
       </button>
     `;
@@ -2406,7 +2406,7 @@ function renderMobileListsSheet() {
           </div>
           <div class="min-w-0">
             <div class="text-xs font-bold ${isActive ? 'text-white' : 'text-gray-200'} truncate flex items-center gap-1.5">
-              <span>${shortTitle}</span>
+              <span>${escapeHtml(shortTitle)}</span>
               ${isActive ? '<span class="text-[8.5px] px-1.5 py-0.2 rounded-full bg-purple-500/30 text-purple-200 border border-purple-400/40 font-mono font-bold">Aktiv</span>' : ''}
             </div>
             <div class="text-[10.5px] text-gray-400 truncate mt-0.5">

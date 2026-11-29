@@ -1332,6 +1332,78 @@ const CollabEngine = (function() {
     if (text) sendMessage(text);
   }
 
+  // --------------------------------------------------------------------------
+  // Sichere HTML-Helfer (XSS-Schutz für Präsenz- und Chat-Daten aus dem Sync)
+  // --------------------------------------------------------------------------
+  const SAFE_HTML_MARK = Symbol.for('noodle.safeHtml');
+
+  // Nutzt html`` aus utils.js; eigener Fallback, falls utils.js (noch) nicht geladen ist.
+  function html(strings, ...values) {
+    const globalHtml = (typeof window !== 'undefined' && typeof window.html === 'function') ? window.html : null;
+    if (globalHtml && globalHtml !== html) return globalHtml(strings, ...values);
+    const interpolate = (v) => {
+      if (v === null || v === undefined || v === false) return '';
+      if (v && typeof v === 'object' && v[SAFE_HTML_MARK] === true) return v.__html;
+      if (Array.isArray(v)) return v.map(interpolate).join('');
+      return escapeHtml(v);
+    };
+    let out = strings[0];
+    for (let i = 0; i < values.length; i++) out += interpolate(values[i]) + strings[i + 1];
+    return { [SAFE_HTML_MARK]: true, __html: out, toString: () => out, valueOf: () => out };
+  }
+
+  // Farben kommen per Presence/Chat von anderen Geräten: nur bekannte Farbschemata zulassen.
+  function resolveAvatarColor(color) {
+    if (color && typeof color === 'object') {
+      const known = AVATAR_COLORS.find(c => c.bg === color.bg);
+      if (known) return known;
+    }
+    return AVATAR_COLORS[0];
+  }
+
+  // Erlaubt nur blob:- und https://-Adressen für Sprachnachrichten.
+  function isSafeAudioUrl(url) {
+    if (typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    if (!trimmed || trimmed !== url || /[\x00-\x20\x7f"'<>`\\]/.test(trimmed)) return false;
+    if (/^blob:/i.test(trimmed)) return true;
+    if (!/^https:\/\//i.test(trimmed)) return false;
+    try {
+      return new URL(trimmed).protocol === 'https:';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Eigene Aufnahmen werden als data:audio/...;base64 verschickt. Diese werden streng geprüft
+  // und lokal in eine blob:-Adresse umgewandelt, damit im DOM nur blob:/https: landet.
+  const voiceBlobUrlCache = new Map(); // dataUrl -> blob:-URL
+  const DATA_AUDIO_RE = /^data:(audio\/[a-z0-9.+-]+)(?:;codecs=[a-z0-9.,+-]+)?;base64,([a-z0-9+/]+={0,2})$/i;
+
+  function dataAudioUrlToBlobUrl(dataUrl) {
+    if (voiceBlobUrlCache.has(dataUrl)) return voiceBlobUrlCache.get(dataUrl);
+    const match = DATA_AUDIO_RE.exec(dataUrl);
+    if (!match) return null;
+    if (typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function' || typeof atob !== 'function') return null;
+    try {
+      const binary = atob(match[2]);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const blobUrl = URL.createObjectURL(new Blob([bytes], { type: match[1].toLowerCase() }));
+      if (!isSafeAudioUrl(blobUrl)) return null;
+      voiceBlobUrlCache.set(dataUrl, blobUrl);
+      return blobUrl;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function getSafeVoiceAudioUrl(url) {
+    if (isSafeAudioUrl(url)) return url;
+    if (typeof url === 'string' && url.startsWith('data:')) return dataAudioUrlToBlobUrl(url);
+    return null;
+  }
+
   // ==========================================================================
   // UI RENDERING & INTERACTION
   // ==========================================================================
@@ -1352,34 +1424,36 @@ const CollabEngine = (function() {
     if (!container) return;
 
     const members = Array.from(activeMembers.values()).slice(0, 5);
-    let html = '';
 
-    members.forEach((m, idx) => {
-      const col = m.color || AVATAR_COLORS[0];
+    const avatarParts = members.map((m, idx) => {
+      const col = resolveAvatarColor(m.color);
       const zIndex = 10 - idx;
       const isCurrentlyTalking = !!m.isSpeaking;
       const speakingAura = isCurrentlyTalking ? 'ring-2 ring-emerald-400 shadow-[0_0_12px_#10b981] animate-pulse scale-110' : '';
+      const name = typeof m.name === 'string' ? m.name : String(m.name ?? 'Teammate');
+      const avatarText = m.avatar || name.slice(0, 2);
+      const titleText = `${name} (${m.isSelf ? 'Du' : 'Online'}${isCurrentlyTalking ? ' • 🎙️ Spricht gerade' : ''})`;
 
-      html += `
-        <div class="relative -ml-1.5 first:ml-0 rounded-full border-2 border-[#12121a] shadow-sm cursor-pointer group transition-transform" style="z-index: ${zIndex};" title="${m.name} (${m.isSelf ? 'Du' : 'Online'}${isCurrentlyTalking ? ' • 🎙️ Spricht gerade' : ''})">
+      return html`
+        <div class="relative -ml-1.5 first:ml-0 rounded-full border-2 border-[#12121a] shadow-sm cursor-pointer group transition-transform" style="z-index: ${zIndex};" title="${titleText}">
           <div class="w-6.5 h-6.5 rounded-full bg-gradient-to-tr ${col.bg} flex items-center justify-center text-[9px] font-black text-white uppercase select-none ${speakingAura}">
-            ${m.avatar || m.name.slice(0, 2)}
+            ${avatarText}
           </div>
           <span class="absolute bottom-0 right-0 w-2 h-2 rounded-full ${isCurrentlyTalking ? 'bg-emerald-300 animate-ping' : 'bg-emerald-400'} border border-black"></span>
         </div>
       `;
     });
 
-    if (activeMembers.size > 5) {
-      html += `
+    const moreBadge = activeMembers.size > 5 ? html`
         <div class="relative -ml-1.5 rounded-full border-2 border-[#12121a] bg-zinc-800 w-6.5 h-6.5 flex items-center justify-center text-[9px] font-bold text-gray-300 shadow-sm" style="z-index: 5;">
           +${activeMembers.size - 5}
         </div>
-      `;
-    }
+      ` : '';
 
-    container.innerHTML = html;
+    container.innerHTML = html`${avatarParts}${moreBadge}`;
   }
+
+  const QUICK_REACTIONS = ['👍', '❤️', '🔥', '🎧', '🚀'];
 
   function renderChatMessages() {
     const container = document.getElementById('collab-chat-messages-container');
@@ -1400,26 +1474,28 @@ const CollabEngine = (function() {
       return;
     }
 
-    let html = '';
-    chatHistory.forEach((msg) => {
+    const parts = chatHistory.map((msg) => {
+      if (!msg || typeof msg !== 'object') return '';
+      const isSelf = !!(msg.sender && msg.sender.id === myUser.id);
+
       if (msg.isSystem) {
-        html += `
+        return html`
           <div class="flex justify-center my-1.5">
             <div class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-purple-200 font-mono flex items-center gap-1.5 max-w-[90%] text-center">
-              <span>${escapeHtml(msg.text)}</span>
-              <span class="text-[8px] text-gray-400 font-mono">${escapeHtml(msg.time || '')}</span>
+              <span>${msg.text}</span>
+              <span class="text-[8px] text-gray-400 font-mono">${msg.time || ''}</span>
             </div>
           </div>
         `;
-      } else if (msg.isDjShare && msg.track) {
-        // RICH DJ MUSIC SHARE CARD
-        const isSelf = (msg.sender && msg.sender.id === myUser.id);
-        const djName = isSelf ? 'Du' : escapeHtml(msg.sender?.name || 'DJ');
-        const trackName = escapeHtml(msg.track.name || 'Fokus Beat');
-        const bpm = Number(msg.track.bpm) || 120;
-        const trackJSON = JSON.stringify(msg.track).replace(/"/g, '&quot;');
+      }
 
-        html += `
+      if (msg.isDjShare && msg.track) {
+        // RICH DJ MUSIC SHARE CARD
+        const djName = isSelf ? 'Du' : (msg.sender?.name || 'DJ');
+        const trackName = msg.track.name || 'Fokus Beat';
+        const bpm = Number(msg.track.bpm) || 120;
+
+        return html`
           <div class="my-2.5 p-3 rounded-2xl bg-gradient-to-br from-[#0e1626] via-[#16122b] to-[#0e1626] border border-cyan-500/40 shadow-[0_8px_25px_rgba(6,182,212,0.15)] space-y-2">
             <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
               <div class="flex items-center gap-2">
@@ -1441,98 +1517,94 @@ const CollabEngine = (function() {
                   <div class="text-xs font-bold text-white truncate">${trackName}</div>
                   <div class="text-[9px] text-gray-400 font-mono">Synchronisierter Stream</div>
                 </div>
-              <button data-action="CollabEngine.syncSharedDjTrack" data-action-args="${escapeHtml(JSON.stringify([msg.track]))}" data-track="${escapeHtml(JSON.stringify(msg.track))}" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-extrabold text-xs shadow-md transition active:scale-95 cursor-pointer flex items-center gap-1.5 shrink-0">
+              <button data-action="CollabEngine.syncSharedDjTrack" data-action-args="${JSON.stringify([msg.track])}" data-track="${JSON.stringify(msg.track)}" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-black font-extrabold text-xs shadow-md transition active:scale-95 cursor-pointer flex items-center gap-1.5 shrink-0">
                 <span>▶️ Live Sync</span>
               </button>
             </div>
           </div>
         `;
-      } else if (msg.isVoice && msg.audioUrl) {
+      }
+
+      const col = resolveAvatarColor(msg.sender && msg.sender.color);
+      const senderName = isSelf ? 'Du' : ((msg.sender && msg.sender.name) || 'Teammate');
+      const avatarText = (msg.sender && msg.sender.avatar) || 'U';
+      const msgTime = msg.time || '';
+      const msgId = String(msg.id || '');
+
+      if (msg.isVoice && msg.audioUrl) {
         // RICH VOICE NOTE CARD
-        const isSelf = (msg.sender && msg.sender.id === myUser.id);
-        const col = (msg.sender && msg.sender.color) || AVATAR_COLORS[0];
-        const senderName = isSelf ? 'Du' : escapeHtml((msg.sender && msg.sender.name) || 'Teammate');
-        const safeAvatar = escapeHtml((msg.sender && msg.sender.avatar) || 'U');
-        const safeTime = escapeHtml(msg.time || '');
-        const duration = msg.duration || 1;
-        const msgId = escapeHtml(msg.id);
-
-        html += `
-          <div class="flex gap-2 my-2 ${isSelf ? 'flex-row-reverse' : 'flex-row'} group">
-            <div class="w-7 h-7 rounded-full bg-gradient-to-tr ${col.bg} flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-sm self-end mb-1">
-              ${safeAvatar}
-            </div>
-
-            <div class="flex flex-col max-w-[82%] ${isSelf ? 'items-end' : 'items-start'}">
-              <div class="flex items-center gap-1.5 px-1 mb-0.5 text-[9px] text-gray-400 font-mono">
-                <span class="font-bold ${isSelf ? 'text-purple-300' : 'text-gray-300'}">${senderName}</span>
-                <span>${safeTime}</span>
-              </div>
-
-              <div class="p-2.5 rounded-2xl text-xs bg-[#181826] border border-white/10 shadow-sm flex items-center gap-2.5 min-w-[200px]">
-                <button onclick="CollabEngine.playVoiceMessage('${msgId}', '${msg.audioUrl}')" id="voice-btn-${msgId}" class="w-8 h-8 rounded-full bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center text-xs transition cursor-pointer shadow-md shrink-0">
+        const durationNum = Math.max(0, Math.floor(Number(msg.duration) || 1));
+        const durationLabel = `${Math.floor(durationNum / 60)}:${String(durationNum % 60).padStart(2, '0')}`;
+        const safeAudioUrl = getSafeVoiceAudioUrl(msg.audioUrl);
+        const player = safeAudioUrl ? html`
+                <button type="button" data-voice-play="${msgId}" data-audio-url="${safeAudioUrl}" id="voice-btn-${msgId}" class="w-8 h-8 rounded-full bg-purple-600 hover:bg-purple-500 text-white flex items-center justify-center text-xs transition cursor-pointer shadow-md shrink-0">
                   ▶
                 </button>
                 <div class="flex-1 min-w-0 space-y-1">
                   <div class="flex items-center justify-between text-[10px] font-mono text-purple-300">
                     <span class="flex items-center gap-1 font-bold">🎙️ Sprachnachricht</span>
-                    <span id="voice-time-${msgId}">${Math.floor(duration / 60)}:${String(duration % 60).padStart(2, '0')}</span>
+                    <span id="voice-time-${msgId}">${durationLabel}</span>
                   </div>
                   <div class="w-full h-1.5 bg-black/50 rounded-full overflow-hidden">
                     <div id="voice-progress-${msgId}" class="h-full bg-purple-500 transition-all" style="width: 0%;"></div>
                   </div>
                 </div>
-                <button onclick="CollabEngine.toggleVoicePlaybackSpeed('${msgId}')" id="voice-speed-${msgId}" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9px] font-mono font-bold text-gray-300 cursor-pointer">1x</button>
-                <audio id="voice-audio-${msgId}" src="${msg.audioUrl}" class="hidden" ontimeupdate="CollabEngine.updateVoiceAudioProgress('${msgId}')" onended="CollabEngine.resetVoiceAudioUI('${msgId}')"></audio>
+                <button type="button" data-voice-speed="${msgId}" id="voice-speed-${msgId}" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9px] font-mono font-bold text-gray-300 cursor-pointer">1x</button>
+                <audio id="voice-audio-${msgId}" data-voice-audio="${msgId}" src="${safeAudioUrl}" class="hidden"></audio>
+        ` : html`
+                <div class="flex-1 min-w-0 text-[10px] font-mono text-gray-400">🎙️ Sprachnachricht nicht abspielbar (unsichere Audio-Adresse)</div>
+        `;
+
+        return html`
+          <div class="flex gap-2 my-2 ${isSelf ? 'flex-row-reverse' : 'flex-row'} group">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-tr ${col.bg} flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-sm self-end mb-1">
+              ${avatarText}
+            </div>
+
+            <div class="flex flex-col max-w-[82%] ${isSelf ? 'items-end' : 'items-start'}">
+              <div class="flex items-center gap-1.5 px-1 mb-0.5 text-[9px] text-gray-400 font-mono">
+                <span class="font-bold ${isSelf ? 'text-purple-300' : 'text-gray-300'}">${senderName}</span>
+                <span>${msgTime}</span>
+              </div>
+
+              <div class="p-2.5 rounded-2xl text-xs bg-[#181826] border border-white/10 shadow-sm flex items-center gap-2.5 min-w-[200px]">
+                ${player}
               </div>
             </div>
           </div>
         `;
-      } else {
-        const isSelf = (msg.sender && msg.sender.id === myUser.id);
-        const col = (msg.sender && msg.sender.color) || AVATAR_COLORS[0];
-        const safeMsgId = escapeHtml(msg.id || '');
-        const senderName = isSelf ? 'Du' : escapeHtml((msg.sender && msg.sender.name) || 'Teammate');
-        const safeAvatar = escapeHtml((msg.sender && msg.sender.avatar) || 'U');
-        const safeTime = escapeHtml(msg.time || '');
+      }
 
-        let reactionsHtml = '';
-        if (msg.reactions && Object.keys(msg.reactions).length > 0) {
-          reactionsHtml = '<div class="flex flex-wrap gap-1 mt-1">';
-          for (const [em, count] of Object.entries(msg.reactions)) {
-            const safeEm = escapeHtml(em);
-            reactionsHtml += `
-              <button onclick="CollabEngine.addReaction('${safeMsgId}', '${safeEm}')" class="px-1.5 py-0.5 rounded-lg bg-black/40 border border-white/10 text-[10px] flex items-center gap-1 hover:border-purple-400 transition cursor-pointer">
-                <span>${safeEm}</span>
+      const reactions = (msg.reactions && typeof msg.reactions === 'object') ? Object.entries(msg.reactions) : [];
+      const reactionsHtml = reactions.length > 0 ? html`
+          <div class="flex flex-wrap gap-1 mt-1">
+            ${reactions.map(([em, count]) => html`
+              <button type="button" data-reaction-msg="${msgId}" data-reaction-emoji="${em}" class="px-1.5 py-0.5 rounded-lg bg-black/40 border border-white/10 text-[10px] flex items-center gap-1 hover:border-purple-400 transition cursor-pointer">
+                <span>${em}</span>
                 <span class="text-[9px] font-bold text-gray-300">${Number(count) || 0}</span>
               </button>
-            `;
-          }
-          reactionsHtml += '</div>';
-        }
+            `)}
+          </div>
+        ` : '';
 
-        html += `
+      return html`
           <div class="flex gap-2 my-2 ${isSelf ? 'flex-row-reverse' : 'flex-row'} group">
             <div class="w-7 h-7 rounded-full bg-gradient-to-tr ${col.bg} flex items-center justify-center text-[10px] font-black text-white shrink-0 shadow-sm self-end mb-1">
-              ${safeAvatar}
+              ${avatarText}
             </div>
 
             <div class="flex flex-col max-w-[78%] ${isSelf ? 'items-end' : 'items-start'}">
               <div class="flex items-center gap-1.5 px-1 mb-0.5 text-[9px] text-gray-400 font-mono">
                 <span class="font-bold ${isSelf ? 'text-purple-300' : 'text-gray-300'}">${senderName}</span>
-                <span>${safeTime}</span>
+                <span>${msgTime}</span>
               </div>
 
               <div class="relative p-2.5 rounded-2xl text-xs leading-relaxed ${isSelf ? 'bg-gradient-to-br from-purple-600 to-indigo-600 text-white rounded-br-xs shadow-md' : 'bg-[#181824] border border-white/10 text-gray-100 rounded-bl-xs shadow-sm'}">
-                <p class="break-words select-text">${escapeHtml(msg.text)}</p>
+                <p class="break-words select-text">${msg.text}</p>
 
                 <!-- Quick Reaction Hover Toolbar -->
                 <div class="hidden group-hover:flex items-center gap-1 absolute ${isSelf ? 'left-0 -top-6' : 'right-0 -top-6'} bg-[#101018] border border-white/15 px-1.5 py-0.5 rounded-full shadow-lg z-10 animate-fade-in">
-                  <button onclick="CollabEngine.addReaction('${safeMsgId}', '👍')" class="hover:scale-125 transition-transform text-xs cursor-pointer">👍</button>
-                  <button onclick="CollabEngine.addReaction('${safeMsgId}', '❤️')" class="hover:scale-125 transition-transform text-xs cursor-pointer">❤️</button>
-                  <button onclick="CollabEngine.addReaction('${safeMsgId}', '🔥')" class="hover:scale-125 transition-transform text-xs cursor-pointer">🔥</button>
-                  <button onclick="CollabEngine.addReaction('${safeMsgId}', '🎧')" class="hover:scale-125 transition-transform text-xs cursor-pointer">🎧</button>
-                  <button onclick="CollabEngine.addReaction('${safeMsgId}', '🚀')" class="hover:scale-125 transition-transform text-xs cursor-pointer">🚀</button>
+                  ${QUICK_REACTIONS.map(em => html`<button type="button" data-reaction-msg="${msgId}" data-reaction-emoji="${em}" class="hover:scale-125 transition-transform text-xs cursor-pointer">${em}</button>`)}
                 </div>
               </div>
 
@@ -1540,11 +1612,33 @@ const CollabEngine = (function() {
             </div>
           </div>
         `;
-      }
     });
 
-    container.innerHTML = html;
+    container.innerHTML = html`${parts}`;
+    wireChatMessageEvents(container);
     container.scrollTop = container.scrollHeight;
+  }
+
+  // Event-Handler werden per addEventListener gesetzt – Chat-Werte landen nie in Inline-JS.
+  function wireChatMessageEvents(container) {
+    container.querySelectorAll('[data-voice-play]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playVoiceMessage(btn.getAttribute('data-voice-play'), btn.getAttribute('data-audio-url'));
+      });
+    });
+    container.querySelectorAll('[data-voice-speed]').forEach(btn => {
+      btn.addEventListener('click', () => toggleVoicePlaybackSpeed(btn.getAttribute('data-voice-speed')));
+    });
+    container.querySelectorAll('audio[data-voice-audio]').forEach(audio => {
+      const id = audio.getAttribute('data-voice-audio');
+      audio.addEventListener('timeupdate', () => updateVoiceAudioProgress(id));
+      audio.addEventListener('ended', () => resetVoiceAudioUI(id));
+    });
+    container.querySelectorAll('[data-reaction-msg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        addReaction(btn.getAttribute('data-reaction-msg'), btn.getAttribute('data-reaction-emoji'));
+      });
+    });
   }
 
   function playVoiceMessage(msgId) {
@@ -1612,7 +1706,7 @@ const CollabEngine = (function() {
     if (typeof window !== 'undefined' && typeof window.escapeHtml === 'function') {
       return window.escapeHtml(str);
     }
-    if (!str) return '';
+    if (str === null || str === undefined) return '';
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
