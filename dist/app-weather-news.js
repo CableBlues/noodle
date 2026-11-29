@@ -457,7 +457,7 @@ function renderPinnedCitiesUI() {
 
     return `
       <div onclick="selectPinnedCityByIndex(${idx})" class="group/pin flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs transition cursor-pointer select-none ${isSelected ? 'bg-sky-500/25 border border-sky-400/80 text-sky-200 font-bold shadow-sm shadow-sky-500/20' : 'bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white'}">
-        <span class="text-xs shrink-0 flex items-center gap-1">${flag ? `<span class="text-[11px]">${flag}</span>` : ''}<img src="${iconUrl}" width="14" height="14" decoding="async" class="w-3.5 h-3.5 object-contain shrink-0" alt="Weather" /></span>
+        <span class="text-xs shrink-0 flex items-center gap-1">${flag ? `<span class="text-[11px]">${escapeHtml(flag)}</span>` : ''}<img src="${iconUrl}" width="14" height="14" decoding="async" class="w-3.5 h-3.5 object-contain shrink-0" alt="Weather" /></span>
         <span class="truncate font-semibold max-w-[90px]">${typeof escapeHtml === 'function' ? escapeHtml(city.name) : city.name}</span>
         <span class="font-mono text-[11px] font-bold ${isSelected ? 'text-sky-300' : 'text-gray-400 group-hover/pin:text-gray-200'}">${tempStr}</span>
         ${!isCapital && pinnedWeatherCities.length > 1 ? `
@@ -681,7 +681,7 @@ function renderWeatherData(data) {
       <div class="flex items-start justify-between">
         <div>
           <div class="flex items-center gap-1.5 text-white font-bold text-sm">
-            ${flag ? `<span class="text-sm shrink-0">${flag}</span>` : ''}
+            ${flag ? `<span class="text-sm shrink-0">${escapeHtml(flag)}</span>` : ''}
             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i>
             <span>${typeof escapeHtml === 'function' ? escapeHtml(currentWeatherLocation.name) : (currentWeatherLocation.name || '')}</span>
             <span class="text-[10px] text-gray-400 font-normal">(${typeof escapeHtml === 'function' ? escapeHtml(currentWeatherLocation.country || '') : (currentWeatherLocation.country || '')})</span>

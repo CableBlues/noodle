@@ -764,7 +764,7 @@ function renderCookingPanel(skipLucide = false) {
 
             return `
               <div 
-                onclick="selectActiveRecipe('${escapeAttr(recipe.id)}')"
+                ${safeOnClick('selectActiveRecipe', [recipe.id])}
                 class="group p-2.5 rounded-2xl border ${isActive ? 'border-orange-500/50 bg-orange-950/20 shadow-md' : 'border-white/5 bg-[#0a0a0f]/60 hover:border-orange-500/30 hover:bg-white/[0.03]'} transition cursor-pointer flex flex-col gap-1.5"
               >
                 <div class="flex items-start justify-between gap-2">
@@ -776,7 +776,7 @@ function renderCookingPanel(skipLucide = false) {
                       ⏱️ ${escapeHtml(recipe.duration || '20 Min')}
                     </span>
                     ${isCustom ? `
-                      <button onclick="deleteCustomRecipe('${escapeAttr(recipe.id)}', event)" title="Rezept löschen" class="text-gray-500 hover:text-rose-400 p-0.5 text-xs">🗑️</button>
+                      <button ${safeOnClick('deleteCustomRecipe', [recipe.id, '$event'])} title="Rezept löschen" class="text-gray-500 hover:text-rose-400 p-0.5 text-xs">🗑️</button>
                     ` : ''}
                   </div>
                 </div>
@@ -791,7 +791,7 @@ function renderCookingPanel(skipLucide = false) {
 
                   <!-- Pantry Match Score -->
                   <div class="text-[9.5px] font-bold ${match.percent >= 75 ? 'text-emerald-400' : match.percent >= 40 ? 'text-amber-400' : 'text-gray-500'}">
-                    ${match.percent > 0 ? `📦 ${match.percent}% vorrätig` : `${recipe.ingredients.length} Zutaten`}
+                    ${match.percent > 0 ? `📦 ${Number(match.percent) || 0}% vorrätig` : `${(recipe.ingredients || []).length} Zutaten`}
                   </div>
                 </div>
               </div>

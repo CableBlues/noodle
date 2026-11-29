@@ -139,6 +139,28 @@ let activeDiscountStore = 'all';
 let activeDiscountSearch = '';
 let activeShoppingTab = 'list'; // 'list' or 'deals'
 
+// Angebote kommen vom Server (api/discounts.php) und gelten als Daten von außen:
+// Typen werden erzwungen, damit z. B. Preise wirklich Zahlen sind.
+function normalizeDiscountDeal(deal) {
+  if (!deal || typeof deal !== 'object') return null;
+  const name = typeof deal.name === 'string' ? deal.name.trim() : '';
+  const price = Number(deal.price);
+  const originalPrice = Number(deal.originalPrice);
+  if (!name || !Number.isFinite(price)) return null;
+  const normalized = {
+    ...deal,
+    id: String(deal.id ?? ''),
+    name,
+    store: String(deal.store ?? ''),
+    price,
+    originalPrice: Number.isFinite(originalPrice) && originalPrice > 0 ? originalPrice : price
+  };
+  if (deal.discountPct !== undefined) normalized.discountPct = Number(deal.discountPct) || 0;
+  if (deal.badge !== undefined) normalized.badge = String(deal.badge ?? '');
+  if (deal.unit !== undefined) normalized.unit = String(deal.unit ?? '');
+  return normalized;
+}
+
 async function fetchLiveDiscounterDeals() {
   if (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:') {
     // Auf file:// Protokoll blockieren Browser CORS-Fetches auf lokale Dateien.
@@ -150,7 +172,8 @@ async function fetchLiveDiscounterDeals() {
     if (res.ok) {
       const data = await res.json();
       if (data && Array.isArray(data.deals) && data.deals.length > 0) {
-        globalDiscountDeals = data.deals;
+        const normalizedDeals = data.deals.map(normalizeDiscountDeal).filter(Boolean);
+        if (normalizedDeals.length > 0) globalDiscountDeals = normalizedDeals;
         if (typeof renderDiscounterDeals === 'function') {
           renderDiscounterDeals();
         }
@@ -662,7 +685,7 @@ function renderDiscounterDeals() {
         const count = globalDiscountDeals.filter(d => d.store === key).length;
         return `
           <button onclick="filterDiscounterDeals('${key}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold transition shrink-0 cursor-pointer flex items-center gap-1 ${isActive ? `${store.bg} ${store.text} border ${store.border} shadow-md` : 'bg-white/5 text-gray-400 hover:text-white border border-white/10'}">
-            <span>${store.name}</span>
+            <span>${escapeHtml(store.name)}</span>
             <span class="text-[9px] opacity-70">(${count})</span>
           </button>
         `;
@@ -673,7 +696,7 @@ function renderDiscounterDeals() {
   // Search Bar
   const searchBar = `
     <div class="relative">
-      <input type="text" placeholder="Angebote durchsuchen (z.B. Butter, Kaffee, Bio)..." value="${activeDiscountSearch}" oninput="searchDiscounterDeals(this.value)" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 pl-8 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 transition" />
+      <input type="text" placeholder="Angebote durchsuchen (z.B. Butter, Kaffee, Bio)..." value="${escapeHtml(activeDiscountSearch)}" oninput="searchDiscounterDeals(this.value)" class="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-1.5 pl-8 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 transition" />
       <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5"></i>
       ${activeDiscountSearch ? `<button onclick="searchDiscounterDeals('');" class="absolute right-2.5 top-2 text-gray-400 hover:text-white text-xs font-bold">✕</button>` : ''}
     </div>
@@ -705,24 +728,24 @@ function renderDiscounterDeals() {
             <div class="flex-1 min-w-0 space-y-1">
               <div class="flex items-center gap-1.5">
                 <span class="px-1.5 py-0.2 rounded-md ${store.bg} ${store.text} border ${store.border} text-[9px] font-bold font-mono">
-                  ${store.name}
+                  ${escapeHtml(store.name)}
                 </span>
                 <span class="px-1.5 py-0.2 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[9px] font-bold">
-                  -${discountPct}%
+                  -${Number(discountPct) || 0}%
                 </span>
-                ${deal.badge ? `<span class="text-[9px] text-gray-400 font-medium">${deal.badge}</span>` : ''}
+                ${deal.badge ? `<span class="text-[9px] text-gray-400 font-medium">${escapeHtml(deal.badge)}</span>` : ''}
               </div>
               <div class="font-bold text-xs text-white group-hover:text-emerald-300 transition truncate" title="${safeName}">
                 ${safeName}
               </div>
               <div class="flex items-center gap-2 text-[10px] text-gray-400 font-mono">
-                <span class="text-white font-bold text-xs text-emerald-400">${deal.price.toFixed(2)} €</span>
-                <span class="line-through text-gray-500 text-[10px]">${deal.originalPrice.toFixed(2)} €</span>
-                ${deal.unit ? `<span>(${deal.unit})</span>` : ''}
+                <span class="text-white font-bold text-xs text-emerald-400">${Number(deal.price).toFixed(2)} €</span>
+                <span class="line-through text-gray-500 text-[10px]">${Number(deal.originalPrice).toFixed(2)} €</span>
+                ${deal.unit ? `<span>(${escapeHtml(deal.unit)})</span>` : ''}
               </div>
             </div>
 
-            <button onclick="addDealToShoppingList('${deal.id}')" class="px-3 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-bold text-[11px] rounded-xl transition shadow-md flex items-center gap-1 shrink-0 cursor-pointer active:scale-95" title="Auf Einkaufsliste übernehmen">
+            <button ${safeOnClick('addDealToShoppingList', [deal.id])} class="px-3 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-bold text-[11px] rounded-xl transition shadow-md flex items-center gap-1 shrink-0 cursor-pointer active:scale-95" title="Auf Einkaufsliste übernehmen">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
               <span>+ Liste</span>
             </button>
@@ -792,8 +815,8 @@ function updateShoppingListPopup(skipLucide = false) {
             </button>
           </div>
           <div class="text-[11px] text-gray-300 flex items-center justify-between gap-1">
-            <span class="truncate"><strong>${escapeHtml(topMatch.item.name)}</strong>: ${topMatch.deal.name} bei <strong>${topMatch.storeInfo.name}</strong> für <strong>${topMatch.deal.price.toFixed(2)} €</strong> (-${topMatch.discountPct}%)</span>
-            <button onclick="applyDealToShoppingItem(${topMatch.itemIndex}, '${topMatch.deal.id}')" class="px-2 py-0.5 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-[9px] rounded-lg shrink-0 cursor-pointer transition">
+            <span class="truncate"><strong>${escapeHtml(topMatch.item.name)}</strong>: ${escapeHtml(topMatch.deal.name)} bei <strong>${escapeHtml(topMatch.storeInfo.name)}</strong> für <strong>${Number(topMatch.deal.price).toFixed(2)} €</strong> (-${Number(topMatch.discountPct) || 0}%)</span>
+            <button ${safeOnClick('applyDealToShoppingItem', [topMatch.itemIndex, topMatch.deal.id])} class="px-2 py-0.5 bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-[9px] rounded-lg shrink-0 cursor-pointer transition">
               Anpassen
             </button>
           </div>
@@ -825,25 +848,25 @@ function updateShoppingListPopup(skipLucide = false) {
         <div class="space-y-1 pt-1">
           <div class="flex items-center gap-1.5 text-[10px] font-bold text-gray-400 uppercase tracking-wider px-1">
             <i data-lucide="${deptInfo.icon}" class="w-3 h-3 text-${deptInfo.color}-400"></i>
-            <span>${deptTitle}</span>
+            <span>${escapeHtml(deptTitle)}</span>
           </div>
       `;
 
       grouped[deptKey].forEach(({ item, originalIdx }) => {
         const safeEscape = typeof escapeHtml === 'function' ? escapeHtml : (str) => String(str || '');
-        const qtyLabel = (item.qty && item.qty > 1) ? `${item.qty}${item.unit ? item.unit : 'x'} ` : '';
+        const qtyLabel = (item.qty && item.qty > 1) ? `${safeEscape(item.qty)}${item.unit ? safeEscape(item.unit) : 'x'} ` : '';
         
         // Inline Deal Radar Tag
         let inlineDealBadge = '';
         if (item.dealInfo) {
           const sName = item.dealInfo.storeName || item.dealInfo.store;
-          inlineDealBadge = `<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-semibold ml-1 shrink-0">${sName} ${item.dealInfo.price.toFixed(2)}€</span>`;
+          inlineDealBadge = `<span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-semibold ml-1 shrink-0">${safeEscape(sName)} ${Number(item.dealInfo.price).toFixed(2)}€</span>`;
         } else {
           const autoDeal = findBestDealForShoppingItem(item.name);
           if (autoDeal) {
             inlineDealBadge = `
-              <button onclick="applyDealToShoppingItem(${originalIdx}, '${autoDeal.deal.id}')" class="px-1.5 py-0.2 rounded bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-[9px] font-semibold ml-1 shrink-0 cursor-pointer" title="Deal bei ${autoDeal.storeInfo.name} für ${autoDeal.deal.price.toFixed(2)} € (-${autoDeal.discountPct}%) anwenden">
-                ${autoDeal.storeInfo.name} ${autoDeal.deal.price.toFixed(2)}€ (-${autoDeal.discountPct}%)
+              <button ${safeOnClick('applyDealToShoppingItem', [originalIdx, autoDeal.deal.id])} class="px-1.5 py-0.2 rounded bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-[9px] font-semibold ml-1 shrink-0 cursor-pointer" title="Deal bei ${safeEscape(autoDeal.storeInfo.name)} für ${Number(autoDeal.deal.price).toFixed(2)} € (-${Number(autoDeal.discountPct) || 0}%) anwenden">
+                ${safeEscape(autoDeal.storeInfo.name)} ${Number(autoDeal.deal.price).toFixed(2)}€ (-${Number(autoDeal.discountPct) || 0}%)
               </button>
             `;
           }
@@ -859,7 +882,7 @@ function updateShoppingListPopup(skipLucide = false) {
             
             <div class="flex items-center gap-1 opacity-80 group-hover:opacity-100 shrink-0">
               <button onclick="adjustShoppingItemQty(${originalIdx}, -1)" class="w-4 h-4 rounded bg-white/5 hover:bg-white/10 text-gray-300 text-[10px] flex items-center justify-center cursor-pointer font-bold">-</button>
-              <span class="text-[10px] font-mono text-zinc-300 px-0.5">${item.qty || 1}</span>
+              <span class="text-[10px] font-mono text-zinc-300 px-0.5">${safeEscape(item.qty || 1)}</span>
               <button onclick="adjustShoppingItemQty(${originalIdx}, 1)" class="w-4 h-4 rounded bg-white/5 hover:bg-white/10 text-gray-300 text-[10px] flex items-center justify-center cursor-pointer font-bold">+</button>
               <button onclick="handleDeleteShoppingItem(${originalIdx})" aria-label="Artikel löschen" class="p-1 text-gray-500 hover:text-red-400 rounded transition cursor-pointer ml-1">
                 <i data-lucide="trash-2" class="w-3 h-3"></i>
@@ -896,7 +919,7 @@ function updateShoppingListPopup(skipLucide = false) {
         hDiv.innerHTML = `
           <span class="truncate max-w-[140px] line-through text-gray-400 font-medium">${safeEscape(hItem.name)}</span>
           <div class="flex items-center gap-1.5">
-            <span class="font-mono text-[8px] text-gray-500">${hItem.date || ''}</span>
+            <span class="font-mono text-[8px] text-gray-500">${safeEscape(hItem.date || '')}</span>
             <button onclick="restoreShoppingHistoryItem(${realIdx})" aria-label="Wieder auf Liste setzen" class="text-emerald-400 hover:text-emerald-300 text-[10px] font-bold cursor-pointer" title="Wieder auf Liste setzen">＋</button>
           </div>
         `;
@@ -996,18 +1019,18 @@ function renderSupermarketModal() {
       <div class="p-3 bg-white/[0.02] border border-white/10 rounded-2xl space-y-2">
         <div class="flex items-center gap-2 font-bold text-xs text-[#c084fc] pb-1 border-b border-white/5">
           <i data-lucide="${deptInfo.icon}" class="w-4 h-4 text-${deptInfo.color}-400"></i>
-          <span>${deptTitle}</span>
+          <span>${escapeHtml(deptTitle)}</span>
           <span class="text-[10px] text-gray-500 font-mono">(${grouped[deptKey].length})</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
     `;
 
     grouped[deptKey].forEach(({ item, originalIdx }) => {
-      const qtyLabel = (item.qty && item.qty > 1) ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs">${item.qty}${item.unit ? ' ' + item.unit : 'x'}</span>` : '';
+      const qtyLabel = (item.qty && item.qty > 1) ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs">${escapeHtml(item.qty)}${item.unit ? ' ' + escapeHtml(item.unit) : 'x'}</span>` : '';
       
       let dealTag = '';
       if (item.dealInfo) {
-        dealTag = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-semibold">${item.dealInfo.storeName || item.dealInfo.store} ${item.dealInfo.price.toFixed(2)}€</span>`;
+        dealTag = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-semibold">${escapeHtml(item.dealInfo.storeName || item.dealInfo.store)} ${Number(item.dealInfo.price).toFixed(2)}€</span>`;
       }
 
       html += `
@@ -1052,7 +1075,7 @@ function renderSupermarketModal() {
       const realIdx = hist.length - 1 - hIdx;
       html += `
         <div class="flex items-center justify-between p-2.5 bg-white/[0.02] border border-white/5 rounded-xl text-xs text-gray-400">
-          <span class="line-through truncate text-gray-500">${hItem.name}</span>
+          <span class="line-through truncate text-gray-500">${escapeHtml(hItem.name)}</span>
           <button onclick="restoreShoppingHistoryItem(${realIdx})" class="px-2 py-0.5 bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 rounded text-[10px] font-semibold cursor-pointer">
             ↩ ${tr({ en: 'Undo', de: 'Zurück', fr: 'Annuler', it: 'Ripristina', es: 'Deshacer', el: 'Αναίρεση' })}
           </button>
@@ -1287,13 +1310,13 @@ function renderPantryTab() {
       <div class="p-2 bg-black/40 border border-white/5 rounded-2xl space-y-1.5">
         <div class="flex items-center gap-1.5 text-[10px] font-bold text-amber-300 uppercase tracking-wider px-1">
           <i data-lucide="${deptInfo.icon}" class="w-3.5 h-3.5 text-${deptInfo.color}-400"></i>
-          <span>${deptTitle} (${grouped[deptKey].length})</span>
+          <span>${escapeHtml(deptTitle)} (${grouped[deptKey].length})</span>
         </div>
     `;
 
     grouped[deptKey].forEach(({ item, originalIdx }) => {
       const freshness = getPantryItemFreshness(item);
-      const qtyStr = `${item.qty || 1}${item.unit ? ' ' + item.unit : 'x'}`;
+      const qtyStr = `${safeEscape(item.qty || 1)}${item.unit ? ' ' + safeEscape(item.unit) : 'x'}`;
 
       html += `
         <div class="p-2 bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 rounded-xl flex items-center justify-between gap-2 transition group">
@@ -1313,7 +1336,7 @@ function renderPantryTab() {
 
           <div class="flex items-center gap-1 shrink-0">
             <button onclick="adjustPantryItemQty(${originalIdx}, -1)" class="w-5 h-5 rounded bg-white/5 hover:bg-white/10 text-gray-300 text-xs flex items-center justify-center cursor-pointer font-bold">-</button>
-            <span class="text-[10px] font-mono text-white px-0.5">${item.qty || 1}</span>
+            <span class="text-[10px] font-mono text-white px-0.5">${safeEscape(item.qty || 1)}</span>
             <button onclick="adjustPantryItemQty(${originalIdx}, 1)" class="w-5 h-5 rounded bg-white/5 hover:bg-white/10 text-gray-300 text-xs flex items-center justify-center cursor-pointer font-bold">+</button>
             
             <button onclick="movePantryItemToShoppingList(${originalIdx})" class="p-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-[9px] font-bold flex items-center gap-0.5 cursor-pointer ml-1" title="Wieder auf Einkaufszettel setzen">

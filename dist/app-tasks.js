@@ -133,7 +133,6 @@ function openTaskOptionsMenu(colId, index, anchorBtn) {
   const taskColor = taskObj.color || 'none';
   const taskTitle = typeof taskObj === 'object' ? (taskObj.task || taskObj.title || taskObj.name || '') : String(taskObj || '');
   const safeTaskTitle = String(taskTitle).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
-  const safeColId = String(colId).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
   menu.className = 'fixed z-[999999] w-[165px] p-2 bg-[#141422]/98 border border-white/20 rounded-2xl shadow-2xl backdrop-blur-xl flex flex-col gap-0.5 text-xs text-gray-200 custom-scrollbar';
   
@@ -143,16 +142,16 @@ function openTaskOptionsMenu(colId, index, anchorBtn) {
       <i data-lucide="footprints" class="w-3.5 h-3.5 text-[var(--accent-light)]"></i>
       <span>Steps</span>
     </button>
-    <button onclick="toggleTimerSubmenu(this, '${safeColId}', ${index});" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-amber-300 hover:text-amber-200 transition cursor-pointer text-left font-medium" title="Fokus-Timer für diese Aufgabe starten">
+    <button ${safeOnClick('toggleTimerSubmenu', ['$this', colId, index])} class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-amber-300 hover:text-amber-200 transition cursor-pointer text-left font-medium" title="Fokus-Timer für diese Aufgabe starten">
       <i data-lucide="timer" class="w-3.5 h-3.5 text-amber-400"></i>
       <span>Timer</span>
     </button>
     <div class="timer-submenu hidden absolute right-0 mt-1 w-[120px] bg-[#141422]/95 border border-white/20 rounded-lg shadow-lg z-10">
-      <button onclick="startTaskTimerByIndex('${safeColId}', ${index}, (typeof event !== 'undefined' ? event : null), 5); closeTaskOptionsMenu(true);" class="block w-full text-left px-2 py-1 text-sm text-amber-200 hover:bg-white/10">5 min</button>
-      <button onclick="startTaskTimerByIndex('${safeColId}', ${index}, (typeof event !== 'undefined' ? event : null), 10); closeTaskOptionsMenu(true);" class="block w-full text-left px-2 py-1 text-sm text-amber-200 hover:bg-white/10">10 min</button>
-      <button onclick="startTaskTimerByIndex('${safeColId}', ${index}, (typeof event !== 'undefined' ? event : null), 15); closeTaskOptionsMenu(true);" class="block w-full text-left px-2 py-1 text-sm text-amber-200 hover:bg-white/10">15 min</button>
+      <button ${safeOnClick('startTaskTimerByIndex;closeTaskOptionsMenu', [[colId, index, '$event', 5], [true]])} class="block w-full text-left px-2 py-1 text-sm text-amber-200 hover:bg-white/10">5 min</button>
+      <button ${safeOnClick('startTaskTimerByIndex;closeTaskOptionsMenu', [[colId, index, '$event', 10], [true]])} class="block w-full text-left px-2 py-1 text-sm text-amber-200 hover:bg-white/10">10 min</button>
+      <button ${safeOnClick('startTaskTimerByIndex;closeTaskOptionsMenu', [[colId, index, '$event', 15], [true]])} class="block w-full text-left px-2 py-1 text-sm text-amber-200 hover:bg-white/10">15 min</button>
     </div>
-    <button onclick="startTaskChronometer('${safeColId}', ${index}, (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-emerald-400 hover:text-emerald-300 transition cursor-pointer text-left font-medium" title="Chronometer / Stoppuhr starten (offene Zeiterfassung)">
+    <button ${safeOnClick('startTaskChronometer;closeTaskOptionsMenu', [[colId, index, '$event'], [true]])} class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-emerald-400 hover:text-emerald-300 transition cursor-pointer text-left font-medium" title="Chronometer / Stoppuhr starten (offene Zeiterfassung)">
       <i data-lucide="watch" class="w-3.5 h-3.5 text-emerald-400"></i>
       <span>Chrono</span>
     </button>
@@ -160,11 +159,11 @@ function openTaskOptionsMenu(colId, index, anchorBtn) {
     <div class="h-[1px] bg-white/10 my-0.5"></div>
 
     <!-- Standard-Aktionen -->
-    <button onclick="editTaskInline('${safeColId}', ${index}, (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-gray-200 hover:text-white transition cursor-pointer text-left font-medium">
+    <button ${safeOnClick('editTaskInline;closeTaskOptionsMenu', [[colId, index, '$event'], [true]])} class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-gray-200 hover:text-white transition cursor-pointer text-left font-medium">
       <i data-lucide="edit-3" class="w-3.5 h-3.5 text-purple-400"></i>
       <span>${tr({ de: 'Bearbeiten', en: 'Edit', fr: 'Modifier', it: 'Modifica', es: 'Editar', el: 'Επεξεργασία' })}</span>
     </button>
-    <button onclick="deleteTask('${safeColId}', ${index}, (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-red-500/20 text-rose-400 hover:text-rose-300 transition cursor-pointer text-left font-medium">
+    <button ${safeOnClick('deleteTask;closeTaskOptionsMenu', [[colId, index, '$event'], [true]])} class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-red-500/20 text-rose-400 hover:text-rose-300 transition cursor-pointer text-left font-medium">
       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
       <span>${tr({ de: 'Löschen', en: 'Delete', fr: 'Supprimer', it: 'Elimina', es: 'Eliminar', el: 'Διαγραφή' })}</span>
     </button>
@@ -175,13 +174,13 @@ function openTaskOptionsMenu(colId, index, anchorBtn) {
     <div class="px-1.5 pt-0.5 pb-0.5">
       <span class="text-[8px] font-bold text-purple-300 uppercase tracking-wider block mb-1">${tr({ de: 'Farbe 🎨', en: 'Color 🎨', fr: 'Couleur 🎨', it: 'Colore 🎨', es: 'Color 🎨', el: 'Χρώma 🎨' })}</span>
       <div class="flex items-center gap-1 justify-between">
-        <button onclick="setTaskColor('${safeColId}', ${index}, 'none', (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" aria-label="${tr({ de: 'Standard', en: 'Default', fr: 'Par défaut', it: 'Predefinito', es: 'Por defecto', el: 'Προεπιλογή' })}" class="w-3 h-3 rounded-full border border-gray-400 bg-transparent hover:scale-125 transition cursor-pointer ${taskColor === 'none' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Standard', en: 'Default', fr: 'Par défaut', it: 'Predefinito', es: 'Por defecto', el: 'Προεπιλογή' })}"></button>
-        <button onclick="setTaskColor('${safeColId}', ${index}, 'rose', (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" aria-label="${tr({ de: 'Rot', en: 'Red', fr: 'Rouge', it: 'Rosso', es: 'Rojo', el: 'Κόκκινο' })}" class="w-3 h-3 rounded-full bg-rose-500 hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'rose' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Rot', en: 'Red', fr: 'Rouge', it: 'Rosso', es: 'Rojo', el: 'Κόκκινο' })}"></button>
-        <button onclick="setTaskColor('${safeColId}', ${index}, 'orange', (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" aria-label="${tr({ de: 'Orange', en: 'Orange', fr: 'Orange', it: 'Arancione', es: 'Naranja', el: 'Πορτοκαλί' })}" class="w-3 h-3 rounded-full bg-orange-500 hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'orange' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Orange', en: 'Orange', fr: 'Orange', it: 'Arancione', es: 'Naranja', el: 'Πορτοκαλί' })}"></button>
-        <button onclick="setTaskColor('${safeColId}', ${index}, 'cyan', (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" aria-label="Cyan" class="w-3 h-3 rounded-full bg-[#00f2ff] hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'cyan' ? 'ring-1 ring-white' : ''}" title="Cyan"></button>
-        <button onclick="setTaskColor('${safeColId}', ${index}, 'emerald', (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" aria-label="${tr({ de: 'Grün', en: 'Green', fr: 'Vert', it: 'Verde', es: 'Verde', el: 'Πράσινο' })}" class="w-3 h-3 rounded-full bg-[#00ff66] hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'emerald' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Grün', en: 'Green', fr: 'Vert', it: 'Verde', es: 'Verde', el: 'Πράσινο' })}"></button>
-        <button onclick="setTaskColor('${safeColId}', ${index}, 'sky', (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" aria-label="${tr({ de: 'Blau', en: 'Blue', fr: 'Bleu', it: 'Blu', es: 'Azul', el: 'Μπλε' })}" class="w-3 h-3 rounded-full bg-sky-500 hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'sky' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Blau', en: 'Blue', fr: 'Bleu', it: 'Blu', es: 'Azul', el: 'Μπλε' })}"></button>
-        <button onclick="setTaskColor('${safeColId}', ${index}, 'purple', (typeof event !== 'undefined' ? event : null)); closeTaskOptionsMenu(true);" aria-label="${tr({ de: 'Lila', en: 'Purple', fr: 'Violet', it: 'Viola', es: 'Morado', el: 'Μωβ' })}" class="w-3 h-3 rounded-full bg-purple-500 hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'purple' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Lila', en: 'Purple', fr: 'Violet', it: 'Viola', es: 'Morado', el: 'Μωβ' })}"></button>
+        <button ${safeOnClick('setTaskColor;closeTaskOptionsMenu', [[colId, index, 'none', '$event'], [true]])} aria-label="${tr({ de: 'Standard', en: 'Default', fr: 'Par défaut', it: 'Predefinito', es: 'Por defecto', el: 'Προεπιλογή' })}" class="w-3 h-3 rounded-full border border-gray-400 bg-transparent hover:scale-125 transition cursor-pointer ${taskColor === 'none' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Standard', en: 'Default', fr: 'Par défaut', it: 'Predefinito', es: 'Por defecto', el: 'Προεπιλογή' })}"></button>
+        <button ${safeOnClick('setTaskColor;closeTaskOptionsMenu', [[colId, index, 'rose', '$event'], [true]])} aria-label="${tr({ de: 'Rot', en: 'Red', fr: 'Rouge', it: 'Rosso', es: 'Rojo', el: 'Κόκκινο' })}" class="w-3 h-3 rounded-full bg-rose-500 hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'rose' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Rot', en: 'Red', fr: 'Rouge', it: 'Rosso', es: 'Rojo', el: 'Κόκκινο' })}"></button>
+        <button ${safeOnClick('setTaskColor;closeTaskOptionsMenu', [[colId, index, 'orange', '$event'], [true]])} aria-label="${tr({ de: 'Orange', en: 'Orange', fr: 'Orange', it: 'Arancione', es: 'Naranja', el: 'Πορτοκαλί' })}" class="w-3 h-3 rounded-full bg-orange-500 hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'orange' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Orange', en: 'Orange', fr: 'Orange', it: 'Arancione', es: 'Naranja', el: 'Πορτοκαλί' })}"></button>
+        <button ${safeOnClick('setTaskColor;closeTaskOptionsMenu', [[colId, index, 'cyan', '$event'], [true]])} aria-label="Cyan" class="w-3 h-3 rounded-full bg-[#00f2ff] hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'cyan' ? 'ring-1 ring-white' : ''}" title="Cyan"></button>
+        <button ${safeOnClick('setTaskColor;closeTaskOptionsMenu', [[colId, index, 'emerald', '$event'], [true]])} aria-label="${tr({ de: 'Grün', en: 'Green', fr: 'Vert', it: 'Verde', es: 'Verde', el: 'Πράσινο' })}" class="w-3 h-3 rounded-full bg-[#00ff66] hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'emerald' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Grün', en: 'Green', fr: 'Vert', it: 'Verde', es: 'Verde', el: 'Πράσινο' })}"></button>
+        <button ${safeOnClick('setTaskColor;closeTaskOptionsMenu', [[colId, index, 'sky', '$event'], [true]])} aria-label="${tr({ de: 'Blau', en: 'Blue', fr: 'Bleu', it: 'Blu', es: 'Azul', el: 'Μπλε' })}" class="w-3 h-3 rounded-full bg-sky-500 hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'sky' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Blau', en: 'Blue', fr: 'Bleu', it: 'Blu', es: 'Azul', el: 'Μπλε' })}"></button>
+        <button ${safeOnClick('setTaskColor;closeTaskOptionsMenu', [[colId, index, 'purple', '$event'], [true]])} aria-label="${tr({ de: 'Lila', en: 'Purple', fr: 'Violet', it: 'Viola', es: 'Morado', el: 'Μωβ' })}" class="w-3 h-3 rounded-full bg-purple-500 hover:scale-125 transition cursor-pointer shadow-sm ${taskColor === 'purple' ? 'ring-1 ring-white' : ''}" title="${tr({ de: 'Lila', en: 'Purple', fr: 'Violet', it: 'Viola', es: 'Morado', el: 'Μωβ' })}"></button>
       </div>
     </div>
   `;
@@ -349,6 +348,12 @@ window.setTaskColor = setTaskColor;
 
 // saveCategoriesOrder handled by state.js
 
+// Löscht eine Spalte und öffnet danach die Spalten-Verwaltung erneut (ersetzt Inline-.then()).
+function deleteColumnAndReopenManager(columnId) {
+  return Promise.resolve(deleteColumn(columnId)).then(() => openColumnsManagerModal());
+}
+if (typeof window !== 'undefined') window.deleteColumnAndReopenManager = deleteColumnAndReopenManager;
+
 function getActiveCategoriesOrder() {
   const ws = state && state.activeWorkspace ? state.activeWorkspace : 'private';
   if (ws === 'study') {
@@ -502,15 +507,15 @@ function openColumnOptionsMenu(colId, btnEl) {
   if (isDone) {
     actionsHtml = `
       <div class="py-0.5 space-y-0.5">
-        <button onclick="clearCompletedInColumn('${colId}', event)" class="w-full px-2 py-1.5 rounded-xl hover:bg-emerald-500/15 text-emerald-300 hover:text-emerald-200 transition flex items-center gap-2 text-left cursor-pointer">
+        <button ${safeOnClick('clearCompletedInColumn', [colId, '$event'])} class="w-full px-2 py-1.5 rounded-xl hover:bg-emerald-500/15 text-emerald-300 hover:text-emerald-200 transition flex items-center gap-2 text-left cursor-pointer">
           <i data-lucide="check-check" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
           <span>${tr({ de: 'Erledigte aufräumen', en: 'Clear completed', fr: 'Nettoyer les terminées', it: 'Pulisci completate', es: 'Limpiar completadas', el: 'Καθαρισμός ολοκληρωμένων' })}</span>
         </button>
-        <button onclick="archiveColumnTasks('${colId}', event)" class="w-full px-2 py-1.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2 text-left cursor-pointer">
+        <button ${safeOnClick('archiveColumnTasks', [colId, '$event'])} class="w-full px-2 py-1.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2 text-left cursor-pointer">
           <i data-lucide="archive" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
           <span>${tr({ de: 'Archivieren', en: 'Archive', fr: 'Archiver', it: 'Archivia', es: 'Archivar', el: 'Αρχειοθέτηση' })}</span>
         </button>
-        <button onclick="clearColumnTasks('${colId}', event)" class="w-full px-2 py-1.5 rounded-xl hover:bg-rose-500/15 text-rose-300 hover:text-rose-200 transition flex items-center gap-2 text-left cursor-pointer">
+        <button ${safeOnClick('clearColumnTasks', [colId, '$event'])} class="w-full px-2 py-1.5 rounded-xl hover:bg-rose-500/15 text-rose-300 hover:text-rose-200 transition flex items-center gap-2 text-left cursor-pointer">
           <i data-lucide="eraser" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
           <span>${tr({ de: 'Karte leeren', en: 'Clear card', fr: 'Vider la carte', it: 'Svuota scheda', es: 'Vaciar tarjeta', el: 'Άδειασμα κάρτας' })}</span>
         </button>
@@ -520,21 +525,21 @@ function openColumnOptionsMenu(colId, btnEl) {
     actionsHtml = `
       ${cleaningMenuHtml}
       <div class="py-0.5 space-y-0.5">
-        <button onclick="archiveColumnTasks('${colId}', event)" class="w-full px-2 py-1.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2 text-left cursor-pointer">
+        <button ${safeOnClick('archiveColumnTasks', [colId, '$event'])} class="w-full px-2 py-1.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2 text-left cursor-pointer">
           <i data-lucide="archive" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
           <span>${tr({ de: 'Archivieren', en: 'Archive', fr: 'Archiver', it: 'Archivia', es: 'Archivar', el: 'Αρχειοθέτηση' })}</span>
         </button>
-        <button onclick="clearColumnTasks('${colId}', event)" class="w-full px-2 py-1.5 rounded-xl hover:bg-rose-500/15 text-rose-300 hover:text-rose-200 transition flex items-center gap-2 text-left cursor-pointer">
+        <button ${safeOnClick('clearColumnTasks', [colId, '$event'])} class="w-full px-2 py-1.5 rounded-xl hover:bg-rose-500/15 text-rose-300 hover:text-rose-200 transition flex items-center gap-2 text-left cursor-pointer">
           <i data-lucide="eraser" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
           <span>${tr({ de: 'Karte leeren', en: 'Clear card', fr: 'Vider la carte', it: 'Svuota scheda', es: 'Vaciar tarjeta', el: 'Άδειασμα κάρτας' })}</span>
         </button>
       </div>
       <div class="py-0.5 space-y-0.5">
-        <button onclick="renameColumn('${colId}', event); closeColumnOptionsMenu();" class="w-full px-2 py-1.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2 text-left cursor-pointer">
+        <button ${safeOnClick('renameColumn;closeColumnOptionsMenu', [[colId, '$event'], []])} class="w-full px-2 py-1.5 rounded-xl hover:bg-white/10 hover:text-white transition flex items-center gap-2 text-left cursor-pointer">
           <i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#c084fc] shrink-0"></i>
           <span>${tr({ de: 'Umbenennen', en: 'Rename', fr: 'Renommer', it: 'Rinomina', es: 'Renombrar', el: 'Μετονομασία' })}</span>
         </button>
-        <button onclick="deleteColumn('${colId}', event); closeColumnOptionsMenu();" class="w-full px-2 py-1.5 rounded-xl hover:bg-rose-500/15 text-rose-300 hover:text-rose-200 transition flex items-center gap-2 text-left cursor-pointer">
+        <button ${safeOnClick('deleteColumn;closeColumnOptionsMenu', [[colId, '$event'], []])} class="w-full px-2 py-1.5 rounded-xl hover:bg-rose-500/15 text-rose-300 hover:text-rose-200 transition flex items-center gap-2 text-left cursor-pointer">
           <i data-lucide="trash-2" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
           <span>${tr({ de: 'Spalte entfernen', en: 'Remove column', fr: 'Supprimer la carte', it: 'Rimuovi colonna', es: 'Eliminar tarjeta', el: 'Αφαίρεση στήλης' })}</span>
         </button>
@@ -1021,17 +1026,17 @@ function renderColumnsDropdownContent(dropdown) {
           <div class="flex items-center justify-between p-1.5 rounded-lg ${isVisible ? 'bg-white/5 border border-white/10' : 'bg-transparent border border-transparent opacity-60 hover:opacity-100'} transition">
             <div class="flex items-center gap-2 min-w-0">
               <span class="w-5 h-5 rounded flex items-center justify-center ${isVisible ? 'text-purple-300' : 'text-gray-500'}">
-                <i data-lucide="${icon || 'layers'}" class="w-3.5 h-3.5"></i>
+                <i data-lucide="${escapeHtml(icon || 'layers')}" class="w-3.5 h-3.5"></i>
               </span>
               <span class="text-xs font-medium text-gray-200 truncate max-w-[150px]">${escapeHtml(title)}</span>
               <span class="text-[9px] font-mono text-gray-400">(${count})</span>
             </div>
             <div class="flex items-center gap-1">
-              <button onclick="toggleColumnVisibility('${id}')" class="px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer ${isVisible ? 'bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30' : 'bg-white/10 text-gray-400 hover:text-white'}">
+              <button ${safeOnClick('toggleColumnVisibility', [id])} class="px-2 py-0.5 rounded text-[10px] font-bold transition cursor-pointer ${isVisible ? 'bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30' : 'bg-white/10 text-gray-400 hover:text-white'}">
                 ${isVisible ? tr({ de: 'Aktiv', en: 'Active', fr: 'Actif', it: 'Attivo', es: 'Activo', el: 'Ενεργό' }) : tr({ de: 'Ausgeblendet', en: 'Hidden', fr: 'Masqué', it: 'Nascosto', es: 'Oculto', el: 'Κρυφό' })}
               </button>
               ${isCustom ? `
-                <button onclick="deleteColumn('${id}', event)" class="p-1 text-gray-400 hover:text-rose-400 transition" title="${tr({ de: 'Löschen', en: 'Delete', fr: 'Supprimer', it: 'Elimina', es: 'Eliminar', el: 'Διαγραφή' })}">
+                <button ${safeOnClick('deleteColumn', [id, '$event'])} class="p-1 text-gray-400 hover:text-rose-400 transition" title="${tr({ de: 'Löschen', en: 'Delete', fr: 'Supprimer', it: 'Elimina', es: 'Eliminar', el: 'Διαγραφή' })}">
                   <i data-lucide="trash-2" class="w-3 h-3"></i>
                 </button>
               ` : ''}
@@ -1239,7 +1244,7 @@ function openColumnsManagerModal() {
             <div class="p-2.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 flex items-center justify-between gap-3 transition">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="w-7 h-7 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-purple-300 shrink-0">
-                  <i data-lucide="${icon || 'layers'}" class="w-3.5 h-3.5"></i>
+                  <i data-lucide="${escapeHtml(icon || 'layers')}" class="w-3.5 h-3.5"></i>
                 </span>
                 <div class="truncate">
                   <div class="flex items-center gap-1.5">
@@ -1255,11 +1260,11 @@ function openColumnsManagerModal() {
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="toggleColumnVisibility('${id}')" class="px-2.5 py-1 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${isActive ? 'bg-purple-600/30 text-purple-200 border border-purple-400/40 shadow-sm' : 'bg-white/5 text-gray-400 border border-white/10 hover:text-white'}">
+                <button ${safeOnClick('toggleColumnVisibility', [id])} class="px-2.5 py-1 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${isActive ? 'bg-purple-600/30 text-purple-200 border border-purple-400/40 shadow-sm' : 'bg-white/5 text-gray-400 border border-white/10 hover:text-white'}">
                   <span>${isActive ? tr({ de: 'Aktiv ✓', en: 'Active ✓', fr: 'Actif ✓', it: 'Attivo ✓', es: 'Activo ✓', el: 'Ενεργό ✓' }) : tr({ de: 'Ausgeblendet', en: 'Hidden', fr: 'Masqué', it: 'Nascosto', es: 'Oculto', el: 'Κρυφό' })}</span>
                 </button>
                 ${isCustom ? `
-                  <button onclick="deleteColumn('${id}').then(() => openColumnsManagerModal())" class="p-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 transition cursor-pointer" title="${tr({ de: 'Karte löschen', en: 'Delete card', fr: 'Supprimer la carte', it: 'Elimina scheda', es: 'Eliminar tarjeta', el: 'Διαγραφή κάρτας' })}">
+                  <button ${safeOnClick('deleteColumnAndReopenManager', [id])} class="p-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 transition cursor-pointer" title="${tr({ de: 'Karte löschen', en: 'Delete card', fr: 'Supprimer la carte', it: 'Elimina scheda', es: 'Eliminar tarjeta', el: 'Διαγραφή κάρτας' })}">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 ` : ''}
@@ -1757,12 +1762,12 @@ function renderApp() {
         </div>
         <div class="flex items-center gap-1 shrink-0">
           ${countBadgeHTML}
-          <button onmouseenter="cancelCloseColumnOptionsMenu(); openColumnOptionsMenu('${id}', this);" onmouseleave="scheduleCloseColumnOptionsMenu();" onclick="toggleColumnOptionsMenu('${id}', event)" aria-label="${tr({ de: 'Karten-Aktionen & Aufräumen', en: 'Column actions & clear', fr: 'Actions de carte & nettoyage', it: 'Azioni scheda e pulizia', es: 'Acciones de tarjetas y limpieza', el: 'Ενέργειες καρτών & εκκαθάριση' })}" class="column-options-btn w-5 h-5 p-0 text-gray-400 hover:text-white hover:bg-white/10 rounded-md transition-all duration-150 cursor-pointer flex items-center justify-center opacity-70 hover:opacity-100 shrink-0" title="${tr({ de: 'Karten-Aktionen & Aufräumen (Leeren, Archivieren, Löschen) ⚙️', en: 'Column actions & clear ⚙️', fr: 'Actions de carte & nettoyage (Vider, Archiver, Supprimer) ⚙️', it: 'Azioni scheda e pulizia (Svuota, Archivia, Elimina) ⚙️', es: 'Acciones de tarjetas y limpieza (Vaciar, Archivar, Eliminar) ⚙️', el: 'Ενέργειες καρτών & εκκαθάριση (Εκκαθάριση, Αρχειοθέτηση, Διαγραφή) ⚙️' })}">
+          <button ${safeOn('mouseenter', 'cancelCloseColumnOptionsMenu;openColumnOptionsMenu', [[], [id, '$this']])} onmouseleave="scheduleCloseColumnOptionsMenu();" ${safeOnClick('toggleColumnOptionsMenu', [id, '$event'])} aria-label="${tr({ de: 'Karten-Aktionen & Aufräumen', en: 'Column actions & clear', fr: 'Actions de carte & nettoyage', it: 'Azioni scheda e pulizia', es: 'Acciones de tarjetas y limpieza', el: 'Ενέργειες καρτών & εκκαθάριση' })}" class="column-options-btn w-5 h-5 p-0 text-gray-400 hover:text-white hover:bg-white/10 rounded-md transition-all duration-150 cursor-pointer flex items-center justify-center opacity-70 hover:opacity-100 shrink-0" title="${tr({ de: 'Karten-Aktionen & Aufräumen (Leeren, Archivieren, Löschen) ⚙️', en: 'Column actions & clear ⚙️', fr: 'Actions de carte & nettoyage (Vider, Archiver, Supprimer) ⚙️', it: 'Azioni scheda e pulizia (Svuota, Archivia, Elimina) ⚙️', es: 'Acciones de tarjetas y limpieza (Vaciar, Archivar, Eliminar) ⚙️', el: 'Ενέργειες καρτών & εκκαθάριση (Εκκαθάριση, Αρχειοθέτηση, Διαγραφή) ⚙️' })}">
             ${svgFn('more-vertical', 'w-3 h-3')}
           </button>
         </div>
       </div>
-      <div id="list-${id}" class="flex flex-col gap-1.5 flex-1 min-h-[100px] overflow-y-auto py-0.5 px-0.5 custom-scrollbar"></div>
+      <div id="list-${escapeHtml(id)}" class="flex flex-col gap-1.5 flex-1 min-h-[100px] overflow-y-auto py-0.5 px-0.5 custom-scrollbar"></div>
       ${(!isDone && isNotes) ? `
         <div class="flex items-center justify-end pt-1 px-0.5 mt-auto border-t border-white/[0.03]">
           <button onclick="openNoteScannerModal('notes')" class="p-1 px-1.5 rounded-md bg-[#c084fc]/10 hover:bg-[#c084fc]/20 border border-[#c084fc]/20 hover:border-[#c084fc]/40 text-[#c084fc] hover:text-purple-200 font-semibold text-[10px] transition-all duration-200 cursor-pointer flex items-center gap-1 shrink-0" title="${tr({ de: 'Handschriftliche Notiz scannen / Foto hochladen (OCR)', en: 'Scan handwritten note / Upload photo (OCR)', fr: 'Scanner une note manuscrite (OCR)', it: 'Scansiona nota manoscritta (OCR)', es: 'Escanear nota manuscrita (OCR)', el: 'Σάρωση χειρόγραφης σημείωσης (OCR)' })}">
@@ -2067,18 +2072,18 @@ function renderApp() {
           : svgFn(iconDetails.icon, `task-default-icon w-3.5 h-3.5 ${isTaskActive ? 'text-amber-400' : (colorStyle.iconColor || colorStyle.text)} transition-all duration-200 group-hover/check:opacity-0 group-hover/check:scale-50`);
         itemDiv.innerHTML = `
           <div class="flex items-center gap-2 flex-1 min-w-0 pr-6 select-none flex-wrap">
-            <button onpointerdown="event.stopPropagation()" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onclick="handleCompleteTask('${id}', ${index}, event)" aria-label="${completeTooltip}" data-noodle-tooltip="${completeTooltip}" class="task-check-btn p-0 bg-transparent border-0 cursor-pointer shrink-0" title="${completeTooltip}">
+            <button onpointerdown="event.stopPropagation()" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()" ${safeOnClick('handleCompleteTask', [id, index, '$event'])} aria-label="${completeTooltip}" data-noodle-tooltip="${completeTooltip}" class="task-check-btn p-0 bg-transparent border-0 cursor-pointer shrink-0" title="${completeTooltip}">
               <span class="task-check-circle relative flex items-center justify-center w-5.5 h-5.5 rounded-full border border-white/20 bg-white/[0.04] hover:border-emerald-400 hover:bg-emerald-500/20 hover:scale-110 active:scale-90 transition-all duration-200 shrink-0 shadow-xs group/check">
                 ${checkIconInner}
                 ${svgFn('check', 'task-hover-check w-3.5 h-3.5 text-emerald-400 opacity-0 scale-50 group-hover/check:opacity-100 group-hover/check:scale-100 transition-all duration-200 absolute')}
               </span>
             </button>
-            <span data-task-span="${id}-${index}" onclick="editTaskInline('${id}', ${index}, event)" class="task-text-span block text-xs leading-snug py-0.5 min-w-0 flex-1 font-medium hover:brightness-125 break-normal whitespace-normal cursor-pointer active:cursor-text ${isTaskActive ? 'text-[#569CD6] font-bold' : colorStyle.text} transition-all duration-150" title="${safeTaskEscaped} (${editTooltip})">${formattedTaskHtml}</span>
+            <span data-task-span="${escapeHtml(id)}-${index}" ${safeOnClick('editTaskInline', [id, index, '$event'])} class="task-text-span block text-xs leading-snug py-0.5 min-w-0 flex-1 font-medium hover:brightness-125 break-normal whitespace-normal cursor-pointer active:cursor-text ${isTaskActive ? 'text-[#569CD6] font-bold' : colorStyle.text} transition-all duration-150" title="${safeTaskEscaped} (${editTooltip})">${formattedTaskHtml}</span>
             ${recurrenceBadge}
             ${toolBadgesHTML}
           </div>
           <div class="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto transition-all duration-150 shrink-0 z-40">
-            <button onclick="toggleTaskOptionsMenu('${id}', ${index}, event)" aria-label="${tr({ de: 'Aufgabenoptionen öffnen', en: 'Open task options', fr: 'Ouvrir options', it: 'Apri opzioni', es: 'Abrir opciones', el: 'Επιλογές' })}" class="p-1 px-1.5 text-gray-200 hover:text-white bg-[#1a1a28] hover:bg-[#252538] border border-white/20 rounded-lg shadow-md transition cursor-pointer" title="${tr({ de: 'Optionen (Timer, Chrono, Steps, etc.)', en: 'Options (Timer, Chrono, Steps, etc.)', fr: 'Options (Minuteur, Chrono, Steps, etc.)', it: 'Opzioni (Timer, Cronometro, Steps, etc.)', es: 'Opciones (Timer, Crono, Steps, etc.)', el: 'Επιλογές (Timer, Chrono, Steps)' })}">
+            <button ${safeOnClick('toggleTaskOptionsMenu', [id, index, '$event'])} aria-label="${tr({ de: 'Aufgabenoptionen öffnen', en: 'Open task options', fr: 'Ouvrir options', it: 'Apri opzioni', es: 'Abrir opciones', el: 'Επιλογές' })}" class="p-1 px-1.5 text-gray-200 hover:text-white bg-[#1a1a28] hover:bg-[#252538] border border-white/20 rounded-lg shadow-md transition cursor-pointer" title="${tr({ de: 'Optionen (Timer, Chrono, Steps, etc.)', en: 'Options (Timer, Chrono, Steps, etc.)', fr: 'Options (Minuteur, Chrono, Steps, etc.)', it: 'Opzioni (Timer, Cronometro, Steps, etc.)', es: 'Opciones (Timer, Crono, Steps, etc.)', el: 'Επιλογές (Timer, Chrono, Steps)' })}">
               ${svgFn('more-horizontal', 'w-3.5 h-3.5 text-gray-200 hover:text-white')}
             </button>
           </div>
@@ -2204,8 +2209,8 @@ function renderMobileCategoryTabs() {
     const shortLabel = (customTitle || t(id)).replace(/\s*\(.*?\)\s*$/, '');
 
     return `
-      <button onclick="setMobileCategory('${id}')" class="mobile-tab-btn ${isActive ? 'mobile-tab-active' : ''}" data-cat="${id}">
-        <i data-lucide="${iconKey}" class="w-3.5 h-3.5"></i>
+      <button ${safeOnClick('setMobileCategory', [id])} class="mobile-tab-btn ${isActive ? 'mobile-tab-active' : ''}" data-cat="${escapeHtml(id)}">
+        <i data-lucide="${escapeHtml(iconKey)}" class="w-3.5 h-3.5"></i>
         <span>${escapeHtml(shortLabel)}</span>
         <span class="px-1.5 py-0.2 rounded-full text-[9px] font-mono font-bold ${isActive ? 'bg-white/25 text-white' : 'bg-white/10 text-gray-400'}">${count}</span>
       </button>
@@ -2393,7 +2398,7 @@ function renderMobileListsSheet() {
     const shortTitle = title.replace(/\s*\(.*?\)\s*$/, '');
 
     html += `
-      <button type="button" onclick="setMobileCategory('${id}'); closeMobileListsSheet();" class="w-full p-2.5 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.98] ${
+      <button type="button" ${safeOnClick('setMobileCategory;closeMobileListsSheet', [[id], []])} class="w-full p-2.5 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer text-left active:scale-[0.98] ${
         isActive
           ? 'bg-purple-500/20 border-purple-400/60 shadow-[0_0_15px_rgba(168,85,247,0.25)] ring-1 ring-purple-400/30'
           : 'bg-white/[0.04] border-white/10 hover:bg-white/[0.08] hover:border-white/20'
@@ -2402,7 +2407,7 @@ function renderMobileListsSheet() {
           <div class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
             isActive ? 'bg-purple-500/30 text-purple-200 border border-purple-400/40' : 'bg-white/5 text-gray-300 border border-white/10'
           }">
-            <i data-lucide="${iconKey || 'list'}" class="w-4 h-4"></i>
+            <i data-lucide="${escapeHtml(iconKey || 'list')}" class="w-4 h-4"></i>
           </div>
           <div class="min-w-0">
             <div class="text-xs font-bold ${isActive ? 'text-white' : 'text-gray-200'} truncate flex items-center gap-1.5">

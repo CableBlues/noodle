@@ -608,7 +608,7 @@ function getLucideSvg(name, classNames = '', extraAttrs = '') {
       return svg;
     } catch (e) {}
   }
-  return `<i data-lucide="${name}" class="${classNames}" ${extraAttrs}></i>`;
+  return `<i data-lucide="${escapeHtml(name)}" class="${escapeHtml(classNames)}" ${extraAttrs}></i>`;
 }
 
 let lucideBatchScheduled = false;
@@ -2180,6 +2180,95 @@ if (typeof globalThis !== 'undefined') {
   globalThis.dispatchAction = dispatchAction;
   globalThis.runDelegatedActions = runDelegatedActions;
   globalThis.initStopPropagationWrappers = initStopPropagationWrappers;
+}
+
+// ============================================================================
+// SICHERE EVENT-BINDUNG FÜR WERTE VON AUSSEN (XSS-Schutz)
+// Inline-Handler wie onclick="fn('${wert}')" sind unsicher, weil der Browser
+// HTML-Entities vor dem Ausführen zurückwandelt. Stattdessen:
+//   <button ${safeOn('click', 'fn', [wert])}>  →  data-safe-click + data-safe-click-args
+// Die Elemente werden per addEventListener verbunden (bindSafeActions bzw.
+// automatisch über einen MutationObserver). Argumente sind JSON und maskiert.
+// ============================================================================
+const SAFE_ACTION_EVENTS = ['click', 'change', 'input', 'mouseenter', 'mouseleave', 'keydown'];
+
+/**
+ * Erzeugt sichere data-Attribute für einen Event-Handler.
+ * @param {string} eventType - z. B. 'click'
+ * @param {string} actionName - Funktionsname (auch "Obj.method" oder "a;b" für mehrere)
+ * @param {Array} [args] - Argumente ("$event", "$this", "$value" wie bei data-action)
+ * @param {{stop?: boolean, prevent?: boolean}} [opts]
+ */
+function safeOn(eventType, actionName, args = [], opts = {}) {
+  const evt = SAFE_ACTION_EVENTS.includes(eventType) ? eventType : 'click';
+  let attrs = `data-safe-${evt}="${escapeHtml(actionName)}" data-safe-${evt}-args="${escapeHtml(JSON.stringify(Array.isArray(args) ? args : [args]))}"`;
+  if (opts && opts.stop) attrs += ` data-safe-${evt}-stop="true"`;
+  if (opts && opts.prevent) attrs += ` data-safe-${evt}-prevent="true"`;
+  return makeSafeHtml(attrs);
+}
+
+function safeOnClick(actionName, args = [], opts = {}) {
+  return safeOn('click', actionName, args, opts);
+}
+
+function bindSafeActionElement(el) {
+  SAFE_ACTION_EVENTS.forEach(evt => {
+    const attr = `data-safe-${evt}`;
+    if (!el.hasAttribute || !el.hasAttribute(attr)) return;
+    el.__safeBoundEvents = el.__safeBoundEvents || {};
+    if (el.__safeBoundEvents[evt]) return;
+    el.__safeBoundEvents[evt] = true;
+    el.addEventListener(evt, (event) => {
+      if (el.getAttribute(`${attr}-stop`) === 'true' && event) event.stopPropagation();
+      if (el.getAttribute(`${attr}-prevent`) === 'true' && event) event.preventDefault();
+      let args = [];
+      try {
+        args = JSON.parse(el.getAttribute(`${attr}-args`) || '[]');
+      } catch (e) {
+        args = [];
+      }
+      if (!Array.isArray(args)) args = [args];
+      dispatchAction(el.getAttribute(attr) || '', args, event, el);
+    });
+  });
+}
+
+/** Verbindet alle Elemente mit data-safe-*-Attributen in root (inkl. root selbst). */
+function bindSafeActions(root) {
+  if (!root) return;
+  const selector = SAFE_ACTION_EVENTS.map(evt => `[data-safe-${evt}]`).join(',');
+  if (root.matches && root.matches(selector)) bindSafeActionElement(root);
+  if (root.querySelectorAll) root.querySelectorAll(selector).forEach(bindSafeActionElement);
+}
+
+if (typeof document !== 'undefined' && typeof MutationObserver !== 'undefined') {
+  const startSafeActionObserver = () => {
+    const target = document.documentElement || document.body;
+    if (!target) return;
+    bindSafeActions(target);
+    const safeActionObserver = new MutationObserver((mutations) => {
+      mutations.forEach(m => m.addedNodes && m.addedNodes.forEach(node => {
+        if (node && node.nodeType === 1) bindSafeActions(node);
+      }));
+    });
+    safeActionObserver.observe(target, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startSafeActionObserver);
+  } else {
+    startSafeActionObserver();
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.safeOn = safeOn;
+  window.safeOnClick = safeOnClick;
+  window.bindSafeActions = bindSafeActions;
+}
+if (typeof globalThis !== 'undefined') {
+  globalThis.safeOn = safeOn;
+  globalThis.safeOnClick = safeOnClick;
+  globalThis.bindSafeActions = bindSafeActions;
 }
 
 

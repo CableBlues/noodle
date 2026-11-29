@@ -363,13 +363,13 @@ function renderAlarmPanel() {
         ` : (alarmState.alarms || []).map(a => `
           <div class="flex items-center justify-between p-1.5 px-2 bg-white/[0.02] border border-white/5 rounded-xl hover:border-cyan-500/30 transition">
             <div class="flex items-center gap-2">
-              <input type="checkbox" ${a.active ? 'checked' : ''} onchange="handleToggleAlarm('${a.id}')" class="w-3.5 h-3.5 accent-cyan-400 cursor-pointer rounded" />
+              <input type="checkbox" ${a.active ? 'checked' : ''} ${safeOn('change', 'handleToggleAlarm', [a.id])} class="w-3.5 h-3.5 accent-cyan-400 cursor-pointer rounded" />
               <div>
                 <div class="text-xs font-bold text-white font-mono leading-none">${safeEscape(a.time)}</div>
                 <div class="text-[9.5px] text-gray-400 leading-none mt-0.5">${safeEscape(a.label || 'Wecker')}</div>
               </div>
             </div>
-            <button onclick="handleDeleteAlarm('${a.id}')" aria-label="Wecker löschen" class="text-gray-500 hover:text-cyan-300 p-0.5 transition cursor-pointer" title="Löschen">
+            <button ${safeOnClick('handleDeleteAlarm', [a.id])} aria-label="Wecker löschen" class="text-gray-500 hover:text-cyan-300 p-0.5 transition cursor-pointer" title="Löschen">
               <i data-lucide="trash-2" class="w-3 h-3"></i>
             </button>
           </div>
@@ -411,13 +411,13 @@ function renderAlarmPanel() {
           return `
             <div class="flex items-center justify-between p-1.5 px-2 bg-white/[0.02] border border-white/5 rounded-xl ${r.completed ? 'opacity-40 line-through' : ''}">
               <div class="flex items-center gap-2 min-w-0">
-                <input type="checkbox" ${r.completed ? 'checked' : ''} onchange="handleToggleReminder('${r.id}')" class="w-3.5 h-3.5 accent-amber-500 cursor-pointer rounded" />
+                <input type="checkbox" ${r.completed ? 'checked' : ''} ${safeOn('change', 'handleToggleReminder', [r.id])} class="w-3.5 h-3.5 accent-amber-500 cursor-pointer rounded" />
                 <span class="text-xs font-semibold text-gray-200 truncate">${safeEscape(r.text)}</span>
                 ${r.isUrgent !== false ? '<span class="text-[9px] text-amber-400 font-mono" title="Dauer-Alarm">⚡</span>' : ''}
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="text-[9px] font-mono text-[#ff7a00] font-bold">${r.completed ? 'Erledigt' : `${leftMin}m`}</span>
-                <button onclick="handleDeleteReminder('${r.id}')" aria-label="Erinnerung löschen" class="text-gray-500 hover:text-rose-400 p-0.5 transition cursor-pointer" title="Löschen">
+                <button ${safeOnClick('handleDeleteReminder', [r.id])} aria-label="Erinnerung löschen" class="text-gray-500 hover:text-rose-400 p-0.5 transition cursor-pointer" title="Löschen">
                   <i data-lucide="trash-2" class="w-3 h-3"></i>
                 </button>
               </div>
@@ -905,7 +905,7 @@ function triggerAlarmModal(title, time, isReminder = false, reminderId = null) {
 
       <!-- Große taktile Touch & Klick-Buttons -->
       <div class="flex flex-col gap-2 w-full mt-2">
-        <button id="alarm-btn-stop" onclick="dismissActiveAlarm(${isRem ? `'${reminderId || ''}'` : 'null'})" class="w-full py-3 px-4 ${isRem ? 'bg-amber-500 hover:bg-amber-600 text-black shadow-[0_0_20px_rgba(245,158,11,0.5)]' : 'bg-cyan-600 hover:bg-cyan-500 text-white shadow-[0_0_20px_rgba(6,182,212,0.5)]'} active:scale-95 font-black text-sm rounded-2xl cursor-pointer transition flex items-center justify-center gap-2">
+        <button id="alarm-btn-stop" ${safeOnClick('dismissActiveAlarm', [isRem ? (reminderId || '') : null])} class="w-full py-3 px-4 ${isRem ? 'bg-amber-500 hover:bg-amber-600 text-black shadow-[0_0_20px_rgba(245,158,11,0.5)]' : 'bg-cyan-600 hover:bg-cyan-500 text-white shadow-[0_0_20px_rgba(6,182,212,0.5)]'} active:scale-95 font-black text-sm rounded-2xl cursor-pointer transition flex items-center justify-center gap-2">
           <i data-lucide="bell-off" class="w-4 h-4"></i>
           <span>Stoppen 🔕</span>
         </button>

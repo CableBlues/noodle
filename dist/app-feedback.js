@@ -387,13 +387,13 @@ function renderFeedbackModalContent(isSuccess = false) {
 
           <!-- Message Textarea mit freundlichem Glow-Fokus -->
           <div>
-            <textarea id="feedback-modal-msg" rows="4" placeholder="${placeholder}" class="w-full p-3.5 bg-black/40 border border-white/15 focus:border-rose-400/80 focus:ring-2 focus:ring-rose-400/20 rounded-2xl text-xs text-white placeholder:text-slate-400 outline-none transition custom-scrollbar font-sans resize-y leading-relaxed shadow-inner">${prevText}</textarea>
+            <textarea id="feedback-modal-msg" rows="4" placeholder="${placeholder}" class="w-full p-3.5 bg-black/40 border border-white/15 focus:border-rose-400/80 focus:ring-2 focus:ring-rose-400/20 rounded-2xl text-xs text-white placeholder:text-slate-400 outline-none transition custom-scrollbar font-sans resize-y leading-relaxed shadow-inner">${escapeHtml(prevText)}</textarea>
           </div>
 
           <!-- Optional Contact Field -->
           <div>
             <label for="feedback-modal-contact" class="text-[11px] font-semibold text-rose-200/90 block mb-1.5">${T.contact_label}:</label>
-            <input type="text" id="feedback-modal-contact" value="${prevContact}" placeholder="${T.contact_placeholder}" class="w-full p-2.5 px-3.5 bg-black/40 border border-white/15 focus:border-rose-400/80 focus:ring-2 focus:ring-rose-400/20 rounded-xl text-xs text-white placeholder:text-slate-400 outline-none transition shadow-inner" />
+            <input type="text" id="feedback-modal-contact" value="${escapeHtml(prevContact)}" placeholder="${T.contact_placeholder}" class="w-full p-2.5 px-3.5 bg-black/40 border border-white/15 focus:border-rose-400/80 focus:ring-2 focus:ring-rose-400/20 rounded-xl text-xs text-white placeholder:text-slate-400 outline-none transition shadow-inner" />
           </div>
 
         </div>
