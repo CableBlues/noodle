@@ -8,7 +8,7 @@
  * verlässlich auch ohne bestehende Internetverbindung.
  */
 
-const CACHE_NAME = 'noodle-cache-v2067887646';
+const CACHE_NAME = 'noodle-cache-v2459507201';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -42,9 +42,7 @@ const ASSETS_TO_CACHE = [
   './styles-hover.css',
   './styles-mobile.css',
   './styles-tailwind.css',
-  './vendor/html2canvas.min.js',
   './vendor/lucide.min.js',
-  './vendor/qrcode.min.js',
   './vendor/supabase.min.js'
 ];
 

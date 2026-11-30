@@ -43,6 +43,27 @@ const FlowAuth = (function() {
     return null;
   }
 
+  // Lazy Loading: Die Supabase-Bibliothek (ca. 210 KB) wird beim Start nur geladen,
+  // wenn schon eine Cloud-Anmeldung existiert (siehe index.html). Sonst erst bei Bedarf hier.
+  let supabaseLoadPromise = null;
+  function ensureSupabaseLib() {
+    if (getSupabaseLib()) return Promise.resolve(true);
+    if (typeof document === 'undefined' || typeof window === 'undefined') return Promise.resolve(false);
+    const isTestEnv = (typeof navigator !== 'undefined' && /HappyDOM/i.test(navigator.userAgent || '')) ||
+      (typeof process !== 'undefined' && process.env && process.env.VITEST);
+    if (isTestEnv) return Promise.resolve(false);
+    if (!supabaseLoadPromise) {
+      supabaseLoadPromise = new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'vendor/supabase.min.js';
+        script.onload = () => resolve(!!getSupabaseLib());
+        script.onerror = () => { supabaseLoadPromise = null; resolve(false); };
+        document.head.appendChild(script);
+      });
+    }
+    return supabaseLoadPromise;
+  }
+
   function init() {
     try {
       // 1. Prüfe auf hinterlegten Custom Token (z.B. durch Login oder 6-stellige Kopplung)
@@ -139,6 +160,7 @@ const FlowAuth = (function() {
 
     // 1. Supabase Auth
     if (!supabaseClient) {
+      await ensureSupabaseLib();
       init();
     }
 
@@ -195,6 +217,7 @@ const FlowAuth = (function() {
 
     // 1. Supabase Auth
     if (!supabaseClient) {
+      await ensureSupabaseLib();
       init();
     }
 
@@ -256,6 +279,7 @@ const FlowAuth = (function() {
       return { success: false, error: 'Keine Internetverbindung. Bitte später erneut versuchen.' };
     }
 
+    if (!supabaseClient) await ensureSupabaseLib();
     const supaLib = getSupabaseLib();
     if (!supabaseClient && supaLib) {
       init();
@@ -298,6 +322,7 @@ const FlowAuth = (function() {
       return { success: false, error: 'Keine Internetverbindung. Bitte später erneut versuchen.' };
     }
 
+    if (!supabaseClient) await ensureSupabaseLib();
     const supaLib = getSupabaseLib();
     if (!supabaseClient && supaLib) {
       init();

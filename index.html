@@ -30,9 +30,25 @@
 
   <!-- Lokale Offline-Bibliotheken (100% autark, offline & DSGVO-konform ohne CDN-Abhängigkeit) -->
   <script src="vendor/lucide.min.js"></script>
-  <script src="vendor/supabase.min.js"></script>
-  <script src="vendor/qrcode.min.js"></script>
-  <script src="vendor/html2canvas.min.js"></script>
+  <!-- Lazy Loading: supabase, qrcode und html2canvas werden erst bei Bedarf geladen.
+       Supabase wird nur beim Start geladen, wenn schon eine Cloud-Anmeldung oder ein Login-Link vorliegt. -->
+  <script>
+    (function () {
+      try {
+        var need = false;
+        try {
+          if (localStorage.getItem('flow_sync_token')) need = true;
+          for (var i = 0; i < localStorage.length && !need; i++) {
+            var k = localStorage.key(i) || '';
+            if (k.indexOf('sb-') === 0 || k.indexOf('supabase.auth') === 0) need = true;
+          }
+        } catch (e) {}
+        var u = (location.hash || '') + '&' + (location.search || '');
+        if (/access_token|refresh_token|type=(recovery|signup|magiclink)|[?&]code=/.test(u)) need = true;
+        if (need) document.write('<script src="vendor/supabase.min.js"><\/script>');
+      } catch (e) {}
+    })();
+  </script>
   <script>
     window.showPanelHover = window.showPanelHover || function() {};
     window.hidePanelHover = window.hidePanelHover || function() {};
