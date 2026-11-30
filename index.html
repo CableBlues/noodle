@@ -285,16 +285,11 @@
                       </div>
                     </div>
 
-                    <!-- Navigation Tabs: [ 🛒 Meine Liste ] vs [ 🏷️ Deals ] vs [ 📦 Vorrat ] -->
+                    <!-- Navigation Tabs: [ 🛒 Meine Liste ] vs [ 📦 Vorrat ] -->
                     <div class="flex items-center gap-1 p-1 bg-black/50 border border-white/10 rounded-2xl">
                       <button id="shopping-tab-btn-list" data-action="switchShoppingTab" data-action-args='["list"]' class="flex-1 py-1.5 px-2 rounded-xl text-emerald-100 bg-gradient-to-r from-emerald-600/40 via-teal-600/35 to-emerald-600/40 border border-emerald-400/80 shadow-[0_0_15px_rgba(16,185,129,0.35)] text-xs font-bold flex items-center justify-center gap-1 cursor-pointer transition">
                         <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
                         <span data-i18n="shop_tab_list">Liste</span>
-                      </button>
-                      <button id="shopping-tab-btn-deals" data-action="switchShoppingTab" data-action-args='["deals"]' class="flex-1 py-1.5 px-2 rounded-xl text-gray-400 hover:text-emerald-300 hover:bg-emerald-500/10 border border-transparent transition text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer">
-                        <i data-lucide="percent" class="w-3.5 h-3.5 text-amber-400"></i>
-                        <span data-i18n="shop_tab_deals">Deals</span>
-                        <span data-i18n="shop_sale_badge" class="px-1 py-0.2 rounded-full bg-rose-500/25 text-rose-300 text-[8.5px] font-bold font-mono">Sale</span>
                       </button>
                       <button id="shopping-tab-btn-pantry" data-action="switchShoppingTab" data-action-args='["pantry"]' class="flex-1 py-1.5 px-2 rounded-xl text-gray-400 hover:text-emerald-300 hover:bg-emerald-500/10 border border-transparent transition text-xs font-semibold flex items-center justify-center gap-1 cursor-pointer">
                         <i data-lucide="package" class="w-3.5 h-3.5 text-amber-300"></i>
@@ -327,9 +322,6 @@
                         <button data-action="handleAddShoppingItem" data-action-args='["Zwiebeln"]' class="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-emerald-500/20 border border-white/10 text-[10px] text-gray-300 hover:text-emerald-200 transition cursor-pointer shrink-0" data-i18n="chip_onions">Zwiebeln</button>
                       </div>
 
-                      <!-- Smart Deal-Radar Matching Banner (Dynamisch) -->
-                      <div id="shopping-radar-banner-container" class="hidden"></div>
-
                       <!-- Offene Einkaufsliste -->
                       <div class="space-y-1">
                         <div class="flex items-center justify-between text-[10px] text-emerald-300 font-bold uppercase tracking-wider px-1">
@@ -349,12 +341,7 @@
                       </div>
                     </div>
 
-                    <!-- PANE 2: DISCOUNTER DEALS & WOCHEN-ANGEBOTE -->
-                    <div id="shopping-pane-deals" class="hidden space-y-2.5">
-                      <div id="discounter-deals-container" class="space-y-2"></div>
-                    </div>
-
-                    <!-- PANE 3: VORRATSKAMMER (PANTRY & HALTBARKEIT) -->
+                    <!-- PANE 2: VORRATSKAMMER (PANTRY & HALTBARKEIT) -->
                     <div id="shopping-pane-pantry" class="hidden space-y-2">
                       <div class="flex gap-1.5">
                         <input type="text" id="pantry-add-input" placeholder="Vorrat hinzufügen (z.B. 500g Reis, 2x Nudeln)..." class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-amber-100 placeholder-gray-500 focus:outline-none focus:border-amber-400 transition" data-keydown="submitOnEnter" data-keydown-args='["$event","handleAddPantryItem"]'>
@@ -3144,7 +3131,7 @@
               </div>
               <div>
                 <h4 class="text-xs font-bold text-white leading-tight" data-i18n="nav_shopping">Einkaufsliste</h4>
-                <p class="text-[10px] text-gray-400 mt-0.5 truncate">Artikel, Deals & Vorrat</p>
+                <p class="text-[10px] text-gray-400 mt-0.5 truncate">Artikel & Vorrat</p>
               </div>
             </div>
 

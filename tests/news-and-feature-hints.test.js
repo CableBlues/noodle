@@ -196,7 +196,7 @@ describe('News System & Feature Hints Ticker Engine', () => {
     expect(combined).toMatch(/Wecker|Timer/);
     expect(combined).toMatch(/Sound|Musik/);
     expect(combined).toMatch(/Kochen|Rezepte/);
-    expect(combined).toMatch(/Einkaufen|Spar-Radar/);
+    expect(combined).toMatch(/Einkaufen|Einkaufsliste/);
     expect(combined).toMatch(/Pause|Atem/);
     expect(combined).toMatch(/Gehirn|Ideen/);
     expect(combined).toMatch(/Clean-Coach|Aufräum/);

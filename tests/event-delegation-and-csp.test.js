@@ -52,11 +52,11 @@ describe('Phase 5 Architecture B: Event Delegation, CSP & Monolith-Aufteilung', 
 
     const btn = document.createElement('button');
     btn.setAttribute('data-action', 'switchShoppingTab');
-    btn.setAttribute('data-action-args', '["deals"]');
+    btn.setAttribute('data-action-args', '["pantry"]');
     document.body.appendChild(btn);
 
     btn.click();
-    expect(shoppingTabOpened).toBe('deals');
+    expect(shoppingTabOpened).toBe('pantry');
 
     btn.remove();
   });

@@ -233,62 +233,6 @@ describe('app-social.js: gespeicherte Inspirationen', () => {
 });
 
 // ---------------------------------------------------------------------------
-describe('app-shopping.js: Angebote vom Server', () => {
-  function loadShopping() {
-    globalThis.state = { shoppingList: [], shoppingHistory: [], pantryItems: [] };
-    globalThis.currentLang = 'de';
-    globalThis.saveState = () => {};
-    globalThis.saveHistory = () => {};
-    globalThis.renderApp = () => {};
-    globalThis.renderLucideIcons = () => {};
-    globalThis.showToast = () => {};
-    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
-    const code = fs.readFileSync(path.join(ROOT, 'app-shopping.js'), 'utf8');
-    // eslint-disable-next-line no-new-func
-    return new Function(code + `
-      return {
-        normalizeDiscountDeal,
-        renderDiscounterDeals,
-        setDeals: (d) => { globalDiscountDeals = d; },
-        setStore: (s) => { activeDiscountStore = s; }
-      };`)();
-  }
-
-  const evilDeal = {
-    id: EVIL_ID, name: XSS_IMG, store: XSS_IMG, price: '1.99', originalPrice: 2.99,
-    discountPct: '<b>50</b>', badge: XSS_IMG, unit: XSS_IMG
-  };
-
-  it('normalizeDiscountDeal erzwingt Zahlen und verwirft kaputte Angebote', () => {
-    const api = loadShopping();
-    const d = api.normalizeDiscountDeal(evilDeal);
-    expect(d.price).toBe(1.99);
-    expect(d.originalPrice).toBe(2.99);
-    expect(d.discountPct).toBe(0);
-    expect(d.id).toBe(EVIL_ID);
-    expect(api.normalizeDiscountDeal({ name: 'kaputt', price: 'abc' })).toBeNull();
-    expect(api.normalizeDiscountDeal(null)).toBeNull();
-    // gültige Angebote bleiben gleich
-    const ok = { id: 'd1', name: 'Butter', store: 'aldi', price: 1.49, originalPrice: 1.99, badge: 'Top', unit: '250g' };
-    expect(api.normalizeDiscountDeal(ok)).toEqual({ ...ok });
-  });
-
-  it('Angebotsliste maskiert Name, Markt, Badge, Einheit und nutzt data-Attribute für die ID', () => {
-    const api = loadShopping();
-    const box = container('discounter-deals-container');
-    api.setDeals([api.normalizeDiscountDeal(evilDeal)]);
-    api.setStore('all');
-    api.renderDiscounterDeals();
-    expectNoInjection(box);
-    expectNoValueInInlineHandlers(box);
-    expect(box.textContent).toContain('<img src=x onerror="alert(1)">');
-    const add = box.querySelector('[data-safe-click="addDealToShoppingList"]');
-    expect(add).not.toBeNull();
-    expect(JSON.parse(add.getAttribute('data-safe-click-args'))).toEqual([EVIL_ID]);
-  });
-});
-
-// ---------------------------------------------------------------------------
 describe('app-tasks.js: Spalten-IDs in Menüs', () => {
   it('Aufgaben-Optionsmenü nutzt data-Attribute statt onclick mit Spalten-ID', async () => {
     await import('../sport.js');

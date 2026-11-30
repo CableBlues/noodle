@@ -448,10 +448,10 @@
           <button onclick="attachToolToTask('shopping', {})" class="p-3 rounded-2xl bg-teal-500/10 hover:bg-teal-500/20 border border-teal-500/30 text-left transition flex flex-col gap-1 cursor-pointer group">
             <div class="flex items-center justify-between">
               <span class="text-lg">🛒</span>
-              <span class="text-[9px] font-mono font-bold text-teal-300 bg-teal-500/20 px-1.5 py-0.5 rounded">Deals</span>
+              <span class="text-[9px] font-mono font-bold text-teal-300 bg-teal-500/20 px-1.5 py-0.5 rounded">${tr({ de: 'Liste', en: 'List' })}</span>
             </div>
             <span class="text-xs font-bold text-teal-200 group-hover:text-teal-100">${tr({ de: 'Einkaufsliste', en: 'Shopping List' })}</span>
-            <span class="text-[10px] text-gray-400">${tr({ de: 'Gänge & Supermarkt-Radar', en: 'Aisles & Supermarket deals' })}</span>
+            <span class="text-[10px] text-gray-400">${tr({ de: 'Gänge & Vorrat', en: 'Aisles & pantry' })}</span>
           </button>
 
           <!-- 6. Brainstorming / Mindmap -->

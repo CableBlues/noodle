@@ -275,12 +275,12 @@
       action: 'shopping', icon: 'shopping-cart',
       actionTitle: { de: 'Einkaufsliste', en: 'Shopping List', es: 'Lista de compras', fr: 'Liste de courses', it: 'Lista della spesa', el: 'Λίστα αγορών' },
       text: {
-        de: 'Smarte Einkaufsliste mit automatischem Wochen-Spar-Radar und Kategorien.',
-        en: 'Smart grocery list with weekly deal radar and categorized items.',
-        es: 'Lista de la compra inteligente con radar de ofertas semanales.',
-        fr: 'Liste de courses intelligente avec radar de réductions hebdomadaires.',
-        it: 'Lista della spesa intelligente con radar offerte della settimana.',
-        el: 'Έξυπνη λίστα αγορών με ραντάρ εβδομαδιαίων προσφορών.'
+        de: 'Smarte Einkaufsliste mit Kategorien und Vorratskammer.',
+        en: 'Smart grocery list with categories and a pantry.',
+        es: 'Lista de la compra inteligente con categorías y despensa.',
+        fr: 'Liste de courses intelligente avec catégories et garde-manger.',
+        it: 'Lista della spesa intelligente con categorie e dispensa.',
+        el: 'Έξυπνη λίστα αγορών με κατηγορίες και αποθήκη τροφίμων.'
       }
     },
     {

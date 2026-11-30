@@ -1,21 +1,20 @@
 /**
- * @file tests/shopping-pantry-and-deals.test.js
+ * @file tests/shopping-and-pantry.test.js
  * @description
- * Tests für die Einkaufslisten-, Vorratskammer- und Deal-Radar-Engine (app-shopping.js).
+ * Tests für die Einkaufslisten- und Vorratskammer-Engine (app-shopping.js).
  * Testet automatische Abteilungserkennung, Mengenerfassung, Mehrfacheingabe,
- * Deal-Matching, Vorratsverwaltung mit Haltbarkeitsberechnung und Resilienz gegen fehlerhafte Werte.
+ * Vorratsverwaltung mit Haltbarkeitsberechnung und Resilienz gegen fehlerhafte Werte.
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
-describe('Einkaufslisten, Deal-Radar und Vorratskammer (app-shopping.js)', () => {
+describe('Einkaufslisten und Vorratskammer (app-shopping.js)', () => {
   beforeEach(async () => {
     localStorage.clear();
 
     // DOM vorbereiten
     document.body.innerHTML = `
       <div id="shopping-pane-list"></div>
-      <div id="shopping-pane-deals"></div>
       <div id="shopping-pane-pantry"></div>
       <div id="shopping-list-rows"></div>
       <div id="shop-badge-count" class="hidden"></div>
@@ -195,41 +194,7 @@ describe('Einkaufslisten, Deal-Radar und Vorratskammer (app-shopping.js)', () =>
     });
   });
 
-  describe('4. Deal-Radar und Preissummen-Berechnung', () => {
-    it('findet passende Discounter-Angebote für Einkaufsartikel', () => {
-      const match = window.findBestDealForShoppingItem('Hackfleisch gemischt');
-      expect(match).not.toBeNull();
-      expect(match.deal).toBeDefined();
-      expect(match.deal.price).toBeGreaterThan(0);
-    });
-
-    it('übernimmt ein Angebot direkt auf die Einkaufsliste (addDealToShoppingList)', () => {
-      window.addDealToShoppingList('deal-kaufland-01');
-
-      expect(window.state.shoppingList.length).toBe(1);
-      const item = window.state.shoppingList[0];
-      expect(item.dealInfo).toBeDefined();
-      expect(item.dealInfo.price).toBe(3.49);
-      expect(item.dealInfo.store).toBe('kaufland');
-    });
-
-    it('berechnet Gesamtsumme (calculateShoppingListTotal) korrekt und ist robust gegen NaN', () => {
-      window.state.shoppingList = [
-        { name: 'Hackfleisch', qty: 2, dealInfo: { price: 3.50 } }, // 7.00 €
-        { name: 'Kaffee', qty: 1, dealInfo: { price: 5.00 } },       // 5.00 €
-        { name: 'Kaputter Artikel', qty: NaN, dealInfo: { price: NaN } }, // NaN robust abgefangen
-        { name: 'Artikel ohne Preis', qty: 1 }                       // kein Preis
-      ];
-
-      const res = window.calculateShoppingListTotal();
-      expect(res.itemCount).toBe(4);
-      expect(res.totalNum).toBeCloseTo(12.00, 2);
-      expect(res.totalFormatted).toContain('12.00 €');
-      expect(res.hasPrices).toBe(true);
-    });
-  });
-
-  describe('5. Vorratskammer (Pantry Management)', () => {
+  describe('4. Vorratskammer (Pantry Management)', () => {
     it('fügt Vorratsartikel mit Haltbarkeitsdatum hinzu (handleAddPantryItem)', () => {
       window.handleAddPantryItem('Olivenöl', { qty: 2, expiryDays: 30 });
 
