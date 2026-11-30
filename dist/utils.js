@@ -571,6 +571,7 @@ if (typeof document !== 'undefined') {
         if (typeof ModalManager !== 'undefined' && ModalManager.closeAll) ModalManager.closeAll();
         if (typeof ModalFocusManager !== 'undefined' && ModalFocusManager.reset) ModalFocusManager.reset();
         document.querySelectorAll('.modal, [id$="-modal"], [id*="modal-"], .app-modal, .dock-popover-panel, [id^="panel-"], [id$="-dropdown"], [id*="-popover"], [id$="-popover"], [id*="dropdown-"], #task-context-dropdown, #header-sound-volume-popover, .context-menu, .noodle-window-box, .noodle-floating-tool-window').forEach(el => {
+          if (isInnerPanelPart(el)) return;
           el.classList.add('hidden');
           el.style.removeProperty('display');
           el.classList.remove('noodle-panel-peeking', 'noodle-panel-pinned', 'noodle-panel-fullscreen', 'noodle-panel-focused');
@@ -587,6 +588,21 @@ if (typeof document !== 'undefined') {
 }
 
 const _lucideSvgCache = new Map();
+
+/**
+ * Erkennt Teile INNERHALB eines Fensters, deren ID zufällig mit "panel-" beginnt
+ * (z. B. #panel-health-content, #panel-news-ticker-dot). Solche Elemente dürfen
+ * beim "Alles schließen" nicht ausgeblendet werden, sonst bleibt das Fenster beim
+ * nächsten Öffnen leer. Echte Fenster, Dropdowns und Popover sind keine Innenteile.
+ */
+function isInnerPanelPart(el) {
+  if (!el || !el.id || el.id.indexOf('panel-') !== 0) return false;
+  if (el.matches && el.matches('.dock-popover-panel, .noodle-window-box, .noodle-floating-tool-window, [id$="-dropdown"], [id*="-popover"], [id*="dropdown-"], .context-menu, .task-options-menu, [data-task-menu], .popover')) return false;
+  const parent = el.parentElement;
+  return !!(parent && parent.closest && parent.closest('[id^="panel-"], .dock-popover-panel'));
+}
+if (typeof window !== 'undefined') window.isInnerPanelPart = isInnerPanelPart;
+if (typeof globalThis !== 'undefined') globalThis.isInnerPanelPart = isInnerPanelPart;
 
 function getLucideSvg(name, classNames = '', extraAttrs = '') {
   if (!name) return '';

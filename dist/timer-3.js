@@ -1501,7 +1501,25 @@ function updateTimerUI() {
   if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
+// Markiert auf der Handy-Fokusseite den Chip, der zur tatsächlich eingestellten Dauer passt.
+// (Vorher war „25m“ fest im HTML markiert, obwohl der Timer mit einer anderen Dauer startete.)
+const TIMER_CHIP_ACTIVE_CLASSES = ['bg-purple-600/30', 'border-purple-400', 'text-white'];
+const TIMER_CHIP_INACTIVE_CLASSES = ['bg-white/5', 'hover:bg-purple-500/20', 'border-white/10', 'text-gray-300'];
+
+function syncTimerPresetChips() {
+  if (typeof document === 'undefined') return;
+  const initial = (typeof timerInitialSeconds !== 'undefined' && timerInitialSeconds > 0) ? timerInitialSeconds : timerSeconds;
+  const activeMins = Math.round((Number(initial) || 0) / 60);
+  document.querySelectorAll('[data-timer-preset]').forEach(chip => {
+    const isActive = Number(chip.getAttribute('data-timer-preset')) === activeMins;
+    TIMER_CHIP_ACTIVE_CLASSES.forEach(c => chip.classList.toggle(c, isActive));
+    TIMER_CHIP_INACTIVE_CLASSES.forEach(c => chip.classList.toggle(c, !isActive));
+    chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+}
+
 function updateTimerDisplay() {
+  try { syncTimerPresetChips(); } catch (e) {}
   const isNegative = timerSeconds < 0;
   const absoluteSeconds = Math.abs(timerSeconds);
   const mins = Math.floor(absoluteSeconds / 60);
@@ -1987,6 +2005,7 @@ if (typeof globalThis !== 'undefined') {
   globalThis.resetTimer = resetTimer;
   globalThis.updateTimerUI = updateTimerUI;
   globalThis.updateTimerDisplay = updateTimerDisplay;
+  globalThis.syncTimerPresetChips = syncTimerPresetChips;
   globalThis.startTaskChronometer = startTaskChronometer;
   globalThis.startChronometer = startChronometer;
   globalThis.stopChronometer = stopChronometer;
@@ -1994,4 +2013,11 @@ if (typeof globalThis !== 'undefined') {
   globalThis.setTimerAudioMode = setTimerAudioMode;
   globalThis.playCurrentTimerBackgroundAudio = playCurrentTimerBackgroundAudio;
   globalThis.stopTimerBackgroundAudio = stopTimerBackgroundAudio;
+}
+
+// Beim Laden die festen Platzhalter im HTML (z. B. „02:00“) durch den echten Timerwert ersetzen
+if (typeof document !== 'undefined') {
+  const initTimerDisplayOnLoad = () => { try { if (!timerRunning) updateTimerDisplay(); } catch (e) {} };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTimerDisplayOnLoad);
+  else setTimeout(initTimerDisplayOnLoad, 0);
 }

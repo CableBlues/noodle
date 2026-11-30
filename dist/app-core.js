@@ -508,6 +508,8 @@ function closeAllPanelsAndModals() {
   // 6. Close all dock popover panels, dropdowns, context menus, and hover popovers
   const allPanels = document.querySelectorAll('.dock-popover-panel, [id^="panel-"], [id$="-dropdown"], [id*="-popover"], [id$="-popover"], [id*="dropdown-"], #task-context-dropdown, #header-sound-volume-popover, .context-menu, .task-options-menu, [data-task-menu], .popover');
   allPanels.forEach(p => {
+    // Innenteile eines Fensters (z. B. #panel-health-content) nicht ausblenden, sonst bleibt das Fenster leer
+    if (typeof isInnerPanelPart === 'function' && isInnerPanelPart(p)) return;
     p.classList.add('hidden');
     p.style.display = '';
     p.classList.remove('noodle-panel-peeking', 'noodle-panel-pinned', 'noodle-panel-focused', 'ticker-popover-open', 'is-dj-mode');
