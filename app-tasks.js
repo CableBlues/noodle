@@ -440,6 +440,20 @@ function submitAddListInline() {
 
 let openColumnOptionsMenuId = null;
 let columnMenuCloseTimer = null;
+// Per Klick geöffnetes Spaltenmenü bleibt offen, bis außerhalb geklickt oder eine Aktion gewählt wird
+let columnMenuPinned = false;
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', (ev) => {
+    if (!columnMenuPinned) return;
+    const dd = document.getElementById('column-options-dropdown');
+    if (!dd) { columnMenuPinned = false; return; }
+    const target = ev.target;
+    if (dd.contains(target)) return;
+    if (target && target.closest && target.closest('.column-options-btn')) return;
+    closeColumnOptionsMenu(true);
+  }, true);
+}
 
 function cancelCloseColumnOptionsMenu() {
   if (columnMenuCloseTimer) {
@@ -450,6 +464,7 @@ function cancelCloseColumnOptionsMenu() {
 
 function scheduleCloseColumnOptionsMenu(delay = 250) {
   cancelCloseColumnOptionsMenu();
+  if (columnMenuPinned) return;
   columnMenuCloseTimer = setTimeout(() => {
     closeColumnOptionsMenu();
   }, delay);
@@ -465,10 +480,13 @@ function closeColumnOptionsMenu(force = false) {
   }
   if (existing) existing.remove();
   openColumnOptionsMenuId = null;
+  columnMenuPinned = false;
 }
 
-function openColumnOptionsMenu(colId, btnEl) {
+function openColumnOptionsMenu(colId, btnEl, viaClick = false) {
   cancelCloseColumnOptionsMenu();
+  // Solange ein Menü per Klick festgehalten ist, öffnet Überfahren kein anderes Menü
+  if (columnMenuPinned && !viaClick) return;
   if (openColumnOptionsMenuId === colId && document.getElementById('column-options-dropdown')) {
     return;
   }
@@ -488,6 +506,15 @@ function openColumnOptionsMenu(colId, btnEl) {
   dropdown.className = 'fixed z-[100000] w-48 bg-[#12111a]/95 border border-white/15 rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.75)] backdrop-blur-2xl p-1.5 text-xs text-gray-200 animate-fade-in divide-y divide-white/[0.08] space-y-1';
   dropdown.onmouseenter = cancelCloseColumnOptionsMenu;
   dropdown.onmouseleave = () => scheduleCloseColumnOptionsMenu(200);
+  // Wahl einer Aktion schließt das Menü (Capture-Phase, weil Aktionen stopPropagation aufrufen)
+  dropdown.addEventListener('click', (ev) => {
+    const actionBtn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+    if (actionBtn && dropdown.contains(actionBtn)) {
+      setTimeout(() => {
+        if (document.getElementById('column-options-dropdown') === dropdown) closeColumnOptionsMenu(true);
+      }, 0);
+    }
+  }, true);
 
   let actionsHtml = '';
   let cleaningMenuHtml = '';
@@ -583,12 +610,19 @@ function toggleColumnOptionsMenu(colId, e) {
     e.stopPropagation();
     e.preventDefault();
   }
-  if (openColumnOptionsMenuId === colId && document.getElementById('column-options-dropdown')) {
-    closeColumnOptionsMenu();
-  } else {
-    const btn = e ? e.currentTarget : null;
-    openColumnOptionsMenu(colId, btn);
+  const isOpen = openColumnOptionsMenuId === colId && document.getElementById('column-options-dropdown');
+  if (isOpen && columnMenuPinned) {
+    // Zweiter Klick auf ⋮ schließt das festgehaltene Menü
+    closeColumnOptionsMenu(true);
+    return;
   }
+  if (!isOpen) {
+    const btn = e ? e.currentTarget : null;
+    openColumnOptionsMenu(colId, btn, true);
+  }
+  // Per Hover geöffnet oder neu geöffnet: Klick hält das Menü offen
+  cancelCloseColumnOptionsMenu();
+  columnMenuPinned = !!document.getElementById('column-options-dropdown');
 }
 
 async function clearColumnTasks(colId, e) {

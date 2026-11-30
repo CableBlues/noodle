@@ -635,6 +635,56 @@ function estimateTaskDuration(rawItem, taskText, cat, totalSteps = 0) {
  * Intelligente Priorisierungs-Engine fuer "Was nun?"
  * Berechnet fuer jede offene Aufgabe einen qualifizierten Score
  */
+/**
+ * Anklickbare Teilschritt-Liste für den „Was nun?“-Vorschlag.
+ * Ein Klick hakt den Schritt ab und zeichnet nur diese Liste neu (der Vorschlag bleibt derselbe).
+ */
+function buildWhatNowStepsListHtml(task, steps, completedIndices) {
+  if (!steps || steps.length === 0) return '';
+  const done = completedIndices || [];
+  return `
+      <div id="whatnow-steps-list" class="mt-1 pt-2 border-t border-white/10 space-y-1.5">
+        <div class="flex items-center justify-between text-[10px] text-amber-300 font-bold uppercase tracking-wider">
+          <span class="flex items-center gap-1"><i data-lucide="footprints" class="w-3 h-3 text-amber-400"></i> Teilschritte (${done.length}/${steps.length})</span>
+          <span class="text-[9px] text-gray-400">Direkt anklickbar</span>
+        </div>
+        <div class="space-y-1 max-h-32 overflow-y-auto pr-1 custom-scrollbar">
+          ${steps.map((st, sIdx) => {
+            const isDone = done.includes(sIdx);
+            const clText = (typeof cleanStepText === 'function') ? cleanStepText(st) : st;
+            return `
+              <div ${safeOnClick('toggleCustomStepCheck;refreshWhatNowStepsList', [[task, sIdx, '$event'], []])} class="whatnow-step-row flex items-center gap-2 p-1.5 rounded-lg bg-black/40 hover:bg-white/5 border border-white/5 transition cursor-pointer text-left">
+                <input type="checkbox" ${isDone ? 'checked' : ''} ${safeOnClick('toggleCustomStepCheck;refreshWhatNowStepsList', [[task, sIdx, '$event'], []], { stop: true })} class="w-3.5 h-3.5 accent-amber-400 rounded cursor-pointer shrink-0" aria-label="Teilschritt abhaken: ${escapeHtml(clText)}" />
+                <span class="text-[11px] leading-snug break-words ${isDone ? 'line-through text-emerald-400 opacity-60' : 'text-gray-200'}">${escapeHtml(clText)}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+}
+
+function refreshWhatNowStepsList() {
+  const listEl = document.getElementById('whatnow-steps-list');
+  const chosen = (typeof currentWhatNowChosen !== 'undefined') ? currentWhatNowChosen : null;
+  if (!listEl || !chosen || !chosen.task) return;
+  const steps = (typeof getTaskStepsList === 'function') ? getTaskStepsList(chosen.task) : [];
+  const done = (state.completedSteps && state.completedSteps[chosen.task]) ? state.completedSteps[chosen.task] : [];
+  const wrap = document.createElement('div');
+  wrap.innerHTML = buildWhatNowStepsListHtml(chosen.task, steps, done);
+  const fresh = wrap.firstElementChild;
+  if (fresh) listEl.replaceWith(fresh);
+  if (typeof bindSafeActions === 'function') bindSafeActions(fresh || document);
+  const countEl = document.getElementById('whatnow-steps-count');
+  if (countEl) countEl.textContent = `${done.length}/${steps.length} Schritte`;
+  if (typeof lucide !== 'undefined' && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
+}
+
+if (typeof window !== 'undefined') {
+  window.buildWhatNowStepsListHtml = buildWhatNowStepsListHtml;
+  window.refreshWhatNowStepsList = refreshWhatNowStepsList;
+}
+
 function pickRandomTask() {
   const box = document.getElementById('helper-pick-box');
   if (!box) return;
@@ -798,29 +848,7 @@ function pickRandomTask() {
 
   const catLabel = typeof t === 'function' ? t(chosen.cat) : chosen.cat;
 
-  let stepsListHtml = '';
-  if (steps && steps.length > 0) {
-    stepsListHtml = `
-      <div class="mt-3 pt-2.5 border-t border-white/10 space-y-1.5">
-        <div class="flex items-center justify-between text-[10px] text-amber-300 font-bold uppercase tracking-wider">
-          <span class="flex items-center gap-1"><i data-lucide="footprints" class="w-3 h-3 text-amber-400"></i> Teilschritte (${completedIndices.length}/${steps.length})</span>
-          <span class="text-[9px] text-gray-400">Direkt anklickbar</span>
-        </div>
-        <div class="space-y-1 max-h-32 overflow-y-auto pr-1 custom-scrollbar">
-          ${steps.map((st, sIdx) => {
-            const isDone = completedIndices.includes(sIdx);
-            const clText = (typeof cleanStepText === 'function') ? cleanStepText(st) : st;
-            return `
-              <div ${safeOnClick('toggleCustomStepCheck;pickRandomTask', [[chosen.task, sIdx, '$event'], []])} class="flex items-center gap-2 p-1.5 rounded-lg bg-black/40 hover:bg-white/5 border border-white/5 transition cursor-pointer text-left">
-                <input type="checkbox" ${isDone ? 'checked' : ''} ${safeOnClick('toggleCustomStepCheck;pickRandomTask', [[chosen.task, sIdx, '$event'], []], { stop: true })} class="w-3.5 h-3.5 accent-amber-400 rounded cursor-pointer shrink-0" />
-                <span class="text-[11px] leading-snug break-words ${isDone ? 'line-through text-emerald-400 opacity-60' : 'text-gray-200'}">${escapeHtml(clText)}</span>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
-  }
+  const stepsListHtml = buildWhatNowStepsListHtml(chosen.task, steps, completedIndices);
 
   box.className = "p-3 sm:p-4 rounded-2xl bg-white/[0.025] border border-white/10 space-y-2.5 text-left transition-all duration-300";
   box.innerHTML = `
@@ -838,7 +866,7 @@ function pickRandomTask() {
         ${steps && steps.length > 0 ? `
           <span class="px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-amber-300/90 text-[10px] font-mono flex items-center gap-1">
             <i data-lucide="footprints" class="w-3 h-3 text-amber-400"></i>
-            <span>${completedIndices.length}/${steps.length} Schritte</span>
+            <span id="whatnow-steps-count">${completedIndices.length}/${steps.length} Schritte</span>
           </span>
         ` : ''}
       </div>
@@ -852,11 +880,12 @@ function pickRandomTask() {
       <h2 class="text-base sm:text-lg font-display font-bold text-white leading-snug tracking-tight break-words">
         ${escapeHtml(chosen.task)}
       </h2>
+      ${stepsListHtml ? stepsListHtml : `
       <!-- Creative Sparks Bar (wie im Brainstorming Studio) -->
       <div class="p-2 rounded-xl bg-white/[0.03] border border-white/10 flex items-center gap-2 text-xs text-gray-200">
         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
         <span class="truncate leading-normal"><strong class="text-white font-semibold">Schritt 1:</strong> <span class="text-teal-200/90 font-medium">${escapeHtml(firstStep)}</span></span>
-      </div>
+      </div>`}
     </div>
 
     <!-- Interaktive Dauer-Auswahl (Filter-Chips wie im Brainstorming & Statistik Dashboard) -->

@@ -829,3 +829,87 @@
   }
 }
 
+
+/* ==========================================================================
+   MENÜ & EINSTELLUNGEN (#mobile-menu-drawer): immer deckend, nie unter der Leiste
+   Hintergrund ausdrücklich undurchsichtig setzen (unabhängig von Theme-Variablen,
+   Backdrop-Filtern oder Fade-Animationen), damit darunterliegende Seiten wie
+   „Tools“ nicht durchscheinen.
+   ========================================================================== */
+#mobile-menu-drawer > .mobile-modal-card {
+  background-color: var(--bg-modal, #11101c) !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  isolation: isolate;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  #mobile-menu-drawer > .mobile-modal-card {
+    background-color: #11101c !important;
+    /* Platz für die untere Navigationsleiste lassen, damit die letzte Zeile sichtbar bleibt */
+    max-height: calc(100dvh - 76px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #mobile-menu-drawer {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ==========================================================================
+   TOUCH-ZIELE MIND. 44×44 PX (NUR HANDY)
+   Die sichtbare Größe bleibt gleich; nur die unsichtbare Tippfläche wird über
+   ein Pseudo-Element auf mindestens 44×44 px erweitert und mittig ausgerichtet.
+   ========================================================================== */
+@media (max-width: 768px) {
+  :where(button, [role="button"], a.mobile-nav-item, .mobile-tab-btn) {
+    position: relative;
+  }
+  :where(button, [role="button"], .mobile-tab-btn):not(.mobile-nav-item):not([class*="after:"])::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+    background: transparent;
+    pointer-events: auto;
+  }
+}
+
+/* Abstände so weit erhöhen, dass sich die 44-px-Tippflächen benachbarter Knöpfe nicht überdecken */
+@media (max-width: 768px) {
+  /* Aufgabenzeilen: Zeile mind. 44 px hoch (die Zeilen begrenzen ihre Kinder per contain:content) */
+  #app main article .group[draggable="true"] {
+    min-height: 44px !important;
+  }
+  /* Kopfzeile: Rückgängig / Neue Aufgabe */
+  div:has(> #mobile-header-undo-btn) {
+    column-gap: 10px !important;
+  }
+  /* Listen-Tabs: oben Platz für die Tippfläche lassen, Layout bleibt gleich */
+  #mobile-category-tabs {
+    padding-top: 5px !important;
+    margin-top: -3px !important;
+  }
+  /* Mini-Player: Play/Pause und Stopp */
+  div:has(> #mini-player-playpause-btn) {
+    column-gap: 12px !important;
+  }
+  /* Fokus-Timer: Dauer-Chips in zwei Reihen */
+  .mobile-timer-preset-row {
+    row-gap: 14px !important;
+  }
+}
+@media (max-width: 768px) {
+  /* 2 px Abstand zur Zeilenkante, damit die 44-px-Tippfläche nicht abgeschnitten wird */
+  #app main article .group[draggable="true"] {
+    padding-left: 12px !important;
+  }
+  #app main article .group[draggable="true"] > .absolute.right-1\.5 {
+    right: 8px !important;
+  }
+  #app main article .column-options-btn {
+    margin-right: 4px !important;
+  }
+}
