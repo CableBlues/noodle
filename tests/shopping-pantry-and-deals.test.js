@@ -242,21 +242,22 @@ describe('Einkaufslisten, Deal-Radar und Vorratskammer (app-shopping.js)', () =>
 
     it('berechnet die Frischeampel korrekt (getPantryItemFreshness)', () => {
       const now = new Date();
+      const localISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
       // 1. Abgelaufen vor 2 Tagen
-      const pastDate = new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      const pastDate = localISO(new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000));
       const expiredFreshness = window.getPantryItemFreshness({ expiresAt: pastDate });
       expect(expiredFreshness.status).toBe('expired');
       expect(expiredFreshness.daysLeft).toBeLessThan(0);
 
       // 2. Heute ablaufend
-      const todayDate = now.toISOString().split('T')[0];
+      const todayDate = localISO(now);
       const todayFreshness = window.getPantryItemFreshness({ expiresAt: todayDate });
       expect(todayFreshness.status).toBe('warning');
       expect(todayFreshness.daysLeft).toBe(0);
 
       // 3. Haltbar für 10 Tage
-      const futureDate = new Date(now.getTime() + 10 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      const futureDate = localISO(new Date(now.getTime() + 10 * 24 * 60 * 60 * 1000));
       const goodFreshness = window.getPantryItemFreshness({ expiresAt: futureDate });
       expect(goodFreshness.status).toBe('good');
       expect(goodFreshness.daysLeft).toBeGreaterThan(3);

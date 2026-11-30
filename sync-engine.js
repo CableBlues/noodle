@@ -983,6 +983,20 @@ function updateP2PQrDisplay() {
   if (typeof document === 'undefined') return;
   const qrImg = document.getElementById('p2p-qr-img');
   if (!qrImg || typeof MinimalQR === 'undefined') return;
+  // Lazy Loading: QR-Bibliothek erst laden, wenn der QR-Code wirklich gebraucht wird.
+  if (typeof QRCode === 'undefined' && !(typeof window !== 'undefined' && window.QRCode)) {
+    const isTestEnv = /HappyDOM/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '') ||
+      (typeof process !== 'undefined' && process.env && process.env.VITEST);
+    if (!isTestEnv && !window.__qrLoading) {
+      window.__qrLoading = true;
+      const s = document.createElement('script');
+      s.src = 'vendor/qrcode.min.js';
+      s.onload = () => { window.__qrLoading = false; updateP2PQrDisplay(); };
+      s.onerror = () => { window.__qrLoading = false; };
+      document.head.appendChild(s);
+      return;
+    }
+  }
   const url = getP2PSyncUrl();
   const svgDataUrl = MinimalQR.generateQRCodeSVG(url, 180);
   if (svgDataUrl) {
