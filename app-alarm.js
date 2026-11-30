@@ -788,6 +788,9 @@ function stopContinuousAlarmRinging(removeModal = true) {
 }
 
 function dismissActiveAlarm(reminderId = null) {
+  // Nur melden, wenn wirklich ein Alarm klingelte oder ein Fenster offen war.
+  // Sonst erscheint die Meldung auch beim "Alles schließen" (z. B. beim Start).
+  const wasActive = !!(activeAlarmData || reminderId || document.getElementById('alarm-modal'));
   stopContinuousAlarmRinging(true);
   if (reminderId) {
     const r = (alarmState.reminders || []).find(x => x.id === reminderId);
@@ -797,7 +800,7 @@ function dismissActiveAlarm(reminderId = null) {
       renderAlarmPanel();
     }
   }
-  if (typeof showToast === 'function') showToast('Alarm beendet 🔕');
+  if (wasActive && typeof showToast === 'function') showToast('Alarm beendet 🔕');
 }
 
 function snoozeAlarm(minutes = 5) {
