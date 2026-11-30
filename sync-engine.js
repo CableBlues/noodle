@@ -1394,6 +1394,30 @@ async function handleLogout() {
 }
 window.handleLogout = handleLogout;
 
+async function handleDeleteAccount() {
+  const msg = tr({
+    de: 'Dein Konto und alle Cloud-Daten werden unwiderruflich gelöscht. Lokale Daten auf diesem Gerät bleiben erhalten. Wirklich löschen?',
+    en: 'Your account and all cloud data will be permanently deleted. Local data on this device stays. Really delete?'
+  });
+  const confirmed = typeof showConfirmDialog === 'function' ? await showConfirmDialog({
+    title: tr({ de: 'Konto löschen?', en: 'Delete account?' }),
+    message: msg,
+    confirmText: tr({ de: 'Endgültig löschen', en: 'Delete permanently' }),
+    isDanger: true,
+    icon: 'trash-2'
+  }) : confirm(msg);
+  if (!confirmed || typeof FlowAuth === 'undefined') return;
+  const res = await FlowAuth.deleteAccount();
+  if (typeof showToast === 'function') {
+    showToast(res.success
+      ? (res.accountDeleted
+        ? tr({ de: 'Konto und Cloud-Daten gelöscht.', en: 'Account and cloud data deleted.' })
+        : tr({ de: 'Cloud-Daten gelöscht und abgemeldet. Das Konto selbst bleibt bestehen.', en: 'Cloud data deleted and logged out. The account itself remains.' }))
+      : tr({ de: 'Löschen fehlgeschlagen: ', en: 'Deletion failed: ' }) + (res.error || ''));
+  }
+}
+window.handleDeleteAccount = handleDeleteAccount;
+
 // Initialisierung bei DOMContentLoaded
 if (typeof window !== 'undefined') {
   window.MinimalQR = MinimalQR;
