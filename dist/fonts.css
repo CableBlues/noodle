@@ -5,28 +5,28 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./fonts/plus-jakarta-sans-400.ttf') format('truetype');
+  src: url('./fonts/plus-jakarta-sans-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('./fonts/plus-jakarta-sans-500.ttf') format('truetype');
+  src: url('./fonts/plus-jakarta-sans-500.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('./fonts/plus-jakarta-sans-600.ttf') format('truetype');
+  src: url('./fonts/plus-jakarta-sans-600.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('./fonts/plus-jakarta-sans-700.ttf') format('truetype');
+  src: url('./fonts/plus-jakarta-sans-700.woff2') format('woff2');
 }
 
 @font-face {
@@ -34,14 +34,14 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('./fonts/space-grotesk-500.ttf') format('truetype');
+  src: url('./fonts/space-grotesk-500.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Space Grotesk';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('./fonts/space-grotesk-700.ttf') format('truetype');
+  src: url('./fonts/space-grotesk-700.woff2') format('woff2');
 }
 
 @font-face {
@@ -49,14 +49,14 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./fonts/caveat-400.ttf') format('truetype');
+  src: url('./fonts/caveat-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Caveat';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('./fonts/caveat-700.ttf') format('truetype');
+  src: url('./fonts/caveat-700.woff2') format('woff2');
 }
 
 @font-face {
@@ -64,12 +64,12 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('./fonts/playfair-display-400.ttf') format('truetype');
+  src: url('./fonts/playfair-display-400.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Playfair Display';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('./fonts/playfair-display-700.ttf') format('truetype');
+  src: url('./fonts/playfair-display-700.woff2') format('woff2');
 }

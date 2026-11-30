@@ -86,16 +86,16 @@ describe('Offline Capability & PWA Assets (Production Code)', () => {
 
   it('All local font weight files exist and have non-trivial size (> 10KB)', () => {
     const fontFiles = [
-      'plus-jakarta-sans-400.ttf',
-      'plus-jakarta-sans-500.ttf',
-      'plus-jakarta-sans-600.ttf',
-      'plus-jakarta-sans-700.ttf',
-      'space-grotesk-500.ttf',
-      'space-grotesk-700.ttf',
-      'caveat-400.ttf',
-      'caveat-700.ttf',
-      'playfair-display-400.ttf',
-      'playfair-display-700.ttf'
+      'plus-jakarta-sans-400.woff2',
+      'plus-jakarta-sans-500.woff2',
+      'plus-jakarta-sans-600.woff2',
+      'plus-jakarta-sans-700.woff2',
+      'space-grotesk-500.woff2',
+      'space-grotesk-700.woff2',
+      'caveat-400.woff2',
+      'caveat-700.woff2',
+      'playfair-display-400.woff2',
+      'playfair-display-700.woff2'
     ];
 
     fontFiles.forEach(file => {

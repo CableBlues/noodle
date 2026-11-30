@@ -8,7 +8,7 @@
  * verlässlich auch ohne bestehende Internetverbindung.
  */
 
-const CACHE_NAME = 'noodle-cache-v107079058';
+const CACHE_NAME = 'noodle-cache-v745283228';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -57,16 +57,16 @@ const ASSETS_TO_CACHE = [
   './favicon.png',
   './favicon.svg',
   './fonts.css',
-  './fonts/caveat-400.ttf',
-  './fonts/caveat-700.ttf',
-  './fonts/playfair-display-400.ttf',
-  './fonts/playfair-display-700.ttf',
-  './fonts/plus-jakarta-sans-400.ttf',
-  './fonts/plus-jakarta-sans-500.ttf',
-  './fonts/plus-jakarta-sans-600.ttf',
-  './fonts/plus-jakarta-sans-700.ttf',
-  './fonts/space-grotesk-500.ttf',
-  './fonts/space-grotesk-700.ttf',
+  './fonts/caveat-400.woff2',
+  './fonts/caveat-700.woff2',
+  './fonts/playfair-display-400.woff2',
+  './fonts/playfair-display-700.woff2',
+  './fonts/plus-jakarta-sans-400.woff2',
+  './fonts/plus-jakarta-sans-500.woff2',
+  './fonts/plus-jakarta-sans-600.woff2',
+  './fonts/plus-jakarta-sans-700.woff2',
+  './fonts/space-grotesk-500.woff2',
+  './fonts/space-grotesk-700.woff2',
   './helper-brainstorm.js',
   './helper-clarity.js',
   './helper-cleaning.js',
