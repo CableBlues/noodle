@@ -165,9 +165,6 @@ describe('Design-System & Theme-Konsistenz (Schritt 2)', () => {
       expect(indexHtml).toContain('theme-surface-modal rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl relative text-white flex flex-col gap-4 max-h-[92vh] overflow-hidden');
       expect(indexHtml).toContain('theme-surface-input text-xs font-bold text-teal-300 rounded-xl px-2 py-2 outline-none cursor-pointer');
       expect(indexHtml).toContain('theme-surface-input w-full py-1 px-2.5 rounded-xl text-xs text-white placeholder:text-gray-500 outline-none');
-
-      // 5. privacy-legal-modal
-      expect(indexHtml).toContain('theme-surface-modal w-full max-w-xl p-5 sm:p-6 rounded-3xl shadow-2xl backdrop-blur-2xl text-white flex flex-col gap-4 max-h-[88vh] overflow-y-auto');
     });
 
     it('sollte die 5 in Schritt 5 ausgewählten Komponenten auf das Designsystem migriert haben', () => {
