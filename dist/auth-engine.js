@@ -287,7 +287,7 @@ const FlowAuth = (function() {
 
     if (supabaseClient) {
       try {
-        let redirectUrl = 'https://cableblues.github.io/Flow-Organiser/';
+        let redirectUrl = 'https://cableblues.github.io/noodle/';
         if (typeof window !== 'undefined' && window.location && window.location.origin) {
           redirectUrl = window.location.origin + window.location.pathname;
         }
@@ -330,7 +330,7 @@ const FlowAuth = (function() {
 
     if (supabaseClient) {
       try {
-        let redirectUrl = 'https://cableblues.github.io/Flow-Organiser/';
+        let redirectUrl = 'https://cableblues.github.io/noodle/';
         if (typeof window !== 'undefined' && window.location && window.location.origin) {
           redirectUrl = window.location.origin + window.location.pathname;
         }
@@ -349,6 +349,32 @@ const FlowAuth = (function() {
     }
 
     return { success: false, error: 'Supabase-Dienst nicht verfügbar.' };
+  }
+
+  // Löscht Cloud-Daten und Konto. Braucht die SQL-Funktion delete_own_account()
+  // (siehe supabase-policies.sql). Ohne sie werden wenigstens die Sync-Daten gelöscht.
+  async function deleteAccount() {
+    if (!supabaseClient || !currentSession) {
+      return { success: false, error: 'Nicht angemeldet.' };
+    }
+    try {
+      const { error } = await supabaseClient.rpc('delete_own_account');
+      if (!error) {
+        await signOut();
+        return { success: true, accountDeleted: true };
+      }
+      const uid = currentUser && currentUser.id;
+      if (uid) {
+        const del = await supabaseClient.from('flow_sync').delete().eq('user_id', uid);
+        if (!del.error) {
+          await signOut();
+          return { success: true, accountDeleted: false };
+        }
+      }
+      return { success: false, error: error.message || 'Löschen fehlgeschlagen.' };
+    } catch (e) {
+      return { success: false, error: e.message || 'Verbindungsfehler.' };
+    }
   }
 
   async function signOut() {
@@ -466,6 +492,7 @@ const FlowAuth = (function() {
     signInWithMagicLink,
     requestPasswordReset,
     signOut,
+    deleteAccount,
     getUser,
     getSession,
     getSyncToken,

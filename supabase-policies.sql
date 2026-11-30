@@ -145,3 +145,25 @@ CREATE POLICY "Room members can send room messages"
   TO authenticated
   WITH CHECK (public.is_room_member(topic, auth.uid()));
 
+
+
+-- ==============================================================================
+-- 6. Konto selbst löschen (DSGVO): wird von der App per rpc('delete_own_account') aufgerufen.
+-- Löscht den eigenen Auth-Benutzer; flow_sync und room_members fallen per ON DELETE CASCADE mit.
+-- Im Supabase SQL-Editor einmal ausführen.
+-- ==============================================================================
+CREATE OR REPLACE FUNCTION public.delete_own_account()
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, auth
+AS $$
+BEGIN
+  IF auth.uid() IS NULL THEN
+    RAISE EXCEPTION 'not authenticated';
+  END IF;
+  DELETE FROM auth.users WHERE id = auth.uid();
+END;
+$$;
+REVOKE ALL ON FUNCTION public.delete_own_account() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.delete_own_account() TO authenticated;
