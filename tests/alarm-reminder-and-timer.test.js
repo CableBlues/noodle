@@ -258,6 +258,15 @@ describe('Alarm-, Reminder- und Timer-Engine (app-alarm.js)', () => {
       expect(window.getAlarmState().reminders.find(r => r.id === rem.id).completed).toBe(true);
       expect(window.showToast).toHaveBeenCalled();
     });
+
+    it('dismissActiveAlarm zeigt keine Meldung, wenn gar kein Alarm aktiv war (z. B. beim "Alles schließen")', () => {
+      window.initAlarmReminder();
+      window.showToast.mockClear();
+
+      window.dismissActiveAlarm();
+
+      expect(window.showToast).not.toHaveBeenCalledWith(expect.stringContaining('Alarm beendet'));
+    });
   });
 
   describe('6. Einstellungen und Sound-Konfiguration', () => {
