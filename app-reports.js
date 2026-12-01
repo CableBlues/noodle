@@ -930,16 +930,6 @@ function printReport() {
   }
 }
 
-function submitFeedback() {
-  const text = document.getElementById('feedback-text').value;
-  if (text.trim()) {
-    const mailtoUrl = `mailto:jmonke@gmail.com?subject=Noodle App Feedback&body=${encodeURIComponent(text)}`;
-    window.location.href = mailtoUrl;
-    showToast(tr({ de: 'E-Mail-Entwurf geöffnet! ❤️', en: 'Email draft opened! ❤️', es: '¡Borrador de email abierto! ❤️', el: 'Το προσχέδιο email άνοιξε! ❤️', fr: 'Brouillon d\'email ouvert ! ❤️', it: 'Bozza email aperta! ❤️' }));
-    document.getElementById('feedback-text').value = ''; togglePanel('feedback');
-  }
-}
-
 function renderZenSubtasks(taskText) {
   const container = document.getElementById('zen-task-steps-container');
   if (!container) return;
@@ -1093,24 +1083,6 @@ function submitZenDistraction() {
   }));
 }
 
-function updateMissedTasksList() {
-  const container = document.getElementById('report-missed-tasks-list'); if (!container) return; container.innerHTML = '';
-  const missed = []; const todayISO = new Date().toISOString().split('T')[0];
-  (state.items.daily || []).forEach(task => { missed.push({ task: typeof task === 'object' ? task.task : task, tag: tr({ de: 'Täglich', en: 'Daily', es: 'Diario', el: 'Καθημερινά', fr: 'Quotidien', it: 'Giornaliero' }) }); });
-  (state.items.weekly || []).forEach(task => { missed.push({ task: typeof task === 'object' ? task.task : task, tag: tr({ de: 'Wöchentlich', en: 'Weekly', es: 'Semanal', el: 'Εβδομαδιαία', fr: 'Hebdomadaire', it: 'Settimanale' }) }); });
-  (state.items.todo || []).forEach(task => { missed.push({ task: typeof task === 'object' ? task.task : task, tag: 'Todo' }); });
-  (state.items.occasionally || []).forEach(task => { missed.push({ task: typeof task === 'object' ? task.task : task, tag: tr({ de: 'Gelegentliche', en: 'Occasionally', es: 'Ocasionales', el: 'Περιστασιακά', fr: 'Occasionnel', it: 'Occasionale' }) }); });
-  (state.items.termine || []).forEach(task => { if (task.date === todayISO) { missed.push({ task: task.task, tag: tr({ de: 'Termin heute', en: 'Appointment', es: 'Cita hoy', el: 'Ραντεβού σήμερα', fr: 'RDV aujourd\'hui', it: 'Appuntamento oggi' }) }); } });
-  if (missed.length === 0) { container.innerHTML = `<div class="text-emerald-400 italic text-[10px] py-1 text-center font-semibold">${tr({ de: '🎉 Alles erledigt! Großartige Leistung.', en: '🎉 All done! Great job.', es: '🎉 ¡Todo listo! Gran trabajo.', el: '🎉 Όλα έτοιμα! Εξαιρετική δουλειά.', fr: '🎉 Tout est fait ! Excellent travail.', it: '🎉 Tutto fatto! Ottimo lavoro.' })}</div>`; } 
-  else {
-    missed.forEach(item => {
-      const div = document.createElement('div'); div.className = 'flex justify-between items-center gap-1.5 py-1 px-1.5 bg-black/30 rounded border border-white/5 hover:border-rose-500/10 transition';
-      div.innerHTML = `<span class="truncate font-semibold text-gray-200 text-[10px]">${escapeHtml(item.task)}</span><span class="text-[8px] px-1 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 shrink-0 font-mono font-bold">${escapeHtml(item.tag)}</span>`;
-      container.appendChild(div);
-    });
-  }
-}
-
 async function exportReportAsImage() {
   const target = document.getElementById('report-export-target') || document.getElementById('dash-section-stats') || document.getElementById('panel-report');
   if (!target) return;
@@ -1208,10 +1180,6 @@ function triggerManualReportDownload(timeframe) {
 }
 
 let activeDanceTimeouts = []; let currentlyDancingButtons = [];
-
-function startGlobalButtonDanceParty() {
-  // Deaktiviert für maximale Performance und flüssige 60fps Reaktionszeit.
-} 
 
 if (typeof window !== 'undefined') {
   window.togglePanel = togglePanel;

@@ -770,11 +770,6 @@ function updateWeatherDisplay() {
 }
 window.updateWeatherDisplay = updateWeatherDisplay;
 
-function renderWeatherFallback() {
-  const data = generateFallbackWeatherData(currentWeatherLocation);
-  renderWeatherData(data);
-}
-
 const PRESET_CITY_COORDINATES = {
   'berlin': { name: 'Berlin', country: 'Deutschland', lat: 52.5244, lon: 13.4105 },
   'münchen': { name: 'München', country: 'Deutschland', lat: 48.1371, lon: 11.5754 },
