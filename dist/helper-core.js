@@ -68,6 +68,12 @@ function cleanStepText(text) {
   return cleaned.trim();
 }
 
+// Kluge Vorauswahl: früh morgens und spät abends startet "Was nun?" mit einer kurzen, leichten Aufgabe.
+function getSmartWhatNowEnergy(hour) {
+  return (hour < 8 || hour >= 21) ? 'low' : 'med';
+}
+if (typeof window !== 'undefined') window.getSmartWhatNowEnergy = getSmartWhatNowEnergy;
+
 function openHelperModal(type, force = false) {
   if (type === 'pick') {
     const modal = document.getElementById('helper-pick-modal');
@@ -82,6 +88,7 @@ function openHelperModal(type, force = false) {
     }
     suggestedTaskNamesInCurrentRun = []; 
     resetDopamineBox(); 
+    if (typeof setWhatNowEnergyLevel === 'function') setWhatNowEnergyLevel(getSmartWhatNowEnergy(new Date().getHours()));
     pickRandomTask();
   } else if (type === 'steps') {
     const modal = document.getElementById('helper-steps-modal');
@@ -294,32 +301,6 @@ let currentWhatNowEnergyLevel = 'med';
 let currentWhatNowChosen = null;
 let currentWhatNowSelectedMinutes = 25;
 
-function switchWhatNowTab(tabName) {
-  const normTab = (tabName === 'dilemma') ? 'dilemma' : 'suggestion';
-  const TABS = ['suggestion', 'dilemma'];
-  
-  TABS.forEach(t => {
-    const pane = document.getElementById(`whatnow-pane-${t}`);
-    const tabBtn = document.getElementById(`whatnow-tab-${t}`);
-    if (pane) {
-      if (t === normTab) pane.classList.remove('hidden');
-      else pane.classList.add('hidden');
-    }
-    if (tabBtn) {
-      if (t === normTab) {
-        tabBtn.className = 'btn-secondary btn-sm px-3.5 py-1.5 rounded-lg text-purple-300 font-bold transition cursor-pointer flex-1 flex items-center justify-center gap-1.5 shadow-xs';
-      } else {
-        tabBtn.className = 'btn-ghost btn-sm px-3.5 py-1.5 rounded-lg text-gray-400 hover:text-white transition cursor-pointer flex-1 flex items-center justify-center gap-1.5';
-      }
-    }
-  });
-
-  if (normTab === 'dilemma') {
-    populateWhatNowDilemmaDefaults();
-  }
-  if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
-}
-
 function setWhatNowEnergyLevel(level) {
   currentWhatNowEnergyLevel = level;
   const ENERGY_CONFIG = {
@@ -476,68 +457,6 @@ function completeWhatNowTask(cat, taskIndex) {
   setTimeout(() => {
     pickRandomTask();
   }, 200);
-}
-
-function populateWhatNowDilemmaDefaults() {
-  const inputA = document.getElementById('whatnow-dilemma-a');
-  const inputB = document.getElementById('whatnow-dilemma-b');
-  if (!inputA || !inputB) return;
-
-  if (!inputA.value.trim() && !inputB.value.trim()) {
-    const curItems = (typeof getCurrentWorkspaceItems === 'function') ? getCurrentWorkspaceItems() : (state?.items || {});
-    const all = [];
-    ['daily', 'todo', 'weekly', 'occasionally', 'termine'].forEach(cat => {
-      (curItems[cat] || []).filter(Boolean).forEach(t => {
-        const text = typeof t === 'object' ? (t.task || t.name) : t;
-        if (text && !all.includes(text)) all.push(text);
-      });
-    });
-
-    if (all.length >= 2) {
-      inputA.value = all[0];
-      inputB.value = all[1];
-    } else if (all.length === 1) {
-      inputA.value = all[0];
-      inputB.value = tr({ de: '30 Min Pause & Spaziergang', en: '30 min break & walk' });
-    }
-  }
-}
-
-function flipWhatNowDilemma() {
-  const optA = document.getElementById('whatnow-dilemma-a')?.value.trim() || 'Option A';
-  const optB = document.getElementById('whatnow-dilemma-b')?.value.trim() || 'Option B';
-  const resBox = document.getElementById('whatnow-dilemma-result');
-  if (!resBox) return;
-  
-  resBox.classList.remove('hidden');
-  resBox.innerHTML = `
-    <div class="flex items-center justify-center gap-2 py-3 text-amber-300 font-bold">
-      <span class="text-xl animate-spin">🪙</span>
-      <span class="text-xs">Münze dreht sich in der Luft...</span>
-    </div>
-  `;
-
-  if (typeof playProceduralSound === 'function') playProceduralSound(6);
-
-  setTimeout(() => {
-    const winner = Math.random() < 0.5 ? optA : optB;
-    const loser = (winner === optA) ? optB : optA;
-
-    resBox.innerHTML = `
-      <div class="space-y-2.5 text-center">
-        <div class="text-[10px] uppercase font-bold tracking-wider text-amber-400 font-mono">Die Münze hat entschieden:</div>
-        <div class="text-base sm:text-lg font-display font-black text-white px-2 break-words">🏆 ${escapeHtml(winner)}</div>
-        <p class="text-[11px] text-gray-300 italic px-2 leading-relaxed">
-          Spürst du Erleichterung? Dann starte sofort! Fühlt es sich falsch an? Dann nimm dein echtes Ziel: <strong>${escapeHtml(loser)}</strong>.
-        </p>
-        <button ${safeOnClick('startZenWithTask', [winner, 'todo'])} class="w-full py-2.5 px-4 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-black font-black text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-          <i data-lucide="play" class="w-3.5 h-3.5 fill-black"></i>
-          <span>Mit "${escapeHtml(winner)}" im Fokus starten ➔</span>
-        </button>
-      </div>
-    `;
-    if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
-  }, 650);
 }
 
 /**
@@ -962,15 +881,12 @@ if (typeof window !== 'undefined') {
   window.speakText = speakText;
   window.stopSpeaking = stopSpeaking;
   window.cleanStepText = cleanStepText;
-  window.switchWhatNowTab = switchWhatNowTab;
   window.setWhatNowEnergyLevel = setWhatNowEnergyLevel;
   window.setWhatNowDuration = setWhatNowDuration;
   window.startWhatNowCurrentFocus = startWhatNowCurrentFocus;
   window.startZenWithTask = startZenWithTask;
   window.start2MinKickstart = start2MinKickstart;
   window.completeWhatNowTask = completeWhatNowTask;
-  window.populateWhatNowDilemmaDefaults = populateWhatNowDilemmaDefaults;
-  window.flipWhatNowDilemma = flipWhatNowDilemma;
   window.pickRandomTask = pickRandomTask;
   window.startInstantGuidedFlow = startInstantGuidedFlow;
 }
@@ -983,15 +899,12 @@ if (typeof globalThis !== 'undefined') {
   globalThis.speakText = speakText;
   globalThis.stopSpeaking = stopSpeaking;
   globalThis.cleanStepText = cleanStepText;
-  globalThis.switchWhatNowTab = switchWhatNowTab;
   globalThis.setWhatNowEnergyLevel = setWhatNowEnergyLevel;
   globalThis.setWhatNowDuration = setWhatNowDuration;
   globalThis.startWhatNowCurrentFocus = startWhatNowCurrentFocus;
   globalThis.startZenWithTask = startZenWithTask;
   globalThis.start2MinKickstart = start2MinKickstart;
   globalThis.completeWhatNowTask = completeWhatNowTask;
-  globalThis.populateWhatNowDilemmaDefaults = populateWhatNowDilemmaDefaults;
-  globalThis.flipWhatNowDilemma = flipWhatNowDilemma;
   globalThis.pickRandomTask = pickRandomTask;
   globalThis.startInstantGuidedFlow = startInstantGuidedFlow;
 }

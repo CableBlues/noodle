@@ -3803,23 +3803,11 @@
           </div>
           <div class="flex items-baseline gap-2">
             <span class="font-display font-bold text-sm text-white">Was nun?</span>
-            <span class="text-[10px] text-gray-400 font-mono hidden sm:inline">Entscheidungshilfe</span>
+            <span class="text-[10px] text-gray-400 font-mono hidden sm:inline">Dein nächster Schritt</span>
           </div>
         </div>
         <button data-action="closeHelperModal" class="btn-ghost p-1 rounded-lg text-gray-400 hover:text-white transition cursor-pointer" title="Schließen" aria-label="Schließen">
           <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <!-- 2 Haupt-Tabs: Dezent & flach -->
-      <div class="flex items-center bg-black/40 p-0.5 rounded-xl border border-white/10 text-xs font-bold shrink-0">
-        <button id="whatnow-tab-suggestion" data-action="switchWhatNowTab" data-action-args='["suggestion"]' class="btn-secondary btn-sm px-3 py-1 rounded-lg text-purple-300 font-bold transition cursor-pointer flex-1 flex items-center justify-center gap-1.5 shadow-xs">
-          <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
-          <span data-i18n="pick_tab_suggestion">Fokus-Vorschlag</span>
-        </button>
-        <button id="whatnow-tab-dilemma" data-action="switchWhatNowTab" data-action-args='["dilemma"]' class="btn-ghost btn-sm px-3 py-1 rounded-lg text-gray-400 hover:text-white transition cursor-pointer flex-1 flex items-center justify-center gap-1.5">
-          <i data-lucide="scale" class="w-3.5 h-3.5"></i>
-          <span data-i18n="pick_tab_dilemma">A vs. B Entscheidung</span>
         </button>
       </div>
 
@@ -3846,34 +3834,6 @@
 
         <!-- Hero Card (Vorschlag & direkt angehängte Aktionen) -->
         <div id="helper-pick-box" class="transition-all duration-300"></div>
-      </div>
-
-      <!-- ========================================== -->
-      <!-- TAB 2: A vs. B ENTSCHEIDER (DILEMMA-SOLVER) -->
-      <!-- ========================================== -->
-      <div id="whatnow-pane-dilemma" class="hidden space-y-3.5">
-        <div class="p-3 bg-purple-500/10 border border-purple-500/20 rounded-2xl text-[11px] text-purple-200/90 leading-relaxed flex items-center gap-2">
-          <i data-lucide="scale" class="w-4 h-4 text-purple-400 shrink-0"></i>
-          <span data-i18n="pick_dilemma_hint">Zwischen zwei Optionen unentschlossen? Lass den Münzwurf entscheiden – dein Bauchgefühl reagiert sofort auf das Ergebnis.</span>
-        </div>
-
-        <div class="space-y-2">
-          <div>
-            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1">Option A:</label>
-            <input type="text" id="whatnow-dilemma-a" placeholder="Aufgabe / Option 1 eingeben..." class="theme-surface-input w-full rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 transition font-semibold" />
-          </div>
-          <div>
-            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1">Option B:</label>
-            <input type="text" id="whatnow-dilemma-b" placeholder="Aufgabe / Option 2 eingeben..." class="theme-surface-input w-full rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 transition font-semibold" />
-          </div>
-        </div>
-
-        <button data-action="flipWhatNowDilemma" class="btn-primary w-full py-2.5 px-4 font-black text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer active:scale-95">
-          <i data-lucide="circle-dot" class="w-4 h-4"></i>
-          <span data-i18n="pick_coin_flip">Münze werfen & entscheiden</span>
-        </button>
-
-        <div id="whatnow-dilemma-result" class="hidden p-4 rounded-2xl bg-black/50 border border-purple-500/30 text-center space-y-2 animate-fade-in"></div>
       </div>
 
     </div>
