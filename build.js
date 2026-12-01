@@ -201,6 +201,7 @@ try {
     'app-dice.js',
     'app-command-palette.js',
     'app-voice-control.js',
+    'app-guided-assistant.js',
     'app-routine-presets.js',
     'app-feature-bridge.js',
     'app-multitasking-hub.js',
