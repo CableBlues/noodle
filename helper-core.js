@@ -36,15 +36,6 @@ let coinLosingOption = "";
 let brainDumpThoughts = [];
 let brainDumpCurrentIndex = 0;
 
-function getNextNonRepeatingTheme() {
-  let themeIndex;
-  do {
-    themeIndex = Math.floor(Math.random() * SUGGESTION_THEMES.length);
-  } while (themeIndex === lastSuggestionThemeIndex && SUGGESTION_THEMES.length > 1);
-  lastSuggestionThemeIndex = themeIndex;
-  return SUGGESTION_THEMES[themeIndex];
-}
-
 function speakText(text, index = 0) {
   if (typeof speakWithProfile === 'function') {
     speakWithProfile(text, index);
