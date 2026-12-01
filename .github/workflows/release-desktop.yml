@@ -45,6 +45,9 @@ jobs:
       - run: node build.js
       - run: npm install
         working-directory: desktop-app
+      - name: Regenerate app icons (valid .ico/.icns for every platform)
+        run: npx tauri icon ../icon-512.png
+        working-directory: desktop-app
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
