@@ -21,7 +21,8 @@
         "fullscreen": false,
         "decorations": true,
         "center": true,
-        "theme": "Dark"
+        "theme": "Dark",
+        "url": "https://cableblues.github.io/noodle/"
       }
     ],
     "security": {
