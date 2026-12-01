@@ -11,7 +11,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Noodle — Fokus & Planer",
+        "title": "Noodle",
         "label": "main",
         "width": 1280,
         "height": 840,
@@ -42,13 +42,5 @@
     "shortDescription": "Noodle - Daily Mind Planner & Focus",
     "longDescription": "Intelligent task management, ambient focus soundscapes, and mindful routines.",
     "copyright": "© 2026 Noodle Studio. All rights reserved."
-  },
-  "plugins": {
-    "updater": {
-      "pubkey": "SET_PUBLIC_KEY_FROM_TAURI_SIGNER_HERE",
-      "endpoints": [
-        "https://github.com/CableBlues/Flow-Organiser/releases/latest/download/latest.json"
-      ]
-    }
   }
 }
