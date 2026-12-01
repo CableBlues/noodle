@@ -181,10 +181,47 @@
     }
   }
 
+  const RELEASE_API = 'https://api.github.com/repos/CableBlues/noodle/releases/tags/desktop-latest';
+  const INSTALLER_PATTERN = {
+    windows: /_x64-setup\.exe$/i,
+    macos: /\.dmg$/i,
+    linux: /\.AppImage$/i
+  };
+
+  /**
+   * Sucht das passende Installationsprogramm (Windows .exe, macOS .dmg, Linux .AppImage)
+   * im neuesten Desktop-Release. Liefert die Download-URL oder null.
+   */
+  async function findDesktopInstallerUrl(platform) {
+    const pattern = INSTALLER_PATTERN[platform];
+    if (!pattern || typeof fetch !== 'function') return null;
+    try {
+      const res = await fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) return null;
+      const release = await res.json();
+      const asset = (release.assets || []).find(a => pattern.test(a.name));
+      return asset ? asset.browser_download_url : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
   /**
    * Löst die 1-Klick-PWA-Installation oder den Desktop-Starter aus
    */
-  function triggerDirectInstall() {
+  async function triggerDirectInstall() {
+    const detected = currentPlatform || detectPlatform();
+    const installerUrl = await findDesktopInstallerUrl(detected);
+    if (installerUrl) {
+      window.location.href = installerUrl;
+      if (typeof showToast === 'function') {
+        showToast(typeof tr === 'function' ? tr({
+          de: '📥 Installationsprogramm wird geladen. Danach einfach öffnen und Noodle installieren.',
+          en: '📥 Downloading the installer. Open it afterwards to install Noodle.'
+        }) : '📥 Installationsprogramm wird geladen.');
+      }
+      return;
+    }
     if (window.deferredPwaPrompt) {
       window.deferredPwaPrompt.prompt();
       window.deferredPwaPrompt.userChoice.then((choiceResult) => {
@@ -201,7 +238,6 @@
       });
     } else {
       // Wenn der Browser keinen direkten Prompt anbietet, lade für Windows/Linux direkt den Starter herunter!
-      const detected = currentPlatform || detectPlatform();
       if (detected === 'windows') {
         downloadDesktopLauncher('windows-bat');
         if (typeof showToast === 'function') {
