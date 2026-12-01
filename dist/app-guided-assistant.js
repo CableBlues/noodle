@@ -580,8 +580,8 @@ const GuidedAssistant = {
     const style = document.createElement('style');
     style.id = 'guided-assistant-style';
     style.textContent = [
-      '#guided-assistant{position:fixed;inset:0;z-index:99995;background:rgba(5,5,12,.72);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}',
-      '#guided-assistant .ga-card{width:min(560px,100%);max-height:92vh;overflow:auto;background:#12121c;color:#f3f4f6;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}',
+      '#guided-assistant{position:fixed;inset:0;z-index:130000;background:rgba(5,5,12,.72);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}',
+      '#guided-assistant .ga-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:#12121c;color:#f3f4f6;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}',
       '#guided-assistant .ga-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}',
       '#guided-assistant .ga-title{font-weight:700;font-size:14px;letter-spacing:.02em;opacity:.8}',
       '#guided-assistant .ga-icon{background:none;border:0;color:inherit;font-size:18px;cursor:pointer;min-width:44px;min-height:44px}',
@@ -600,6 +600,7 @@ const GuidedAssistant = {
       '#guided-assistant .ga-chip[aria-pressed="true"]{background:rgba(129,140,248,.28);border-color:#818cf8}',
       '#guided-assistant .ga-listening{color:#fb7185;font-weight:600}',
       '#guided-assistant-btn{position:fixed;left:64px;bottom:12px;z-index:99990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(20,20,30,.85);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}',
+      '@media (max-width:768px){#guided-assistant{padding-bottom:88px;align-items:flex-start;padding-top:12px}#guided-assistant .ga-card{max-height:calc(100vh - 100px)}}',
       '@media (prefers-reduced-motion:no-preference){#guided-assistant .ga-card{animation:gaIn .18s ease-out}@keyframes gaIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}'
     ].join('');
     document.head.appendChild(style);
