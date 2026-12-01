@@ -16,6 +16,16 @@ function getCommandPaletteActions() {
 
   const baseActions = [
     {
+      id: 'cmd-voice-control-toggle',
+      title: tr({ de: 'Sprachsteuerung ein / aus', en: 'Voice Control On / Off' }),
+      category: tr({ de: 'Ansicht', en: 'View' }),
+      icon: 'mic',
+      color: 'text-rose-400',
+      action: () => {
+        if (typeof window.toggleVoiceControl === 'function') window.toggleVoiceControl();
+      }
+    },
+    {
       id: 'cmd-timer-start-25',
       title: tr({ de: 'Timer starten (25 Min Fokus)', en: 'Start Timer (25 Min Focus)' }),
       category: tr({ de: 'Fokus & Timer', en: 'Focus & Timer' }),
@@ -576,6 +586,7 @@ const CommandPalette = {
 
 if (typeof window !== 'undefined') {
   window.CommandPalette = CommandPalette;
+  window.getCommandPaletteActions = getCommandPaletteActions;
   window.openCommandPalette = openCommandPalette;
   window.closeCommandPalette = closeCommandPalette;
   window.executeCommandPaletteItem = executeCommandPaletteItem;

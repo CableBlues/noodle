@@ -69,6 +69,7 @@ import './app-weather-news.js';
 import './app-radio-news.js';
 import './app-dice.js';
 import './app-command-palette.js';
+import './app-voice-control.js';
 import './app-routine-presets.js';
 import './app-feature-bridge.js';
 import './app-multitasking-hub.js';

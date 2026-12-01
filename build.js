@@ -200,6 +200,7 @@ try {
     'app-radio-news.js',
     'app-dice.js',
     'app-command-palette.js',
+    'app-voice-control.js',
     'app-routine-presets.js',
     'app-feature-bridge.js',
     'app-multitasking-hub.js',
