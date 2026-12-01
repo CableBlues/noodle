@@ -271,6 +271,8 @@
     if (!box) return;
     const cfg = CRISIS_LOCAL[typeof currentLang !== 'undefined' ? currentLang : ''];
     box.classList.toggle('hidden', !cfg);
+    const head0 = document.getElementById('reg-crisis-head');
+    if (head0) head0.classList.toggle('hidden', !!cfg);
     box.replaceChildren();
     if (!cfg) return;
     const head = document.createElement('div');

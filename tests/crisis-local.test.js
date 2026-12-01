@@ -9,4 +9,8 @@ describe('Crisis help per language', () => {
   it('has a container in the crisis pane', () => {
     expect(fs.readFileSync('index.html', 'utf8')).toContain('id="reg-crisis-local"');
   });
+  it('hides the German heading when a local language block is shown', () => {
+    expect(fs.readFileSync('index.html', 'utf8')).toContain('id="reg-crisis-head"');
+    expect(fs.readFileSync('app-regulation.js', 'utf8')).toContain("getElementById('reg-crisis-head')");
+  });
 });

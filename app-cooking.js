@@ -465,7 +465,8 @@ function speakCookingText(text) {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = (typeof currentLang !== 'undefined' && currentLang) ? (currentLang === 'de' ? 'de-DE' : 'en-US') : 'de-DE';
+    const speechLangMap = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', el: 'el-GR' };
+    utterance.lang = (typeof currentLang !== 'undefined' && speechLangMap[currentLang]) || 'de-DE';
     utterance.rate = 1.0;
     window.speechSynthesis.speak(utterance);
   }
