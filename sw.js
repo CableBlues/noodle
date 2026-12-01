@@ -9,7 +9,7 @@
  */
 
 <<<<<<< HEAD
-const CACHE_NAME = 'noodle-cache-v2896461880';
+const CACHE_NAME = 'noodle-cache-v635682825';
 =======
 const CACHE_NAME = 'noodle-cache-v1995364629';
 >>>>>>> ux-install-menu
@@ -37,6 +37,7 @@ const ASSETS_TO_CACHE = [
   './app-social.js',
   './app-tasks.js',
   './app-tooltip.js',
+  './app-voice-control.js',
   './app-weather-news.js',
   './app.bundle.js',
   './audio-core.js',
