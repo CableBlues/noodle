@@ -102,6 +102,8 @@ const staticFiles = [
   'icon-192.svg',
   'icon-512.png',
   'icon-512.svg',
+  'icon-maskable-192.png',
+  'icon-maskable-512.png',
   'service-worker.js',
   'sw.js',
   'fonts.css'

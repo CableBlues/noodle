@@ -13,15 +13,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self';" />
 
 
-  <!-- Web App Manifest für PWA & Offline-Installation (nur bei http/https; file:// blockt CORS) -->
-  <script>
-    if (typeof window !== 'undefined' && window.location.protocol !== 'file:') {
-      const mLink = document.createElement('link');
-      mLink.rel = 'manifest';
-      mLink.href = 'manifest.json';
-      document.head.appendChild(mLink);
-    }
-  </script>
+  <!-- Web App Manifest: statisch verlinkt, damit Browser die App sofort als installierbar erkennen -->
+  <link rel="manifest" href="manifest.json" />
 
   <!-- Hochauflösendes Noodle Favicon & Apple Touch Icon mit vollem Logo -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
