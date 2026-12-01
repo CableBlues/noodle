@@ -2567,14 +2567,6 @@ if (typeof globalThis !== 'undefined') {
   globalThis.updateMobileHeaderUI = updateMobileHeaderUI;
 }
 
-function animateTaskToDone(taskEl, targetSelector, onComplete) {
-  if (!taskEl) { onComplete(); return; }
-  taskEl.classList.add('task-completing-anim');
-  setTimeout(() => {
-    onComplete();
-  }, 260);
-}
-
 function handleCompleteTask(category, index, event) {
   if (event) event.stopPropagation();
   const curItems = getCurrentWorkspaceItems();
@@ -3378,19 +3370,6 @@ document.addEventListener('keydown', (e) => {
 
 let currentImportTargetCat = 'todo';
 
-function openTextImportModal(cat, event) {
-  if (event) event.stopPropagation();
-  currentImportTargetCat = cat || 'todo';
-  const modal = document.getElementById('text-import-modal');
-  const catLabel = document.getElementById('text-import-cat-label');
-  const textarea = document.getElementById('text-import-textarea');
-  if (catLabel) catLabel.innerText = t(currentImportTargetCat);
-  if (textarea) textarea.value = '';
-  updateTextImportPreview();
-  if (modal) modal.classList.remove('hidden');
-  if (textarea) setTimeout(() => textarea.focus(), 50);
-}
-
 function closeTextImportModal() {
   const modal = document.getElementById('text-import-modal');
   if (modal) modal.classList.add('hidden');
@@ -3829,18 +3808,6 @@ function editTaskInline(cat, index, event) {
   span.onblur = () => {
     finishEdit(true);
   };
-}
-
-function openSampleManagerModal() {
-  if (typeof openRoutinePresetsModal === 'function') {
-    openRoutinePresetsModal('custom');
-    return;
-  }
-  const modal = document.getElementById('sample-manager-modal');
-  if (!modal) return;
-  modal.classList.remove('hidden');
-  renderSampleManagerContent();
-  if (typeof playProceduralSound === 'function') playProceduralSound(0);
 }
 
 function closeSampleManagerModal() {

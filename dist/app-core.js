@@ -243,10 +243,6 @@ window.switchDailyTab = switchDailyTab;
 
 // Performance: MutationObserver komplett entfernt, da redundant und Hauptursache für UI-Verzögerungen.
 
-function rotatePremiumDance() {
-  // Neutralized for calm dark design system
-}
-
 const handleGlobalEscape = (e) => {
   if (e.key === 'Escape' || e.code === 'Escape' || e.key === 'Esc') {
     try { document.activeElement?.blur?.(); } catch(err) {}
@@ -709,22 +705,6 @@ function saveHistoryScreenshots(list) {
     }
   } catch (e) {}
 }
-function handleHistoryScreenshotUpload(event) {
-  const file = event?.target?.files?.[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const base64 = e.target.result;
-    const defaultTitle = 'Screenshot ' + new Date().toLocaleDateString();
-    const promptMsg = typeof tr === 'function' ? tr({ de: 'Titel oder Notiz für diesen Screenshot:', en: 'Title or note for this screenshot:' }) : 'Titel oder Notiz:';
-    const userTitle = prompt(promptMsg, defaultTitle) || defaultTitle;
-    const list = getHistoryScreenshots();
-    list.unshift({ id: 'shot_' + Date.now(), title: userTitle.trim(), date: new Date().toLocaleDateString(), data: base64 });
-    saveHistoryScreenshots(list);
-    renderHistoryGallery();
-  };
-  reader.readAsDataURL(file);
-}
 function deleteHistoryScreenshot(id) {
   saveHistoryScreenshots(getHistoryScreenshots().filter(item => item.id !== id));
   renderHistoryGallery();
@@ -897,15 +877,6 @@ function getThemeFamily(theme) {
   return null;
 }
 
-// Wählt ein zufälliges, aber verwandtes Farbschema zum aktuell aktiven aus
-function getSimilarTheme(current) {
-  const family = getThemeFamily(current);
-  const allThemes = Object.values(THEME_FAMILIES).flat();
-  const pool = family ? THEME_FAMILIES[family].filter(t => t !== current) : allThemes.filter(t => t !== current);
-  if (pool.length === 0) return current;
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
 var ALL_VALID_THEMES = window.ALL_VALID_THEMES = ['aurora', 'obsidian', 'botanical', 'latte', 'peach', 'ocean', 'code-night', 'matrix', 'ruby', 'cobalt', 'fruity-classic', 'fruity-studio'];
 
 const THEME_ALIASES = {
@@ -1014,17 +985,6 @@ function toggleExtraThemesAccordion(e) {
       if (icon) icon.classList.remove('rotate-180', 'text-purple-400');
     }
   }
-}
-
-// Sanfter, langsamer Farbwechsel (z.B. nach dem Erledigen einer Aufgabe): aktiviert kurzzeitig
-// eine deutlich langsamere Übergangsdauer für den gesamten Seitenbaum und wechselt dann das Theme.
-function setThemeSlow(theme) {
-  setTheme(theme);
-  // Erst NACH setTheme() hinzufügen, da setTheme() den kompletten className ersetzt
-  document.body.classList.add('theme-fade-slow');
-  setTimeout(() => {
-    document.body.classList.remove('theme-fade-slow');
-  }, 2600);
 }
 
 function setLanguage(lang, skipRender = false) {
@@ -1582,127 +1542,6 @@ if (typeof document !== 'undefined') {
       if (typeof switchWorkspace === 'function') switchWorkspace('work');
     }
   });
-}
-
-// ===== AMBIENT BACKGROUND STARDUST & IDLE FLOW ENGINE =====
-function initAmbientFlowCanvas() {
-  const canvas = document.getElementById('ambient-flow-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
-  let isMobile = width <= 768;
-  let particles = [];
-  const particleCount = isMobile 
-    ? Math.min(16, Math.floor((width * height) / 48000))
-    : Math.min(38, Math.floor((width * height) / 32000));
-
-  class FlowParticle {
-    constructor() {
-      this.reset(true);
-    }
-    reset(initial = false) {
-      this.x = Math.random() * width;
-      this.y = initial ? Math.random() * height : height + 10;
-      this.radius = 1 + Math.random() * 1.6;
-      this.vx = (Math.random() - 0.5) * 0.22;
-      this.vy = -0.15 - Math.random() * 0.32;
-      this.baseAlpha = 0.15 + Math.random() * 0.35;
-      this.alpha = this.baseAlpha;
-      this.color = Math.random() > 0.5 ? 'rgba(137, 207, 240,' : 'rgba(192, 132, 252,';
-    }
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
-      if (this.y < -10 || this.x < -10 || this.x > width + 10) {
-        this.reset();
-      }
-    }
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `${this.color} ${this.alpha})`;
-      ctx.fill();
-    }
-  }
-
-  const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) {
-    for (let i = 0; i < particleCount; i++) particles.push(new FlowParticle());
-    particles.forEach(p => p.draw());
-    return;
-  }
-
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new FlowParticle());
-  }
-
-  let animId = null;
-  let lastFrameTime = 0;
-  const targetFrameInterval = isMobile ? 40 : 30; // ~25 FPS mobile, ~33 FPS desktop: smooth ambient feel with minimal CPU load
-
-  function renderAmbient(timestamp) {
-    animId = requestAnimationFrame(renderAmbient);
-
-    if (timestamp - lastFrameTime < targetFrameInterval) return;
-    lastFrameTime = timestamp;
-
-    ctx.clearRect(0, 0, width, height);
-
-    // Draw connecting faint energy lines between nearby nodes (desktop only to save mobile battery)
-    if (!isMobile && particles.length <= 40) {
-      const len = particles.length;
-      for (let i = 0; i < len; i++) {
-        const p1 = particles[i];
-        for (let j = i + 1; j < len; j++) {
-          const p2 = particles[j];
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < 10000) { // 100px squared, avoids Math.sqrt overhead
-            const dist = Math.sqrt(distSq);
-            const lineAlpha = (1 - dist / 100) * 0.07;
-            ctx.strokeStyle = `rgba(129, 140, 248, ${lineAlpha})`;
-            ctx.lineWidth = 0.75;
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.stroke();
-          }
-        }
-      }
-    }
-
-    for (let i = 0; i < particles.length; i++) {
-      particles[i].update();
-      particles[i].draw();
-    }
-  }
-
-  let resizeTimeout = null;
-  window.addEventListener('resize', () => {
-    if (resizeTimeout) clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      isMobile = width <= 768;
-    }, 150);
-  }, { passive: true });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      if (animId) { cancelAnimationFrame(animId); animId = null; }
-    } else {
-      if (!animId) {
-        lastFrameTime = performance.now();
-        animId = requestAnimationFrame(renderAmbient);
-      }
-    }
-  });
-
-  animId = requestAnimationFrame(renderAmbient);
 }
 
 // ============================================================================
