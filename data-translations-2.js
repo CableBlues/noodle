@@ -1165,7 +1165,7 @@ const TRANSLATIONS_PART2 = {
     "cal_tooltip": "Ημερολόγιο & Μηνιαία προβολή",
     "card_color": "Χρώμα κάρτας",
     "category_balance": "Ισορροπία Κατηγοριών",
-    "chat_input_placeholder": "Γράψτε μήνυμα στην ομάδα...",
+    "chat_input_placeholder": "Γράψε ένα μήνυμα στην ομάδα...",
     "chat_online_count": "σε σύνδεση",
     "chat_room_switch": "αλλαγή",
     "chat_room_switch_title": "Αλλαγή δωματίου",
