@@ -5,8 +5,6 @@ description = "Noodle Desktop Application - Mind Planner & Daily Focus"
 authors = ["Noodle Studio Team"]
 edition = "2021"
 
-["staticlib", "cdylib", "rlib"]
-
 [build-dependencies]
 tauri-build = { version = "2.0.0", features = [] }
 
