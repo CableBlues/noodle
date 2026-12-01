@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "tauri": "tauri",
     "dev": "tauri dev",
     "build": "node scripts/build-desktop.js && tauri build",
     "build:debug": "node scripts/build-desktop.js && tauri build --debug",
