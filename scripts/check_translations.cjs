@@ -16,7 +16,7 @@ const window = {};
 global.window = window;
 global.globalThis = window;
 
-const files = ['data-translations-1.js', 'data-translations-2.js', 'data-translations.js', 'data-custom-translations.js'];
+const files = ['data-translations-1.js', 'data-translations-2.js', 'data-translations.js'];
 for (const f of files) {
   if (fs.existsSync(f)) {
     const code = fs.readFileSync(f, 'utf8');

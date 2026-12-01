@@ -158,7 +158,6 @@ try {
     'data-translations-1.js',
     'data-translations-2.js',
     'data-translations.js',
-    'data-custom-translations.js',
     'data-extras.js',
     'config.js',
     'auth-engine.js',

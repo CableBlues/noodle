@@ -8,7 +8,7 @@
  * verlässlich auch ohne bestehende Internetverbindung.
  */
 
-const CACHE_NAME = 'noodle-cache-v1355024166';
+const CACHE_NAME = 'noodle-cache-v427399912';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -45,7 +45,6 @@ const ASSETS_TO_CACHE = [
   './collab-engine.js',
   './config.js',
   './crypto-sync.js',
-  './data-custom-translations.js',
   './data-extras.js',
   './data-tasks-steps-1.js',
   './data-tasks-steps-2.js',

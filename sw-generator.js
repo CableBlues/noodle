@@ -36,8 +36,7 @@ export function extractAssetsFromHtml(htmlContent, options = {}) {
     './icon-maskable-512.png',
     './logo-noodle.png',
     './logo-banner.png',
-    './app-radio-news.js',
-    './data-custom-translations.js'
+    './app-radio-news.js'
   ]);
 
   // Scripts extrahieren: <script src="...">
