@@ -4216,8 +4216,8 @@
             <i data-lucide="cloud" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-emerald-300 font-bold text-sm font-display">Cloud-Sync & Geräte-Kopplung ⚡</h3>
-            <p class="text-[10px] text-teal-400 font-medium" data-i18n="settings_all_devices">Alle Geräte, QR-Direkt-Transfer & Offline-fähig</p>
+            <h3 class="text-emerald-300 font-bold text-sm font-display">Cloud-Sync</h3>
+            <p class="text-[10px] text-teal-400 font-medium" data-i18n="settings_all_devices">Alle Geräte synchron halten</p>
           </div>
         </div>
         <button data-action="closeP2PSyncModal" class="btn-ghost text-gray-400 hover:text-white p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">
@@ -4328,30 +4328,6 @@
               <p class="text-[9.5px] text-amber-300/90 leading-tight flex items-center gap-1">
                 <span>⚠️</span> <span>Wichtig: Ohne Passphrase können verschlüsselte Daten nicht wiederhergestellt werden!</span>
               </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- PANE 2: DIREKT-KOPPLUNG PER QR-CODE & SYNC-LINK (OHNE KONTO NUTZBAR) -->
-        <div class="pt-2.5 border-t border-white/10 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] uppercase font-mono font-bold text-cyan-300 flex items-center gap-1.5">
-              <i data-lucide="qr-code" class="w-3.5 h-3.5 text-cyan-400"></i>
-              <span>Direkt-Transfer (QR & Link ohne Konto)</span>
-            </span>
-          </div>
-          <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-cyan-500/[0.06] border border-cyan-500/25">
-            <div class="w-16 h-16 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center shadow-md">
-              <img id="p2p-qr-img" alt="P2P Sync QR-Code" class="w-full h-full object-contain rounded" />
-            </div>
-            <div class="flex-1 min-w-0 space-y-1.5">
-              <p class="text-[10px] text-gray-300 leading-tight">
-                Scanne den QR-Code mit deinem Smartphone oder kopiere den Direkt-Link, um deinen aktuellen Stand sofort zu übertragen.
-              </p>
-              <button type="button" data-action="copyP2PSyncLink" class="w-full py-1.5 px-2.5 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 rounded-lg text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                <i data-lucide="link" class="w-3 h-3"></i>
-                <span>Sync-Link kopieren</span>
-              </button>
             </div>
           </div>
         </div>
@@ -4830,7 +4806,6 @@
             <li>Wenn du dich anmeldest, speichert Supabase (Supabase Inc.) als Auftragsverarbeiter deine E-Mail-Adresse, die Zugangsdaten und die synchronisierten Daten.</li>
             <li>Zu diesen Daten können auch Gesundheits- und Sportdaten gehören, wenn du sie in Noodle erfasst. Das sind besonders geschützte Daten; sie werden nur mit deiner Einwilligung synchronisiert.</li>
             <li>Mit der optionalen Ende-zu-Ende-Verschlüsselung (Passphrase) werden die Inhalte vor dem Hochladen auf deinem Gerät verschlüsselt. Supabase kann sie dann nicht lesen. Die Passphrase kann ich nicht wiederherstellen.</li>
-            <li>Die direkte Kopplung per QR-Code (WebRTC) tauscht Daten zwischen deinen Geräten ohne Zwischenspeicherung auf einem Noodle-Server aus.</li>
             <li>Löschen: Im Menü unter Cloud-Sync kannst du jederzeit „Konto und Cloud-Daten löschen“. Danach bleiben nur die lokalen Daten auf deinen Geräten.</li>
           </ul>
         </div>
