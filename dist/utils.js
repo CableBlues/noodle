@@ -1461,55 +1461,6 @@ window.playProceduralSound = playProceduralSound;
 if (typeof globalThis !== 'undefined') globalThis.playProceduralSound = playProceduralSound;
 
 
-// Interaktiver Logo-Klick-Effekt mit Wellen-Ausbreitung und Sound
-function triggerLogoReloadFlow(element) {
-  if (!element) {
-    location.reload();
-    return;
-  }
-  
-  // 1. Visuelle Klick-Animation auf dem Logo auslösen
-  element.classList.add('logo-clicked-flow');
-  try { animateNoodleLogo('spin'); } catch(e) {}
-
-  // 2. Bubbly Liquid Sound abspielen
-  try {
-    playProceduralSound(3);
-  } catch (e) {}
-
-  // 3. Vollbild-Wellen-Ripple erzeugen
-  const ripple = document.createElement('div');
-  const rect = element.getBoundingClientRect();
-  const x = rect.left + rect.width / 2;
-  const y = rect.top + rect.height / 2;
-
-  ripple.style.position = 'fixed';
-  ripple.style.left = `${x - 50}px`;
-  ripple.style.top = `${y - 50}px`;
-  ripple.style.width = '100px';
-  ripple.style.height = '100px';
-  ripple.style.borderRadius = '50%';
-  ripple.style.pointerEvents = 'none';
-  ripple.style.zIndex = '999999';
-  ripple.style.background = 'radial-gradient(circle, rgba(6,182,212,0.4) 0%, rgba(20,184,166,0.2) 50%, rgba(16,185,129,0) 80%)';
-  ripple.style.transform = 'scale(0)';
-  ripple.style.transition = 'transform 0.75s cubic-bezier(0.1, 0.8, 0.3, 1), opacity 0.75s ease-out';
-  ripple.style.opacity = '1';
-
-  document.body.appendChild(ripple);
-
-  requestAnimationFrame(() => {
-    ripple.style.transform = 'scale(45)';
-    ripple.style.opacity = '0';
-  });
-
-  // 4. Nach Abschluss der Animation Seite neu laden
-  setTimeout(() => {
-    location.reload();
-  }, 680);
-}
-
-
 // ==========================================
 // INTERAKTIVES PAUSEN- & TIMER-MODAL SYSTEM
 // ==========================================
@@ -1585,10 +1536,6 @@ let breakTotalSecs = 120;
 let breakRemainingSecs = 120;
 let breakTimerInterval = null;
 let isBreakRunning = false;
-
-function triggerPowerNap() {
-  openBreakModal('nap');
-}
 
 function openBreakModal(breakId) {
   const config = BREAK_CONFIGS[breakId] || BREAK_CONFIGS.breath;

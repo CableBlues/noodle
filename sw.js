@@ -9,7 +9,7 @@
  */
 
 <<<<<<< HEAD
-const CACHE_NAME = 'noodle-cache-v915565619';
+const CACHE_NAME = 'noodle-cache-v3118696825';
 =======
 const CACHE_NAME = 'noodle-cache-v1995364629';
 >>>>>>> ux-install-menu

@@ -2106,32 +2106,6 @@ function handleSaveJson() {
   }));
 }
 
-function handleOpenFile(e) {
-  const file = e.target.files?.[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const imported = JSON.parse(reader.result);
-      if (imported) {
-        saveHistory();
-        state = migrateState(imported, typeof currentLang !== 'undefined' ? currentLang : 'de');
-        state._backupRestoredAt = new Date().toISOString();
-        state.updatedAt = state._backupRestoredAt;
-        saveState();
-        if (typeof cloudSyncEngine !== 'undefined' && typeof cloudSyncEngine.triggerImmediatePush === 'function') {
-          cloudSyncEngine.triggerImmediatePush();
-        }
-        showToast(t('toast_import_success'));
-        renderApp();
-        populateHelperTaskSelect();
-      }
-    } catch(err) {
-      showToast(t('toast_import_error'));
-    }
-  };
-  reader.readAsText(file);
-}
-
 function convertNoteToTask(noteIndex, targetCategory = 'todo', event) {
   if (event) event.stopPropagation();
   if (!state.items.notes || !state.items.notes[noteIndex]) return;

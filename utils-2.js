@@ -551,42 +551,6 @@ if (typeof window !== 'undefined' && !window._timeTickerInterval) {
 }
  
 
-/**
- * Erzeugt schwebende Erfolgs-Bubbles an der Position des Events oder Elements.
- */
-function spawnFloatingBubbles(e) {
-  const x = e && e.clientX ? e.clientX : window.innerWidth / 2;
-  const y = e && e.clientY ? e.clientY : window.innerHeight / 2;
-
-  for (let i = 0; i < 8; i++) {
-    const bubble = document.createElement('div');
-    bubble.className = 'floating-success-bubble';
-    
-    // Zufällige leichte Variation der Startposition
-    const offsetX = (Math.random() - 0.5) * 40;
-    const offsetY = (Math.random() - 0.5) * 40;
-    
-    bubble.style.left = `${x + offsetX}px`;
-    bubble.style.top = `${y + offsetY}px`;
-    
-    // Zufällige Verzögerung und Größe
-    const delay = Math.random() * 0.2;
-    const size = Math.random() * 10 + 8;
-    bubble.style.width = `${size}px`;
-    bubble.style.height = `${size}px`;
-    bubble.style.animationDelay = `${delay}s`;
-    
-    // Zufällige Farbe aus dem Brand-Spektrum
-    const colors = ['#89cff0', '#10b981', '#8b5cf6', '#f472b6'];
-    bubble.style.background = `radial-gradient(circle at 30% 30%, #fff 0%, ${colors[Math.floor(Math.random() * colors.length)]} 70%)`;
-    
-    document.body.appendChild(bubble);
-    
-    // Nach Animation entfernen
-    setTimeout(() => bubble.remove(), 1200);
-  }
-}
-
 // ==========================================
 // SAFE-SPACE (ATEMTAKT & ERDUNGS-ANKER)
 // ==========================================
