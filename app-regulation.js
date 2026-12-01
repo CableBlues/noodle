@@ -257,6 +257,39 @@
     }
   };
 
+  // Verified national crisis lines for languages whose main country differs from Germany.
+  // Each entry: heading, intro, lines [label, number], tel link target of the first line.
+  const CRISIS_LOCAL = {
+    fr: { intro: "Tu n'es pas seul(e). Aide gratuite et confidentielle :", lines: [["France : 3114, prévention du suicide (24 h/24, 7 j/7, gratuit)", "3114"]] },
+    es: { intro: "No estás solo/a. Ayuda gratuita y confidencial:", lines: [["España: 024, línea de atención a la conducta suicida (24 horas, gratuita)", "024"]] },
+    it: { intro: "Non sei solo/a. Aiuto gratuito e riservato:", lines: [["Telefono Amico Italia: 02 2327 2327 (ogni giorno, di solito 9–24)", "0223272327"], ["Telefono Azzurro: 19696 (24 ore su 24, gratuito)", "19696"]] },
+    el: { intro: "Δεν είσαι μόνος/η. Δωρεάν και εμπιστευτική βοήθεια:", lines: [["Ελλάδα: 1018, γραμμή παρέμβασης για την αυτοκτονία (24 ώρες, ανώνυμα)", "1018"]] }
+  };
+
+  function renderCrisisLocal() {
+    const box = document.getElementById('reg-crisis-local');
+    if (!box) return;
+    const cfg = CRISIS_LOCAL[typeof currentLang !== 'undefined' ? currentLang : ''];
+    box.classList.toggle('hidden', !cfg);
+    box.replaceChildren();
+    if (!cfg) return;
+    const head = document.createElement('div');
+    head.className = 'font-bold text-teal-300';
+    head.textContent = cfg.intro;
+    box.appendChild(head);
+    cfg.lines.forEach(([label, tel]) => {
+      const a = document.createElement('a');
+      a.href = 'tel:' + tel;
+      a.className = 'block text-white underline mt-0.5';
+      a.textContent = '• ' + label;
+      box.appendChild(a);
+    });
+    const e = document.createElement('div');
+    e.className = 'text-gray-300 mt-0.5';
+    e.textContent = '• 112';
+    box.appendChild(e);
+  }
+
   function getLang() {
     return (typeof currentLang !== 'undefined' && REGULATION_TEXTS[currentLang]) ? currentLang : 'de';
   }
@@ -288,6 +321,7 @@
 
   function switchRegulationTab(tab) {
     activeRegulationTab = tab;
+    if (tab === 'crisis') renderCrisisLocal();
     const tabs = ['reset', 'grounding', 'somatic', 'mind', 'audio', 'crisis'];
     tabs.forEach(t => {
       const btn = document.getElementById(`reg-tab-btn-${t}`);
