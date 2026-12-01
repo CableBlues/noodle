@@ -8,13 +8,12 @@
  * verlässlich auch ohne bestehende Internetverbindung.
  */
 
-const CACHE_NAME = 'noodle-cache-v710974595';
+const CACHE_NAME = 'noodle-cache-v974930861';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './app-radio-news.js',
   './app.bundle.js',
-  './data-custom-translations.js',
   './favicon.png',
   './favicon.svg',
   './fonts.css',
