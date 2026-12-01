@@ -16,6 +16,16 @@ function getCommandPaletteActions() {
 
   const baseActions = [
     {
+      id: 'cmd-guided-assistant',
+      title: tr({ de: 'Geführter Assistent (ich frage, du antwortest)', en: 'Guided Assistant (I ask, you answer)' }),
+      category: tr({ de: 'Ansicht', en: 'View' }),
+      icon: 'compass',
+      color: 'text-indigo-400',
+      action: () => {
+        if (typeof window.openGuidedAssistant === 'function') window.openGuidedAssistant();
+      }
+    },
+    {
       id: 'cmd-voice-control-toggle',
       title: tr({ de: 'Sprachsteuerung ein / aus', en: 'Voice Control On / Off' }),
       category: tr({ de: 'Ansicht', en: 'View' }),
