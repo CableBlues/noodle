@@ -16,6 +16,11 @@ function loadPart(file, name) {
 }
 
 const base = Object.assign({}, loadPart('data-translations-1.js', 'TRANSLATIONS_PART1'), loadPart('data-translations-2.js', 'TRANSLATIONS_PART2'));
+// locales/<lang>.json are the source of truth: values there win over the generated data files.
+for (const l of LANGS) {
+  const f = `locales/${l}.json`;
+  if (fs.existsSync(f)) base[l] = Object.assign({}, base[l], JSON.parse(fs.readFileSync(f, 'utf8')));
+}
 let custom = {};
 if (fs.existsSync('data-custom-translations.js')) {
   const ctx = { window: { TRANSLATIONS: {} }, globalThis: {} };

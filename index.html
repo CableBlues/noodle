@@ -153,13 +153,13 @@
         <div class="flex items-center justify-center gap-1.5 min-w-0 flex-1 px-1">
           <button id="mobile-header-list-btn" type="button" onclick="openMobileListsSheet()" class="h-[34px] px-2.5 sm:px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-95 border border-white/10 hover:border-purple-400/50 text-white transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs min-w-0 max-w-[200px]" title="Tabellen & Aufgabenlisten anzeigen">
             <i id="mobile-header-list-icon" data-lucide="list-todo" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
-            <span id="mobile-header-list-title" class="text-xs font-bold text-white truncate">Täglich</span>
+            <span id="mobile-header-list-title" class="text-xs font-bold text-white truncate" data-i18n="recurrence_daily">Täglich</span>
             <span id="mobile-header-list-count" class="px-1.5 py-0.2 rounded-full bg-purple-500/30 text-purple-200 text-[9px] font-mono font-bold shrink-0">0</span>
             <i data-lucide="chevron-down" class="w-3 h-3 text-gray-400 shrink-0"></i>
           </button>
 
           <!-- Dynamischer Mini-Timer bei laufendem Fokus-Timer -->
-          <button id="mobile-header-timer-pill" type="button" onclick="switchMobileNavTab('focus')" class="hidden h-[34px] px-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs shrink-0 animate-pulse" title="Fokus-Timer aktiv (Tippen für Vollbild-Fokus)">
+          <button id="mobile-header-timer-pill" type="button" onclick="switchMobileNavTab('focus')" class="hidden h-[34px] px-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-xs font-bold flex items-center gap-1 cursor-pointer shadow-xs shrink-0 animate-pulse" title="Fokus-Timer aktiv (Tippen für Vollbild-Fokus)" data-i18n-title="ui_dd81180a">
             <i data-lucide="timer" class="w-3.5 h-3.5 text-emerald-300"></i>
             <span id="mobile-header-timer-text" class="timer-display-live">02:00</span>
           </button>
@@ -167,12 +167,12 @@
 
         <!-- 3. Rechts: Undo & Quick-Add (+) -->
         <div class="flex items-center gap-1 shrink-0">
-          <button id="mobile-header-undo-btn" type="button" onclick="handleUndo()" oncontextmenu="event.preventDefault(); openUndoHistoryModal();" class="h-[34px] w-[34px] rounded-xl bg-sky-500/20 hover:bg-sky-500/30 active:scale-95 border border-sky-400/40 text-sky-200 hover:text-white transition flex items-center justify-center cursor-pointer shadow-xs shrink-0 relative" title="Letzte Aktion rückgängig machen (Undo)" aria-label="Rückgängig">
+          <button id="mobile-header-undo-btn" type="button" onclick="handleUndo()" oncontextmenu="event.preventDefault(); openUndoHistoryModal();" class="h-[34px] w-[34px] rounded-xl bg-sky-500/20 hover:bg-sky-500/30 active:scale-95 border border-sky-400/40 text-sky-200 hover:text-white transition flex items-center justify-center cursor-pointer shadow-xs shrink-0 relative" title="Letzte Aktion rückgängig machen (Undo)" aria-label="Rückgängig" data-i18n-aria-label="board_undo" data-i18n-title="ui_a49e5b5b">
             <i data-lucide="undo-2" class="w-3.5 h-3.5 text-sky-300"></i>
             <span id="mobile-undo-badge" class="hidden absolute -top-1 -right-1 min-w-[14px] h-3.5 px-1 rounded-full bg-sky-400 text-slate-950 text-[8px] font-mono font-black flex items-center justify-center leading-none shadow-sm pointer-events-none"></span>
           </button>
 
-          <button id="mobile-header-add-btn" type="button" onclick="openMobileQuickAddModal()" class="h-[34px] w-[34px] rounded-xl bg-purple-600/30 hover:bg-purple-600/50 active:scale-95 border border-purple-400/50 text-purple-200 hover:text-white transition flex items-center justify-center cursor-pointer shadow-xs shrink-0" title="Neue Aufgabe schnell erfassen" aria-label="Neue Aufgabe hinzufügen">
+          <button id="mobile-header-add-btn" type="button" onclick="openMobileQuickAddModal()" class="h-[34px] w-[34px] rounded-xl bg-purple-600/30 hover:bg-purple-600/50 active:scale-95 border border-purple-400/50 text-purple-200 hover:text-white transition flex items-center justify-center cursor-pointer shadow-xs shrink-0" title="Neue Aufgabe schnell erfassen" aria-label="Neue Aufgabe hinzufügen" data-i18n-aria-label="mobile_fab_title" data-i18n-title="ui_16a65bd0">
             <i data-lucide="plus" class="w-4 h-4 text-purple-200"></i>
           </button>
         </div>
@@ -229,7 +229,7 @@
                   <i data-lucide="home" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400"></i>
                   <span data-i18n="tools_section_household_daily">Alltag & Lifestyle</span>
                 </div>
-                <button data-action="togglePanel" data-action-args='["header-tools"]' aria-label="Tools Menü schließen" class="text-emerald-300/80 hover:text-rose-300 text-xs font-bold p-0.5 px-1.5 rounded-lg hover:bg-rose-500/15 transition cursor-pointer">✕</button>
+                <button data-action="togglePanel" data-action-args='["header-tools"]' aria-label="Tools Menü schließen" class="text-emerald-300/80 hover:text-rose-300 text-xs font-bold p-0.5 px-1.5 rounded-lg hover:bg-rose-500/15 transition cursor-pointer" data-i18n-aria-label="ui_5176551f">✕</button>
               </div>
               <div class="grid grid-cols-4 gap-2 sm:gap-2.5 pt-0.5">
 
@@ -337,7 +337,7 @@
                     <!-- PANE 2: VORRATSKAMMER (PANTRY & HALTBARKEIT) -->
                     <div id="shopping-pane-pantry" class="hidden space-y-2">
                       <div class="flex gap-1.5">
-                        <input type="text" id="pantry-add-input" placeholder="Vorrat hinzufügen (z.B. 500g Reis, 2x Nudeln)..." class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-amber-100 placeholder-gray-500 focus:outline-none focus:border-amber-400 transition" data-keydown="submitOnEnter" data-keydown-args='["$event","handleAddPantryItem"]'>
+                        <input type="text" id="pantry-add-input" placeholder="Vorrat hinzufügen (z.B. 500g Reis, 2x Nudeln)..." class="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-xs text-amber-100 placeholder-gray-500 focus:outline-none focus:border-amber-400 transition" data-keydown="submitOnEnter" data-keydown-args='["$event","handleAddPantryItem"]' data-i18n-placeholder="ui_654ffc6f">
                         <button data-action="handleAddPantryItem" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-400 text-black rounded-xl text-xs font-bold transition flex items-center gap-1 cursor-pointer">
                           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                           <span>+ Vorrat</span>
@@ -394,10 +394,10 @@
                     <div class="flex items-center gap-2">
                       <!-- Instant Search -->
                       <div class="relative hidden sm:block w-44">
-                        <input type="text" data-input="RadioNewsEngine.handleNewsSearch" data-input-args='["$value"]' placeholder="Suche..." class="w-full bg-white/[0.04] border border-white/10 focus:border-purple-400/60 rounded-xl px-2.5 py-1 text-xs text-gray-200 placeholder-gray-500 focus:outline-none transition-all">
+                        <input type="text" data-input="RadioNewsEngine.handleNewsSearch" data-input-args='["$value"]' placeholder="Suche..." class="w-full bg-white/[0.04] border border-white/10 focus:border-purple-400/60 rounded-xl px-2.5 py-1 text-xs text-gray-200 placeholder-gray-500 focus:outline-none transition-all" data-i18n-placeholder="cmd_search">
                       </div>
                       <!-- Ticker On/Off Toggle -->
-                      <button data-action="RadioNewsEngine.toggleNewsTickerEnabled" data-action-args='["$event"]' id="panel-news-ticker-toggle-btn" class="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs" title="Nachrichten-Ticker oben ein- und ausschalten">
+                      <button data-action="RadioNewsEngine.toggleNewsTickerEnabled" data-action-args='["$event"]' id="panel-news-ticker-toggle-btn" class="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs" title="Nachrichten-Ticker oben ein- und ausschalten" data-i18n-title="ui_36e2ddb7">
                         <span id="panel-news-ticker-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
                         <span id="panel-news-ticker-label">Ticker: Ein</span>
                       </button>
@@ -468,8 +468,8 @@
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
                       <button data-action="RadioNewsEngine.prevNewsItem" aria-label="Vorherige Nachricht" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"><i data-lucide="skip-back" class="w-3.5 h-3.5"></i></button>
-                      <button id="news-tts-pause-btn" data-action="RadioNewsEngine.toggleNewsReaderPause" aria-label="Vorlesen pausieren oder fortsetzen" class="p-1 rounded-lg bg-purple-500 hover:bg-purple-400 text-white cursor-pointer"><i data-lucide="pause" class="w-3.5 h-3.5 fill-white"></i></button>
-                      <button data-action="RadioNewsEngine.nextNewsItem" aria-label="Nächste Nachricht" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"><i data-lucide="skip-forward" class="w-3.5 h-3.5"></i></button>
+                      <button id="news-tts-pause-btn" data-action="RadioNewsEngine.toggleNewsReaderPause" aria-label="Vorlesen pausieren oder fortsetzen" class="p-1 rounded-lg bg-purple-500 hover:bg-purple-400 text-white cursor-pointer" data-i18n-aria-label="ui_3d2af05a"><i data-lucide="pause" class="w-3.5 h-3.5 fill-white"></i></button>
+                      <button data-action="RadioNewsEngine.nextNewsItem" aria-label="Nächste Nachricht" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer" data-i18n-aria-label="ui_70d8c62e"><i data-lucide="skip-forward" class="w-3.5 h-3.5"></i></button>
                       <button data-action="RadioNewsEngine.stopNewsReader" aria-label="Vorlesen stoppen" class="p-1 rounded-lg bg-rose-500/30 hover:bg-rose-500/50 text-rose-200 cursor-pointer ml-1"><i data-lucide="square" class="w-3.5 h-3.5"></i></button>
                     </div>
                   </div>
@@ -505,7 +505,7 @@
                 
                 <!-- 1. Sounds (Ambient, Natur & Stimmungen) -->
                 <div class="relative flex flex-col items-center">
-                  <button data-action="openAudioStudioMode" data-action-args='["ambient"]' class="tool-orb tool-orb-sounds flex flex-col items-center gap-1 group/orb cursor-pointer w-full" title="Sounds (Ambient, Naturgeräusche & Stimmungen)">
+                  <button data-action="openAudioStudioMode" data-action-args='["ambient"]' class="tool-orb tool-orb-sounds flex flex-col items-center gap-1 group/orb cursor-pointer w-full" title="Sounds (Ambient, Naturgeräusche & Stimmungen)" data-i18n-title="ui_0875a352">
                     <div class="tool-orb-sphere w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-500/25 to-emerald-600/20 border border-teal-400/40 hover:border-teal-300 flex items-center justify-center text-teal-300 shadow-[0_0_12px_rgba(6,182,212,0.15)] group-hover/orb:scale-105 transition-all duration-200">
                       <i data-lucide="headphones" class="w-5 h-5 text-teal-300"></i>
                     </div>
@@ -751,7 +751,7 @@
                       <div class="flex items-center justify-between">
                         <span class="text-[10px] uppercase font-bold tracking-wider text-gray-400 font-mono" data-i18n="media_audio_video">Audio & Video Medien</span>
                         <div class="flex items-center gap-1.5">
-                          <label class="px-2 py-0.5 bg-purple-600/30 hover:bg-purple-600/40 text-purple-200 rounded-lg text-[10px] font-bold border border-purple-500/40 transition cursor-pointer flex items-center gap-1" title="Beliebige lokale Audio- oder Video-Datei abspielen">
+                          <label class="px-2 py-0.5 bg-purple-600/30 hover:bg-purple-600/40 text-purple-200 rounded-lg text-[10px] font-bold border border-purple-500/40 transition cursor-pointer flex items-center gap-1" title="Beliebige lokale Audio- oder Video-Datei abspielen" data-i18n-title="ui_98890b06">
                             <i data-lucide="upload" class="w-3 h-3"></i>
                             <span data-i18n="audio_load_file">Datei laden</span>
                             <input type="file" id="music-file-input" accept="audio/*,video/*" multiple class="hidden" data-change="handleMusicFilesUpload" data-change-args='["$event"]'>
@@ -785,9 +785,9 @@
                           <button data-action="toggleMusicRepeat" id="music-btn-repeat" class="p-1 rounded-lg text-gray-400 hover:text-white transition cursor-pointer" title="Wiederholen"><i data-lucide="repeat" class="w-3 h-3"></i></button>
                         </div>
                         <div class="flex items-center gap-1.5">
-                          <button data-action="playPrevMusicTrack" aria-label="Vorheriger Track" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white transition cursor-pointer"><i data-lucide="skip-back" class="w-3.5 h-3.5"></i></button>
-                          <button data-action="toggleMusicPlayback" id="music-play-pause-btn" aria-label="Musik abspielen oder pausieren" class="p-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white transition cursor-pointer shadow-md"><i data-lucide="play" class="w-4 h-4"></i></button>
-                          <button data-action="playNextMusicTrack" aria-label="Nächster Track" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white transition cursor-pointer"><i data-lucide="skip-forward" class="w-3.5 h-3.5"></i></button>
+                          <button data-action="playPrevMusicTrack" aria-label="Vorheriger Track" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white transition cursor-pointer" data-i18n-aria-label="ui_e623f644"><i data-lucide="skip-back" class="w-3.5 h-3.5"></i></button>
+                          <button data-action="toggleMusicPlayback" id="music-play-pause-btn" aria-label="Musik abspielen oder pausieren" class="p-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white transition cursor-pointer shadow-md" data-i18n-aria-label="ui_77bc5043"><i data-lucide="play" class="w-4 h-4"></i></button>
+                          <button data-action="playNextMusicTrack" aria-label="Nächster Track" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-white transition cursor-pointer" data-i18n-aria-label="ui_27c1ef8e"><i data-lucide="skip-forward" class="w-3.5 h-3.5"></i></button>
                         </div>
                         <div class="flex items-center gap-1 w-20">
                           <i data-lucide="volume-2" class="w-3 h-3 text-gray-400"></i>
@@ -796,8 +796,8 @@
                       </div>
                       <!-- Crossfade length between tracks (persisted, 0 = hard cut) -->
                       <div class="flex items-center justify-between pt-1 border-t border-purple-500/10">
-                        <label for="music-crossfade-select" class="flex items-center gap-1 text-[10px] text-gray-400" title="Sanftes Überblenden zwischen den Tracks">
-                          <i data-lucide="blend" class="w-3 h-3"></i>Überblenden
+                        <label for="music-crossfade-select" class="flex items-center gap-1 text-[10px] text-gray-400" title="Sanftes Überblenden zwischen den Tracks" data-i18n-title="ui_e52194eb">
+                          <i data-lucide="blend" class="w-3 h-3"></i><span data-i18n="ui_5cf49b7b">Überblenden</span>
                         </label>
                         <select id="music-crossfade-select" data-change="setMusicCrossfadeSeconds" data-change-args='["$value"]' class="bg-black/40 border border-purple-500/30 rounded-lg px-1.5 py-0.5 text-[10px] text-purple-200 cursor-pointer focus:outline-none focus:border-purple-400">
                           <option value="0">Aus</option>
@@ -847,11 +847,11 @@
                   <!-- DJ WORKSTATION TOP UTILITY BAR (SHUFFLE & AUTOMIX) -->
                   <div class="p-1.5 sm:p-2 rounded-2xl bg-gradient-to-r from-[#0c0e17] via-[#141824] to-[#0c0e17] border border-zinc-700/60 flex flex-wrap items-center justify-between gap-1.5 shadow-inner">
                     <div class="flex items-center gap-1.5 sm:gap-2">
-                      <button id="dj-shuffle-btn" data-action="djShuffleTracks" class="px-2.5 py-1 bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-600/60 hover:border-cyan-400/60 rounded-xl text-zinc-100 hover:text-white font-bold text-[10.5px] transition flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95" title="Zwei zufällige, unterschiedliche Tracks aus dem Musik-Ordner auf Deck A & B laden">
+                      <button id="dj-shuffle-btn" data-action="djShuffleTracks" class="px-2.5 py-1 bg-zinc-800/90 hover:bg-zinc-700 border border-zinc-600/60 hover:border-cyan-400/60 rounded-xl text-zinc-100 hover:text-white font-bold text-[10.5px] transition flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95" title="Zwei zufällige, unterschiedliche Tracks aus dem Musik-Ordner auf Deck A & B laden" data-i18n-title="ui_d408efde">
                         <i data-lucide="shuffle" class="w-3.5 h-3.5 text-cyan-400"></i>
                         <span data-i18n="dj_shuffle">Zufalls-Tracks laden</span>
                       </button>
-                      <button data-action="triggerDjAutomixNow" class="px-2.5 py-1 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 rounded-xl font-bold text-[10.5px] transition flex items-center gap-1 cursor-pointer active:scale-95 shadow-sm" title="Sofortigen weichen Übergang zum anderen Deck starten">
+                      <button data-action="triggerDjAutomixNow" class="px-2.5 py-1 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 rounded-xl font-bold text-[10.5px] transition flex items-center gap-1 cursor-pointer active:scale-95 shadow-sm" title="Sofortigen weichen Übergang zum anderen Deck starten" data-i18n-title="ui_ff6dfadf">
                         <i data-lucide="zap" class="w-3 h-3 text-amber-400"></i>
                         <span data-i18n="dj_xfade">X-Fade Übergang</span>
                       </button>
@@ -909,7 +909,7 @@
                           </select>
 
                           <div class="flex items-center justify-between text-[9.5px] font-mono p-1 px-1.5 bg-black/80 rounded-xl border border-cyan-500/20 text-cyan-300 shadow-inner">
-                            <span id="dj-title-deck-a" class="font-bold text-white text-[10.5px] truncate max-w-[140px]">Track wird geladen…</span>
+                            <span id="dj-title-deck-a" class="font-bold text-white text-[10.5px] truncate max-w-[140px]" data-i18n="ui_484c9f69">Track wird geladen…</span>
                             <span id="dj-time-deck-a" class="bg-cyan-950/60 px-1.5 py-0.2 rounded-md border border-cyan-500/25 text-cyan-300 font-bold shrink-0">00:00 / 00:00</span>
                           </div>
                         </div>
@@ -928,7 +928,7 @@
 
                       <!-- Smooth Studio Waveform with Cue & Loop Markers + Scrubber -->
                       <div class="space-y-1 bg-black/85 p-1.5 rounded-xl border border-cyan-500/25 shadow-inner">
-                        <div id="dj-waveform-wrap-a" data-action="handleDjWaveformClick" data-action-args='["a","$event"]' class="relative h-9 rounded-lg bg-[#050911] border border-cyan-500/15 px-1.5 py-1 overflow-hidden cursor-pointer select-none group" title="In die Waveform klicken zum Springen · Cues & Loops werden hier markiert">
+                        <div id="dj-waveform-wrap-a" data-action="handleDjWaveformClick" data-action-args='["a","$event"]' class="relative h-9 rounded-lg bg-[#050911] border border-cyan-500/15 px-1.5 py-1 overflow-hidden cursor-pointer select-none group" title="In die Waveform klicken zum Springen · Cues & Loops werden hier markiert" data-i18n-title="ui_f7da96b1">
                           <!-- Progress Tint Behind Playhead -->
                           <div id="dj-wave-progress-a" class="absolute inset-y-0 left-0 bg-cyan-500/12 pointer-events-none transition-[width] duration-150" style="width: 0%;"></div>
                           <!-- Smooth Multi-Bar Studio Waveform -->
@@ -968,12 +968,12 @@
 
                       <!-- Transport Controls (CUE, PLAY, SYNC) -->
                       <div class="flex items-center gap-1.5 pt-0.5">
-                        <button data-action="cueDjDeck" data-action-args='["a"]' oncontextmenu="setDjMainCue('a', event)" class="px-2.5 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 rounded-xl text-[11px] font-mono font-black cursor-pointer transition shadow-xs active:scale-95" title="Klick: Zum Cue-Punkt springen (oder setzen wenn pausiert) · Rechtsklick: Cue-Punkt hier neu setzen">CUE</button>
+                        <button data-action="cueDjDeck" data-action-args='["a"]' oncontextmenu="setDjMainCue('a', event)" class="px-2.5 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 rounded-xl text-[11px] font-mono font-black cursor-pointer transition shadow-xs active:scale-95" title="Klick: Zum Cue-Punkt springen (oder setzen wenn pausiert) · Rechtsklick: Cue-Punkt hier neu setzen" data-i18n-title="ui_98481a09">CUE</button>
                         <button data-action="toggleDjDeckPlayback" data-action-args='["a"]' id="dj-play-btn-a" class="flex-1 py-1.5 bg-cyan-500 hover:bg-cyan-400 text-black font-black rounded-xl text-[11px] cursor-pointer shadow-[0_0_12px_rgba(6,182,212,0.3)] transition flex items-center justify-center gap-1 active:scale-95">
                           <i data-lucide="play" class="w-3.5 h-3.5 fill-black"></i>
                           <span>PLAY</span>
                         </button>
-                        <button data-action="syncDjDeck" data-action-args='["a"]' class="px-2.5 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-xl text-[11px] font-mono font-bold cursor-pointer transition active:scale-95" title="Sync Tempo mit Deck B">SYNC</button>
+                        <button data-action="syncDjDeck" data-action-args='["a"]' class="px-2.5 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-xl text-[11px] font-mono font-bold cursor-pointer transition active:scale-95" title="Sync Tempo mit Deck B" data-i18n-title="ui_8d858955">SYNC</button>
                       </div>
 
                       <!-- Pitch & Tempo Slider -->
@@ -997,11 +997,11 @@
                             <span class="text-[8.5px] font-mono font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1">
                               <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>CUES
                             </span>
-                            <button data-action="clearDjHotCues" data-action-args='["a"]' class="text-[8px] font-mono text-zinc-400 hover:text-rose-300 transition cursor-pointer" title="Hot Cues auf Deck A löschen">Reset</button>
+                            <button data-action="clearDjHotCues" data-action-args='["a"]' class="text-[8px] font-mono text-zinc-400 hover:text-rose-300 transition cursor-pointer" title="Hot Cues auf Deck A löschen" data-i18n-title="ui_50e09258">Reset</button>
                           </div>
                           <div class="grid grid-cols-2 gap-1">
-                            <button id="dj-hotcue-btn-a-0" data-action="jumpDjHotCue" data-action-args='["a",0]' oncontextmenu="clearSingleDjHotCue('a', 0, event)" class="py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-200 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="Hot Cue 1 setzen / anspringen (Rechtsklick: löschen)">CUE 1</button>
-                            <button id="dj-hotcue-btn-a-1" data-action="jumpDjHotCue" data-action-args='["a",1]' oncontextmenu="clearSingleDjHotCue('a', 1, event)" class="py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-200 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="Hot Cue 2 setzen / anspringen (Rechtsklick: löschen)">CUE 2</button>
+                            <button id="dj-hotcue-btn-a-0" data-action="jumpDjHotCue" data-action-args='["a",0]' oncontextmenu="clearSingleDjHotCue('a', 0, event)" class="py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-200 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="Hot Cue 1 setzen / anspringen (Rechtsklick: löschen)" data-i18n-title="ui_a9d3b8d4">CUE 1</button>
+                            <button id="dj-hotcue-btn-a-1" data-action="jumpDjHotCue" data-action-args='["a",1]' oncontextmenu="clearSingleDjHotCue('a', 1, event)" class="py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-200 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="Hot Cue 2 setzen / anspringen (Rechtsklick: löschen)" data-i18n-title="ui_f133dbc3">CUE 2</button>
                           </div>
                         </div>
 
@@ -1014,8 +1014,8 @@
                             <span id="dj-loop-state-a" class="text-[8px] font-mono text-zinc-500">AUS</span>
                           </div>
                           <div class="grid grid-cols-2 gap-1">
-                            <button id="dj-loop-btn-a-4" data-action="toggleDjLoop" data-action-args='["a",4]' class="py-1 rounded-lg bg-zinc-800/70 hover:bg-emerald-500/20 border border-zinc-700 text-zinc-300 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="4-Beat Loop ein-/ausschalten">4 Beat</button>
-                            <button id="dj-loop-btn-a-8" data-action="toggleDjLoop" data-action-args='["a",8]' class="py-1 rounded-lg bg-zinc-800/70 hover:bg-emerald-500/20 border border-zinc-700 text-zinc-300 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="8-Beat Loop ein-/ausschalten">8 Beat</button>
+                            <button id="dj-loop-btn-a-4" data-action="toggleDjLoop" data-action-args='["a",4]' class="py-1 rounded-lg bg-zinc-800/70 hover:bg-emerald-500/20 border border-zinc-700 text-zinc-300 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="4-Beat Loop ein-/ausschalten" data-i18n-title="ui_41eca4a6">4 Beat</button>
+                            <button id="dj-loop-btn-a-8" data-action="toggleDjLoop" data-action-args='["a",8]' class="py-1 rounded-lg bg-zinc-800/70 hover:bg-emerald-500/20 border border-zinc-700 text-zinc-300 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="8-Beat Loop ein-/ausschalten" data-i18n-title="ui_d9349dcb">8 Beat</button>
                           </div>
                         </div>
                       </div>
@@ -1029,7 +1029,7 @@
                       <div class="p-2 bg-black/80 rounded-xl border border-zinc-800 space-y-2 shadow-inner">
                         <div class="flex items-center justify-between text-[9px] font-mono font-bold text-zinc-300 border-b border-zinc-800 pb-1">
                           <span class="text-cyan-300">VOL A</span>
-                          <span class="text-[8.5px] uppercase tracking-wider text-zinc-400">KANAL-LAUTSTÄRKE</span>
+                          <span class="text-[8.5px] uppercase tracking-wider text-zinc-400" data-i18n="ui_008c201e">KANAL-LAUTSTÄRKE</span>
                           <span class="text-amber-300">VOL B</span>
                         </div>
 
@@ -1040,7 +1040,7 @@
                               <span class="text-cyan-300 font-bold">Deck A</span>
                               <span id="dj-vol-val-a" class="text-white font-bold">100%</span>
                             </div>
-                            <input type="range" id="dj-vol-slider-a" min="0" max="1" step="0.01" value="1" data-input="setDjDeckVolume" data-input-args='["a","$value"]' class="dj-mixer-fader w-full cursor-pointer" title="Lautstärke Deck A">
+                            <input type="range" id="dj-vol-slider-a" min="0" max="1" step="0.01" value="1" data-input="setDjDeckVolume" data-input-args='["a","$value"]' class="dj-mixer-fader w-full cursor-pointer" title="Lautstärke Deck A" data-i18n-title="ui_ac03f8f6">
                           </div>
 
                           <!-- Center Dual Level Meters -->
@@ -1059,7 +1059,7 @@
                               <span class="text-amber-300 font-bold">Deck B</span>
                               <span id="dj-vol-val-b" class="text-white font-bold">100%</span>
                             </div>
-                            <input type="range" id="dj-vol-slider-b" min="0" max="1" step="0.01" value="1" data-input="setDjDeckVolume" data-input-args='["b","$value"]' class="dj-mixer-fader w-full cursor-pointer" title="Lautstärke Deck B">
+                            <input type="range" id="dj-vol-slider-b" min="0" max="1" step="0.01" value="1" data-input="setDjDeckVolume" data-input-args='["b","$value"]' class="dj-mixer-fader w-full cursor-pointer" title="Lautstärke Deck B" data-i18n-title="ui_5d9072ee">
                           </div>
                         </div>
                       </div>
@@ -1067,17 +1067,17 @@
                       <!-- 2. INTUITIVE, USER-FRIENDLY 3-BAND EQ (NO GLOWING DOTS) -->
                       <div class="p-2 bg-black/80 rounded-xl border border-zinc-800 space-y-1.5 shadow-inner flex-1 flex flex-col justify-center">
                         <div class="flex items-center justify-between text-[9px] font-mono border-b border-zinc-800 pb-1">
-                          <button data-action="resetDjEq" data-action-args='["a"]' class="text-[8px] text-cyan-300/80 hover:text-cyan-200 bg-cyan-500/10 px-1.5 py-0.2 rounded border border-cyan-500/25 cursor-pointer transition" title="EQ Deck A zurücksetzen">A Reset</button>
+                          <button data-action="resetDjEq" data-action-args='["a"]' class="text-[8px] text-cyan-300/80 hover:text-cyan-200 bg-cyan-500/10 px-1.5 py-0.2 rounded border border-cyan-500/25 cursor-pointer transition" title="EQ Deck A zurücksetzen" data-i18n-title="ui_472d6c4b">A Reset</button>
                           <span class="text-[8.5px] font-bold text-zinc-300 uppercase tracking-wider">KLANG / EQ</span>
-                          <button data-action="resetDjEq" data-action-args='["b"]' class="text-[8px] text-amber-300/80 hover:text-amber-200 bg-amber-500/10 px-1.5 py-0.2 rounded border border-amber-500/25 cursor-pointer transition" title="EQ Deck B zurücksetzen">B Reset</button>
+                          <button data-action="resetDjEq" data-action-args='["b"]' class="text-[8px] text-amber-300/80 hover:text-amber-200 bg-amber-500/10 px-1.5 py-0.2 rounded border border-amber-500/25 cursor-pointer transition" title="EQ Deck B zurücksetzen" data-i18n-title="ui_b43551fa">B Reset</button>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2.5 text-[9px] font-mono pt-0.5">
                           <!-- Deck A Simple EQ -->
                           <div class="space-y-1.5 bg-zinc-900/40 p-1.5 rounded-lg border border-zinc-800/80">
                             <div>
-                              <div class="flex items-center justify-between text-[8px] text-zinc-300 mb-0.5"><span>Höhen</span><span id="dj-eq-val-a-high" class="text-zinc-400">0 dB</span></div>
-                              <input type="range" id="dj-eq-a-high" min="0" max="2" step="0.05" value="1" data-input="setDjEq" data-input-args='["a","high","$value"]' class="dj-eq-slider w-full cursor-pointer" title="Höhen Deck A">
+                              <div class="flex items-center justify-between text-[8px] text-zinc-300 mb-0.5"><span data-i18n="ui_696915bd">Höhen</span><span id="dj-eq-val-a-high" class="text-zinc-400">0 dB</span></div>
+                              <input type="range" id="dj-eq-a-high" min="0" max="2" step="0.05" value="1" data-input="setDjEq" data-input-args='["a","high","$value"]' class="dj-eq-slider w-full cursor-pointer" title="Höhen Deck A" data-i18n-title="ui_1293a6cc">
                             </div>
                             <div>
                               <div class="flex items-center justify-between text-[8px] text-zinc-300 mb-0.5"><span>Mitten</span><span id="dj-eq-val-a-mid" class="text-zinc-400">0 dB</span></div>
@@ -1092,8 +1092,8 @@
                           <!-- Deck B Simple EQ -->
                           <div class="space-y-1.5 bg-zinc-900/40 p-1.5 rounded-lg border border-zinc-800/80">
                             <div>
-                              <div class="flex items-center justify-between text-[8px] text-zinc-300 mb-0.5"><span>Höhen</span><span id="dj-eq-val-b-high" class="text-zinc-400">0 dB</span></div>
-                              <input type="range" id="dj-eq-b-high" min="0" max="2" step="0.05" value="1" data-input="setDjEq" data-input-args='["b","high","$value"]' class="dj-eq-slider w-full cursor-pointer" title="Höhen Deck B">
+                              <div class="flex items-center justify-between text-[8px] text-zinc-300 mb-0.5"><span data-i18n="ui_696915bd">Höhen</span><span id="dj-eq-val-b-high" class="text-zinc-400">0 dB</span></div>
+                              <input type="range" id="dj-eq-b-high" min="0" max="2" step="0.05" value="1" data-input="setDjEq" data-input-args='["b","high","$value"]' class="dj-eq-slider w-full cursor-pointer" title="Höhen Deck B" data-i18n-title="ui_6f58ca34">
                             </div>
                             <div>
                               <div class="flex items-center justify-between text-[8px] text-zinc-300 mb-0.5"><span>Mitten</span><span id="dj-eq-val-b-mid" class="text-zinc-400">0 dB</span></div>
@@ -1111,7 +1111,7 @@
                       <div class="p-2 bg-black/90 border border-zinc-800 rounded-xl space-y-1 shadow-inner">
                         <div class="flex items-center justify-between text-[9px] font-mono font-bold">
                           <span class="text-cyan-400">◄ DECK A</span>
-                          <button data-action="setDjCrossfader" data-action-args='[0.5]' class="text-zinc-400 hover:text-white text-[8px] tracking-widest uppercase cursor-pointer" title="Crossfader in die Mitte setzen">CROSSFADER (MITTE)</button>
+                          <button data-action="setDjCrossfader" data-action-args='[0.5]' class="text-zinc-400 hover:text-white text-[8px] tracking-widest uppercase cursor-pointer" title="Crossfader in die Mitte setzen" data-i18n-title="ui_2542ddfb">CROSSFADER (MITTE)</button>
                           <span class="text-amber-400">DECK B ►</span>
                         </div>
                         <div class="flex items-center gap-1.5">
@@ -1154,7 +1154,7 @@
                           </select>
 
                           <div class="flex items-center justify-between text-[9.5px] font-mono p-1 px-1.5 bg-black/80 rounded-xl border border-amber-500/20 text-amber-300 shadow-inner">
-                            <span id="dj-title-deck-b" class="font-bold text-white text-[10.5px] truncate max-w-[140px]">Track wird geladen…</span>
+                            <span id="dj-title-deck-b" class="font-bold text-white text-[10.5px] truncate max-w-[140px]" data-i18n="ui_484c9f69">Track wird geladen…</span>
                             <span id="dj-time-deck-b" class="bg-amber-950/60 px-1.5 py-0.2 rounded-md border border-amber-500/25 text-amber-300 font-bold shrink-0">00:00 / 00:00</span>
                           </div>
                         </div>
@@ -1173,7 +1173,7 @@
 
                       <!-- Smooth Studio Waveform with Cue & Loop Markers + Scrubber -->
                       <div class="space-y-1 bg-black/85 p-1.5 rounded-xl border border-amber-500/25 shadow-inner">
-                        <div id="dj-waveform-wrap-b" data-action="handleDjWaveformClick" data-action-args='["b","$event"]' class="relative h-9 rounded-lg bg-[#110c05] border border-amber-500/15 px-1.5 py-1 overflow-hidden cursor-pointer select-none group" title="In die Waveform klicken zum Springen · Cues & Loops werden hier markiert">
+                        <div id="dj-waveform-wrap-b" data-action="handleDjWaveformClick" data-action-args='["b","$event"]' class="relative h-9 rounded-lg bg-[#110c05] border border-amber-500/15 px-1.5 py-1 overflow-hidden cursor-pointer select-none group" title="In die Waveform klicken zum Springen · Cues & Loops werden hier markiert" data-i18n-title="ui_f7da96b1">
                           <!-- Progress Tint Behind Playhead -->
                           <div id="dj-wave-progress-b" class="absolute inset-y-0 left-0 bg-amber-500/12 pointer-events-none transition-[width] duration-150" style="width: 0%;"></div>
                           <!-- Smooth Multi-Bar Studio Waveform -->
@@ -1213,12 +1213,12 @@
 
                       <!-- Transport Controls (CUE, PLAY, SYNC) -->
                       <div class="flex items-center gap-1.5 pt-0.5">
-                        <button data-action="cueDjDeck" data-action-args='["b"]' oncontextmenu="setDjMainCue('b', event)" class="px-2.5 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 rounded-xl text-[11px] font-mono font-black cursor-pointer transition shadow-xs active:scale-95" title="Klick: Zum Cue-Punkt springen (oder setzen wenn pausiert) · Rechtsklick: Cue-Punkt hier neu setzen">CUE</button>
+                        <button data-action="cueDjDeck" data-action-args='["b"]' oncontextmenu="setDjMainCue('b', event)" class="px-2.5 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 rounded-xl text-[11px] font-mono font-black cursor-pointer transition shadow-xs active:scale-95" title="Klick: Zum Cue-Punkt springen (oder setzen wenn pausiert) · Rechtsklick: Cue-Punkt hier neu setzen" data-i18n-title="ui_98481a09">CUE</button>
                         <button data-action="toggleDjDeckPlayback" data-action-args='["b"]' id="dj-play-btn-b" class="flex-1 py-1.5 bg-amber-500 hover:bg-amber-400 text-black font-black rounded-xl text-[11px] cursor-pointer shadow-[0_0_12px_rgba(245,158,11,0.3)] transition flex items-center justify-center gap-1 active:scale-95">
                           <i data-lucide="play" class="w-3.5 h-3.5 fill-black"></i>
                           <span>PLAY</span>
                         </button>
-                        <button data-action="syncDjDeck" data-action-args='["b"]' class="px-2.5 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-xl text-[11px] font-mono font-bold cursor-pointer transition active:scale-95" title="Sync Tempo mit Deck A">SYNC</button>
+                        <button data-action="syncDjDeck" data-action-args='["b"]' class="px-2.5 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-xl text-[11px] font-mono font-bold cursor-pointer transition active:scale-95" title="Sync Tempo mit Deck A" data-i18n-title="ui_ae305266">SYNC</button>
                       </div>
 
                       <!-- Pitch & Tempo Slider -->
@@ -1242,11 +1242,11 @@
                             <span class="text-[8.5px] font-mono font-black uppercase tracking-wider text-amber-300 flex items-center gap-1">
                               <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>CUES
                             </span>
-                            <button data-action="clearDjHotCues" data-action-args='["b"]' class="text-[8px] font-mono text-zinc-400 hover:text-rose-300 transition cursor-pointer" title="Hot Cues auf Deck B löschen">Reset</button>
+                            <button data-action="clearDjHotCues" data-action-args='["b"]' class="text-[8px] font-mono text-zinc-400 hover:text-rose-300 transition cursor-pointer" title="Hot Cues auf Deck B löschen" data-i18n-title="ui_76cf335b">Reset</button>
                           </div>
                           <div class="grid grid-cols-2 gap-1">
-                            <button id="dj-hotcue-btn-b-0" data-action="jumpDjHotCue" data-action-args='["b",0]' oncontextmenu="clearSingleDjHotCue('b', 0, event)" class="py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="Hot Cue 1 setzen / anspringen (Rechtsklick: löschen)">CUE 1</button>
-                            <button id="dj-hotcue-btn-b-1" data-action="jumpDjHotCue" data-action-args='["b",1]' oncontextmenu="clearSingleDjHotCue('b', 1, event)" class="py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="Hot Cue 2 setzen / anspringen (Rechtsklick: löschen)">CUE 2</button>
+                            <button id="dj-hotcue-btn-b-0" data-action="jumpDjHotCue" data-action-args='["b",0]' oncontextmenu="clearSingleDjHotCue('b', 0, event)" class="py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="Hot Cue 1 setzen / anspringen (Rechtsklick: löschen)" data-i18n-title="ui_a9d3b8d4">CUE 1</button>
+                            <button id="dj-hotcue-btn-b-1" data-action="jumpDjHotCue" data-action-args='["b",1]' oncontextmenu="clearSingleDjHotCue('b', 1, event)" class="py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="Hot Cue 2 setzen / anspringen (Rechtsklick: löschen)" data-i18n-title="ui_f133dbc3">CUE 2</button>
                           </div>
                         </div>
 
@@ -1259,8 +1259,8 @@
                             <span id="dj-loop-state-b" class="text-[8px] font-mono text-zinc-500">AUS</span>
                           </div>
                           <div class="grid grid-cols-2 gap-1">
-                            <button id="dj-loop-btn-b-4" data-action="toggleDjLoop" data-action-args='["b",4]' class="py-1 rounded-lg bg-zinc-800/70 hover:bg-emerald-500/20 border border-zinc-700 text-zinc-300 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="4-Beat Loop ein-/ausschalten">4 Beat</button>
-                            <button id="dj-loop-btn-b-8" data-action="toggleDjLoop" data-action-args='["b",8]' class="py-1 rounded-lg bg-zinc-800/70 hover:bg-emerald-500/20 border border-zinc-700 text-zinc-300 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="8-Beat Loop ein-/ausschalten">8 Beat</button>
+                            <button id="dj-loop-btn-b-4" data-action="toggleDjLoop" data-action-args='["b",4]' class="py-1 rounded-lg bg-zinc-800/70 hover:bg-emerald-500/20 border border-zinc-700 text-zinc-300 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="4-Beat Loop ein-/ausschalten" data-i18n-title="ui_41eca4a6">4 Beat</button>
+                            <button id="dj-loop-btn-b-8" data-action="toggleDjLoop" data-action-args='["b",8]' class="py-1 rounded-lg bg-zinc-800/70 hover:bg-emerald-500/20 border border-zinc-700 text-zinc-300 text-[9.5px] font-mono font-bold cursor-pointer transition active:scale-95" title="8-Beat Loop ein-/ausschalten" data-i18n-title="ui_d9349dcb">8 Beat</button>
                           </div>
                         </div>
                       </div>
@@ -1284,13 +1284,13 @@
 
                   <!-- Vertical Slider Track -->
                   <div class="flex-1 flex flex-col items-center justify-center my-1.5 w-full py-1 min-h-[140px]">
-                    <input type="range" min="0" max="1" step="0.01" value="0.5" id="audio-panel-master-volume-slider" data-input="handleStudioMasterVolume" data-input-args='["$value"]' class="vertical-volume-fader master-volume-slider cursor-pointer accent-purple-400" style="writing-mode: vertical-lr; direction: rtl;" title="Master Lautstärke">
+                    <input type="range" min="0" max="1" step="0.01" value="0.5" id="audio-panel-master-volume-slider" data-input="handleStudioMasterVolume" data-input-args='["$value"]' class="vertical-volume-fader master-volume-slider cursor-pointer accent-purple-400" style="writing-mode: vertical-lr; direction: rtl;" title="Master Lautstärke" data-i18n-title="ui_6ce8aefc">
                   </div>
 
                   <!-- Fader Footer: % Indicator & Timer Sync -->
                   <div class="flex flex-col items-center gap-1.5 w-full pt-1.5 border-t border-white/10">
                     <span id="audio-panel-master-volume-pct" class="text-[10px] font-mono font-bold text-purple-200">50%</span>
-                    <label class="flex flex-col items-center gap-0.5 cursor-pointer text-[8px] font-mono text-purple-300/70 hover:text-white transition" title="Timer-Sync: Audio mit Focus-Timer starten/stoppen">
+                    <label class="flex flex-col items-center gap-0.5 cursor-pointer text-[8px] font-mono text-purple-300/70 hover:text-white transition" title="Timer-Sync: Audio mit Focus-Timer starten/stoppen" data-i18n-title="ui_ba2f7105">
                       <input type="checkbox" id="audio-timer-sync-toggle" data-change="toggleAudioTimerSync" data-change-args='["$checked"]' class="rounded border-purple-500/50 bg-black/60 text-purple-500 focus:ring-0 cursor-pointer h-3.5 w-3.5 accent-purple-500">
                       <span class="flex items-center gap-0.5 scale-90">
                         <i data-lucide="timer" class="w-2.5 h-2.5 text-amber-400"></i>
@@ -1374,7 +1374,7 @@
                         <i data-lucide="timer" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
                         <div class="min-w-0">
                           <span class="text-[10px] text-cyan-200 font-bold">Mit Timer gekoppelt:</span>
-                          <span class="text-[10px] text-cyan-300/80 truncate block" id="radio-timer-connected-station">Ausgewählter Sender läuft bei Timer</span>
+                          <span class="text-[10px] text-cyan-300/80 truncate block" id="radio-timer-connected-station" data-i18n="ui_29d046a9">Ausgewählter Sender läuft bei Timer</span>
                         </div>
                       </div>
                       <span class="text-[8.5px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 font-bold shrink-0">Auto-Sync</span>
@@ -1384,7 +1384,7 @@
                     <div class="space-y-1.5">
                       <div class="relative flex items-center">
                         <i data-lucide="search" class="w-3.5 h-3.5 text-rose-300/70 absolute left-2.5 pointer-events-none"></i>
-                        <input id="radio-search-input" type="text" placeholder="Sender oder Genre suchen..." data-input="RadioNewsEngine.setRadioSearchQuery" data-input-args='["$value"]' class="w-full pl-8 pr-7 py-1.5 bg-white/5 border border-white/10 rounded-xl text-xs text-white placeholder-gray-400 focus:outline-none focus:border-rose-400/60 transition">
+                        <input id="radio-search-input" type="text" placeholder="Sender oder Genre suchen..." data-input="RadioNewsEngine.setRadioSearchQuery" data-input-args='["$value"]' class="w-full pl-8 pr-7 py-1.5 bg-white/5 border border-white/10 rounded-xl text-xs text-white placeholder-gray-400 focus:outline-none focus:border-rose-400/60 transition" data-i18n-placeholder="ui_00c5b11c">
                         <button id="radio-search-clear-btn" data-action="RadioNewsEngine.clearRadioSearch" class="hidden absolute right-2 w-4 h-4 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white text-[10px] items-center justify-center cursor-pointer transition">✕</button>
                       </div>
                       <div id="radio-category-pills" class="flex items-center gap-1 overflow-x-auto pb-0.5 custom-scrollbar text-[10.5px]">
@@ -1397,7 +1397,7 @@
                       <div class="flex items-center justify-between px-1">
                         <div class="flex items-center gap-1.5">
                           <span class="text-[10px] font-bold text-rose-300 uppercase tracking-wider" data-i18n="radio_available_stations">Verfügbare Sender</span>
-                          <button id="radio-only-active-toggle" type="button" data-action="RadioNewsEngine.toggleOnlyActiveFilter" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold flex items-center gap-1 transition cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/30" title="Filter: Nur Sender mit aktivem Signal zeigen">
+                          <button id="radio-only-active-toggle" type="button" data-action="RadioNewsEngine.toggleOnlyActiveFilter" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold flex items-center gap-1 transition cursor-pointer bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 hover:bg-emerald-500/30" title="Filter: Nur Sender mit aktivem Signal zeigen" data-i18n-title="ui_545097b6">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                             <span id="radio-only-active-text">Aktives Signal</span>
                           </button>
@@ -1427,7 +1427,7 @@
 
                 <!-- 1. Gesundheit & Vorsorge Sphere (Rose) -->
                 <div class="relative flex flex-col items-center">
-                  <button onclick="togglePanel('health'); if(window.HealthEngine && window.HealthEngine.renderPanel) window.HealthEngine.renderPanel();" class="tool-orb tool-orb-health flex flex-col items-center gap-1 group/orb cursor-pointer w-full" title="Gesundheit, Vorsorge-Radar & Vitalität">
+                  <button onclick="togglePanel('health'); if(window.HealthEngine && window.HealthEngine.renderPanel) window.HealthEngine.renderPanel();" class="tool-orb tool-orb-health flex flex-col items-center gap-1 group/orb cursor-pointer w-full" title="Gesundheit, Vorsorge-Radar & Vitalität" data-i18n-title="ui_1f5300e7">
                     <div class="tool-orb-sphere w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500/25 to-pink-600/20 border border-rose-400/40 hover:border-rose-300 flex items-center justify-center text-rose-300 shadow-[0_0_12px_rgba(244,63,94,0.2)] group-hover/orb:scale-105 transition-all duration-200">
                       <i data-lucide="shield-plus" class="w-5 h-5 text-rose-300"></i>
                     </div>
@@ -1618,7 +1618,7 @@
                           <span data-i18n="collab_team_dashboard">Team-Dashboard:</span>
                         </div>
                         <div class="flex items-center gap-1">
-                          <button data-action="CollabEngine.shareCurrentBoardWithTeam" class="px-2 py-0.5 rounded-lg bg-violet-500/20 hover:bg-violet-500/40 border border-violet-500/30 text-[9px] text-violet-200 font-bold transition cursor-pointer flex items-center gap-1" title="Aktuelles Board mit Team teilen">
+                          <button data-action="CollabEngine.shareCurrentBoardWithTeam" class="px-2 py-0.5 rounded-lg bg-violet-500/20 hover:bg-violet-500/40 border border-violet-500/30 text-[9px] text-violet-200 font-bold transition cursor-pointer flex items-center gap-1" title="Aktuelles Board mit Team teilen" data-i18n-title="ui_5cd5a27e">
                             <i data-lucide="share" class="w-3 h-3"></i>
                             <span data-i18n="collab_share_board">Board teilen</span>
                           </button>
@@ -1653,8 +1653,8 @@
                       <div class="flex items-center gap-1 overflow-x-auto pb-1 no-scrollbar pt-1 border-t border-white/5">
                         <button data-action="CollabEngine.sendQuickChip" data-action-args='["Starte jetzt einen Fokus-Sprint."]' class="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap shrink-0">Fokus-Sprint</button>
                         <button data-action="CollabEngine.sendQuickChip" data-action-args='["Bin kurz in der Kaffeepause (5 Min)."]' class="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap shrink-0">Kaffeepause</button>
-                        <button data-action="CollabEngine.sendQuickChip" data-action-args='["Habe eine neue Idee aufs Board gepinnt."]' class="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap shrink-0">Neue Idee</button>
-                        <button data-action="CollabEngine.sendQuickChip" data-action-args='["Aufgabe erfolgreich abgeschlossen."]' class="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap shrink-0">Erledigt</button>
+                        <button data-action="CollabEngine.sendQuickChip" data-action-args='["Habe eine neue Idee aufs Board gepinnt."]' class="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap shrink-0" data-i18n="ui_55f6978e">Neue Idee</button>
+                        <button data-action="CollabEngine.sendQuickChip" data-action-args='["Aufgabe erfolgreich abgeschlossen."]' class="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap shrink-0" data-i18n="complete">Erledigt</button>
                         <button data-action="CollabEngine.sendQuickChip" data-action-args='["Wichtig: Bitte kurz drüberschauen."]' class="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap shrink-0">Wichtig</button>
                       </div>
 
@@ -1672,7 +1672,7 @@
 
                       <!-- Input & Send Area -->
                       <div id="collab-chat-input-bar" class="flex items-center gap-1.5 pt-1 border-t border-white/10">
-                        <button data-action="CollabEngine.openDjSharePicker" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white transition cursor-pointer shrink-0" title="Audio mit Team teilen">
+                        <button data-action="CollabEngine.openDjSharePicker" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white transition cursor-pointer shrink-0" title="Audio mit Team teilen" data-i18n-title="ui_e25f00a3">
                           <i data-lucide="headphones" class="w-3.5 h-3.5"></i>
                         </button>
                         <button data-action="CollabEngine.startVoiceRecording" class="p-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 hover:text-white transition cursor-pointer shrink-0" title="Sprachnachricht aufnehmen">
@@ -1698,7 +1698,7 @@
                         </button>
                         <button data-action="CollabEngine.insertQuickContext" data-action-args='["tasks"]' class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap flex items-center gap-1 shrink-0">
                           <i data-lucide="check-square" class="w-3 h-3 text-emerald-400"></i>
-                          <span>Aufgaben</span>
+                          <span data-i18n="ui_c667f1f2">Aufgaben</span>
                         </button>
                         <button data-action="CollabEngine.insertQuickContext" data-action-args='["invite"]' class="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10.5px] text-gray-200 font-medium transition cursor-pointer whitespace-nowrap flex items-center gap-1 shrink-0">
                           <i data-lucide="link" class="w-3 h-3 text-cyan-400"></i>
@@ -1708,7 +1708,7 @@
 
                       <!-- Context Message Area -->
                       <div class="relative">
-                        <textarea id="collab-messenger-input" rows="2" placeholder="Nachricht oder Aufgaben-Update zum Teilen eingeben..." class="w-full bg-black/50 border border-white/10 focus:border-violet-500/60 rounded-xl p-2.5 text-xs text-white placeholder-gray-500 focus:outline-none transition resize-none custom-scrollbar"></textarea>
+                        <textarea id="collab-messenger-input" rows="2" placeholder="Nachricht oder Aufgaben-Update zum Teilen eingeben..." class="w-full bg-black/50 border border-white/10 focus:border-violet-500/60 rounded-xl p-2.5 text-xs text-white placeholder-gray-500 focus:outline-none transition resize-none custom-scrollbar" data-i18n-placeholder="ui_c14082e0"></textarea>
                         <button data-action="CollabEngine.copyShareText" class="absolute right-2 bottom-2 px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[10px] text-gray-300 font-mono transition flex items-center gap-1 cursor-pointer" title="Nachricht kopieren">
                           <i data-lucide="copy" class="w-3 h-3"></i>
                           <span>Kopieren</span>
@@ -1765,18 +1765,18 @@
 
                     <!-- TAB 3: SCHNELL-KONTAKT / DIREKT-CHAT -->
                     <div id="collab-pane-direct" class="hidden flex flex-col gap-2.5">
-                      <div class="text-[11px] text-gray-400 leading-relaxed">
+                      <div class="text-[11px] text-gray-400 leading-relaxed" data-i18n="ui_a7805366">
                         Direkt mit einer Telefonnummer oder einem Benutzernamen chatten, ohne den Kontakt vorher im Adressbuch speichern zu müssen.
                       </div>
 
                       <div class="space-y-2">
                         <div>
                           <label class="block text-[10px] font-mono text-gray-400 uppercase tracking-wider mb-1" data-i18n="collab_direct_contact_label">Telefonnummer oder @Username:</label>
-                          <input type="text" id="collab-direct-contact" placeholder="z. B. +491701234567 oder @alex" class="w-full bg-black/50 border border-white/10 focus:border-cyan-500/60 rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none transition">
+                          <input type="text" id="collab-direct-contact" placeholder="z. B. +491701234567 oder @alex" class="w-full bg-black/50 border border-white/10 focus:border-cyan-500/60 rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none transition" data-i18n-placeholder="ui_f5b32db7">
                         </div>
                         <div>
                           <label class="block text-[10px] font-mono text-gray-400 uppercase tracking-wider mb-1" data-i18n="collab_direct_msg_label">Nachricht (optional):</label>
-                          <input type="text" id="collab-direct-message" placeholder="Hallo! Lass uns auf Noodle Studio kollaborieren..." class="w-full bg-black/50 border border-white/10 focus:border-cyan-500/60 rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none transition">
+                          <input type="text" id="collab-direct-message" placeholder="Hallo! Lass uns auf Noodle Studio kollaborieren..." class="w-full bg-black/50 border border-white/10 focus:border-cyan-500/60 rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none transition" data-i18n-placeholder="ui_e4595edc">
                         </div>
                       </div>
 
@@ -1821,11 +1821,11 @@
                 <i data-lucide="download" class="w-3.5 h-3.5 text-purple-300 group-hover/appinstall:scale-110 transition-transform"></i>
                 <span class="text-[10.5px] font-bold tracking-wide text-purple-200">App</span>
               </button>
-              <button onclick="if(typeof startOnboardingTour==='function') startOnboardingTour(); togglePanel('header-tools');" class="group/onboard flex-1 py-1.5 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 hover:border-amber-300 text-amber-300 hover:text-amber-200 font-bold transition-all flex items-center justify-center gap-1 cursor-pointer shadow-xs active:scale-95" title="App-Einführung & Onboarding starten">
+              <button onclick="if(typeof startOnboardingTour==='function') startOnboardingTour(); togglePanel('header-tools');" class="group/onboard flex-1 py-1.5 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 hover:border-amber-300 text-amber-300 hover:text-amber-200 font-bold transition-all flex items-center justify-center gap-1 cursor-pointer shadow-xs active:scale-95" title="App-Einführung & Onboarding starten" data-i18n-title="ui_aac27799">
                 <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-300 group-hover/onboard:scale-110 transition-transform"></i>
                 <span class="text-[10.5px] font-bold text-amber-300">Tour</span>
               </button>
-              <button onclick="if(typeof openFeedbackModal==='function') openFeedbackModal(); togglePanel('header-tools');" class="group/feedback flex-1 py-1.5 px-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/40 hover:border-pink-300 text-pink-300 hover:text-pink-200 font-bold transition-all flex items-center justify-center gap-1 cursor-pointer shadow-xs active:scale-95" title="Feedback & Wünsche mitteilen">
+              <button onclick="if(typeof openFeedbackModal==='function') openFeedbackModal(); togglePanel('header-tools');" class="group/feedback flex-1 py-1.5 px-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/40 hover:border-pink-300 text-pink-300 hover:text-pink-200 font-bold transition-all flex items-center justify-center gap-1 cursor-pointer shadow-xs active:scale-95" title="Feedback & Wünsche mitteilen" data-i18n-title="ui_f1d9e8bf">
                 <i data-lucide="message-circle-heart" class="w-3.5 h-3.5 text-pink-300 group-hover/feedback:scale-110 transition-transform"></i>
                 <span class="text-[10.5px] font-bold text-pink-300">Feedback</span>
               </button>
@@ -1835,7 +1835,7 @@
         </div>
 
         <!-- 2. Suche / Command Palette (Cyan - hebt sich von Purple Tools links und Amber Wecker rechts ab) -->
-        <button id="header-search-btn" data-action="openCommandPalette" class="flex items-center justify-center h-[38px] w-[38px] rounded-xl text-cyan-300 hover:text-cyan-100 bg-cyan-500/15 hover:bg-cyan-500/25 active:scale-95 border border-cyan-400/40 hover:border-cyan-300 cursor-pointer transition shadow-[0_0_12px_rgba(6,182,212,0.2)] shrink-0 group" title="Suche & Schnellbefehle [Strg+K]" data-i18n-title="cmd_search" aria-label="Suche">
+        <button id="header-search-btn" data-action="openCommandPalette" class="flex items-center justify-center h-[38px] w-[38px] rounded-xl text-cyan-300 hover:text-cyan-100 bg-cyan-500/15 hover:bg-cyan-500/25 active:scale-95 border border-cyan-400/40 hover:border-cyan-300 cursor-pointer transition shadow-[0_0_12px_rgba(6,182,212,0.2)] shrink-0 group" title="Suche & Schnellbefehle [Strg+K]" data-i18n-title="cmd_search" aria-label="Suche" data-i18n-aria-label="ui_fd281588">
           <i data-lucide="search" class="w-4 h-4 text-cyan-300 group-hover:scale-110 transition-transform shrink-0"></i>
         </button>
       </div>
@@ -1868,7 +1868,7 @@
         <div class="relative flex items-center bg-transparent shrink-0" id="timer-wrapper">
           <div id="timer-trigger-container" class="flex items-center gap-1.5 sm:gap-2 h-[38px] px-2 sm:px-2.5 bg-emerald-950/25 border border-emerald-400/40 rounded-xl shadow-[0_0_14px_rgba(16,185,129,0.2)] transition-all duration-300">
             <!-- Timer-Einstellungen / Presets Button (Links von der Zeit, dezent & eindeutig in Teal) -->
-            <button id="btn-timer-presets" type="button" onclick="event.stopPropagation(); toggleTimerPresetMenu(event);" class="w-6 h-6 rounded-lg bg-teal-500/15 hover:bg-teal-500/30 border border-teal-400/40 hover:border-teal-300 text-teal-300 hover:text-teal-100 transition-all duration-150 active:scale-95 flex items-center justify-center cursor-pointer shrink-0 group/tset" title="Timer-Einstellungen & Dauer wählen" aria-label="Timer-Einstellungen">
+            <button id="btn-timer-presets" type="button" onclick="event.stopPropagation(); toggleTimerPresetMenu(event);" class="w-6 h-6 rounded-lg bg-teal-500/15 hover:bg-teal-500/30 border border-teal-400/40 hover:border-teal-300 text-teal-300 hover:text-teal-100 transition-all duration-150 active:scale-95 flex items-center justify-center cursor-pointer shrink-0 group/tset" title="Timer-Einstellungen & Dauer wählen" aria-label="Timer-Einstellungen" data-i18n-aria-label="ui_63f38f95" data-i18n-title="ui_8038f4c1">
               <i data-lucide="sliders-horizontal" class="w-3 h-3 text-teal-300 group-hover/tset:text-teal-100 transition-colors"></i>
             </button>
 
@@ -1993,13 +1993,13 @@
               <div id="panel-calendar-dropdown" data-action="stopPropagation" data-stop-propagation="true" class="hidden absolute top-[calc(100%+10px)] left-0 z-[110] w-[248px] max-w-[calc(100vw-24px)] bg-[var(--bg-modal)] border border-teal-500/40 p-3.5 rounded-2xl shadow-2xl flex flex-col gap-2.5 animate-fade-in text-left">
                 <div class="flex items-center justify-between text-xs font-bold text-teal-300 border-b border-white/10 pb-2">
                   <div class="flex items-center gap-1">
-                    <button data-action="prevCalendarMonth" data-action-args='["$event"]' class="w-6 h-6 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 hover:text-teal-100 flex items-center justify-center transition cursor-pointer text-xs font-mono" title="Vorheriger Monat">‹</button>
-                    <button data-action="nextCalendarMonth" data-action-args='["$event"]' class="w-6 h-6 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 hover:text-teal-100 flex items-center justify-center transition cursor-pointer text-xs font-mono" title="Nächster Monat">›</button>
+                    <button data-action="prevCalendarMonth" data-action-args='["$event"]' class="w-6 h-6 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 hover:text-teal-100 flex items-center justify-center transition cursor-pointer text-xs font-mono" title="Vorheriger Monat" data-i18n-title="ui_9c52ab50">‹</button>
+                    <button data-action="nextCalendarMonth" data-action-args='["$event"]' class="w-6 h-6 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 hover:text-teal-100 flex items-center justify-center transition cursor-pointer text-xs font-mono" title="Nächster Monat" data-i18n-title="ui_ad21607e">›</button>
                     <span id="cal-month-title" class="font-display font-bold text-xs ml-1 text-teal-300">August 2026</span>
                   </div>
                   <div class="flex items-center gap-1">
-                    <button data-action="resetCalendarToToday" data-action-args='["$event"]' class="px-1.5 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-[9px] text-amber-300 hover:text-amber-100 font-mono transition cursor-pointer" title="Zum heutigen Monat">Heute</button>
-                    <button onclick="document.getElementById('panel-calendar-dropdown').classList.add('hidden')" aria-label="Kalender schließen" class="text-teal-300/80 hover:text-rose-300 text-xs font-bold p-1 rounded hover:bg-rose-500/15 transition cursor-pointer">✕</button>
+                    <button data-action="resetCalendarToToday" data-action-args='["$event"]' class="px-1.5 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-[9px] text-amber-300 hover:text-amber-100 font-mono transition cursor-pointer" title="Zum heutigen Monat" data-i18n-title="ui_e425827b" data-i18n="daily">Heute</button>
+                    <button onclick="document.getElementById('panel-calendar-dropdown').classList.add('hidden')" aria-label="Kalender schließen" class="text-teal-300/80 hover:text-rose-300 text-xs font-bold p-1 rounded hover:bg-rose-500/15 transition cursor-pointer" data-i18n-aria-label="ui_14965f79">✕</button>
                   </div>
                 </div>
                 <div class="grid grid-cols-7 gap-1 text-[9px] font-bold text-cyan-400/80 text-center uppercase tracking-wider">
@@ -2166,7 +2166,7 @@
                   </div>
                   <div>
                     <div class="leading-none mb-0.5 font-bold text-emerald-200 group-hover/pbtn:text-emerald-100">Schreibtisch- & Nacken-Stretch</div>
-                    <div class="text-[9px] text-emerald-300/70 font-normal">2 Min. sanftes Lockern der Schultern</div>
+                    <div class="text-[9px] text-emerald-300/70 font-normal" data-i18n="ui_19e61803">2 Min. sanftes Lockern der Schultern</div>
                   </div>
                 </div>
                 <i data-lucide="chevron-right" class="w-4 h-4 text-emerald-400/60 group-hover/pbtn:translate-x-0.5 transition-transform"></i>
@@ -2267,7 +2267,7 @@
                   </div>
                   <h4 class="font-bold text-xs font-display text-sky-300" data-i18n="settings_dropdown_title">Optionen & Einstellungen</h4>
                 </div>
-                <button data-action="togglePanel" data-action-args='["settings-dropdown"]' aria-label="Settings schließen" class="text-sky-300/80 hover:text-rose-300 text-xs font-bold p-1 px-1.5 rounded-lg hover:bg-rose-500/15 transition cursor-pointer">✕</button>
+                <button data-action="togglePanel" data-action-args='["settings-dropdown"]' aria-label="Settings schließen" class="text-sky-300/80 hover:text-rose-300 text-xs font-bold p-1 px-1.5 rounded-lg hover:bg-rose-500/15 transition cursor-pointer" data-i18n-aria-label="ui_f77b828a">✕</button>
               </div>
 
               <!-- SECTION 1: SPRACHE (Übertitel: Cyan) -->
@@ -2317,19 +2317,19 @@
               <!-- SECTION 3: EINSTELLUNGEN & SYNC -->
               <div class="pt-1.5 border-t border-white/10 space-y-1.5">
                 <div class="text-[9px] font-bold uppercase tracking-wider text-purple-300 font-mono flex items-center justify-between">
-                  <span>Optionen & Sync</span>
+                  <span><span data-i18n="mobile_options">Optionen</span> & Sync</span>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5">
                   <!-- 1. Alle Einstellungen (Großes Menü inkl. Impressum, Datenschutz & Lizenzen) -->
-                  <button onclick="openSettingsModal('general'); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="py-1.5 px-2 bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 hover:text-white border border-purple-500/30 hover:border-purple-400/50 rounded-xl text-[11px] font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95" title="Großes Einstellungsmenü öffnen">
+                  <button onclick="openSettingsModal('general'); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="py-1.5 px-2 bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 hover:text-white border border-purple-500/30 hover:border-purple-400/50 rounded-xl text-[11px] font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95" title="Großes Einstellungsmenü öffnen" data-i18n-title="ui_9a300b49">
                     <i data-lucide="sliders" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
-                    <span class="truncate">Einstellungen</span>
+                    <span class="truncate" data-i18n="mobile_quick_settings_title">Einstellungen</span>
                   </button>
 
                   <!-- 2. Geräte koppeln & Sync -->
-                  <button onclick="openP2PSyncModal(); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="py-1.5 px-2 bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 hover:text-white border border-teal-500/30 hover:border-teal-400/50 rounded-xl text-[11px] font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95" title="Geräte koppeln & Cloud-Sync">
+                  <button onclick="openP2PSyncModal(); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="py-1.5 px-2 bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 hover:text-white border border-teal-500/30 hover:border-teal-400/50 rounded-xl text-[11px] font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95" title="Geräte koppeln & Cloud-Sync" data-i18n-title="ui_41f43881">
                     <i data-lucide="smartphone" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
-                    <span class="truncate">Geräte & Sync</span>
+                    <span class="truncate"><span data-i18n="ui_4425de85">Geräte</span> & Sync</span>
                   </button>
                 </div>
 
@@ -2345,7 +2345,7 @@
 
         <!-- Sound Master Mute / Unmute Toggle (Rose/Pink - unterscheidet sich von Purple Options links) -->
         <div id="header-btn-sound-container" class="desktop-only-header relative shrink-0" onclick="toggleSoundVolumePopover(event)" onmouseenter="showSoundHoverSlider()" onmouseleave="hideSoundHoverSlider()">
-          <button id="header-btn-sound-toggle" onclick="event.stopPropagation(); toggleMasterSound();" class="h-[38px] w-[38px] border border-rose-400/45 hover:border-rose-300 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 hover:text-rose-100 flex items-center justify-center cursor-pointer transition shrink-0 shadow-[0_0_12px_rgba(244,63,94,0.2)] group/sound-btn" title="Sound aktiv (Klicken zum Stummschalten) [M]" aria-label="Sound ein-/ausschalten">
+          <button id="header-btn-sound-toggle" onclick="event.stopPropagation(); toggleMasterSound();" class="h-[38px] w-[38px] border border-rose-400/45 hover:border-rose-300 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 hover:text-rose-100 flex items-center justify-center cursor-pointer transition shrink-0 shadow-[0_0_12px_rgba(244,63,94,0.2)] group/sound-btn" title="Sound aktiv (Klicken zum Stummschalten) [M]" aria-label="Sound ein-/ausschalten" data-i18n-aria-label="ui_49b12fbf" data-i18n-title="ui_19d90472">
             <span id="header-sound-icon-wrapper" class="flex items-center justify-center">
               <i data-lucide="volume-2" class="w-[18px] h-[18px] text-rose-300 group-hover/sound-btn:scale-105 transition-transform"></i>
             </span>
@@ -2424,7 +2424,7 @@
               <i data-lucide="eraser" class="w-4 h-4 text-rose-400"></i>
               <div>
                 <div class="font-bold">Karten leeren</div>
-                <div class="text-[9.5px] text-rose-400/80 font-normal">Alle Aufgaben entfernen</div>
+                <div class="text-[9.5px] text-rose-400/80 font-normal" data-i18n="ui_4fa28561">Alle Aufgaben entfernen</div>
               </div>
             </button>
             <!-- 2. Vorlage laden -->
@@ -2432,7 +2432,7 @@
               <i data-lucide="layout-template" class="w-4 h-4 text-amber-400"></i>
               <div>
                 <div class="font-bold">Vorlage laden</div>
-                <div class="text-[9.5px] text-amber-400/80 font-normal">Smarte Routine-Vorlage einfügen</div>
+                <div class="text-[9.5px] text-amber-400/80 font-normal" data-i18n="ui_cc19a3df">Smarte Routine-Vorlage einfügen</div>
               </div>
             </button>
             <!-- 2b. Eigene Vorlage erstellen -->
@@ -2440,7 +2440,7 @@
               <i data-lucide="file-plus-2" class="w-4 h-4 text-sky-400"></i>
               <div>
                 <div class="font-bold">Eigene Vorlage erstellen</div>
-                <div class="text-[9.5px] text-sky-300/80 font-normal">Aufgaben wählen & eigene hinzufügen</div>
+                <div class="text-[9.5px] text-sky-300/80 font-normal"><span data-i18n="ui_02af584b">Aufgaben wählen</span> & <span data-i18n="ui_763e062f">eigene hinzufügen</span></div>
               </div>
             </button>
             <div class="my-1 border-t border-white/10"></div>
@@ -2449,7 +2449,7 @@
               <i data-lucide="sliders" class="w-4 h-4 text-sky-300"></i>
               <div>
                 <div class="font-bold">Karten individuell anpassen</div>
-                <div class="text-[9.5px] text-sky-300/80 font-normal">Vorschläge & eigene Listen</div>
+                <div class="text-[9.5px] text-sky-300/80 font-normal"><span data-i18n="ui_7f907c67">Vorschläge</span> & eigene Listen</div>
               </div>
             </button>
           </div>
@@ -2479,7 +2479,7 @@
         <div id="board-news-ticker-bar" class="flex items-center justify-end gap-1.5 sm:gap-2 min-w-0 flex-1 max-w-[400px] sm:max-w-[560px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1200px] relative group select-none transition-opacity duration-300 shrink" onmouseenter="RadioNewsEngine.pauseTickerOnHover()" onmouseleave="RadioNewsEngine.resumeTickerOnHover()">
           
           <!-- 1. Headline Text Viewport (Nimmt flexiblen Platz ein) -->
-          <div id="board-ticker-viewport" class="min-w-0 overflow-hidden relative flex items-center justify-end cursor-pointer flex-1 px-1.5" data-action="RadioNewsEngine.toggleTickerSettingsDropdown" data-action-args='["$event"]' title="Klicken für Nachrichten-Optionen">
+          <div id="board-ticker-viewport" class="min-w-0 overflow-hidden relative flex items-center justify-end cursor-pointer flex-1 px-1.5" data-action="RadioNewsEngine.toggleTickerSettingsDropdown" data-action-args='["$event"]' title="Klicken für Nachrichten-Optionen" data-i18n-title="ui_fe0e7cbd">
             <div id="board-ticker-track" class="flex items-center justify-end whitespace-nowrap will-change-transform text-right w-full min-w-0 overflow-hidden">
               <span class="text-emerald-300 font-bold tracking-wide font-display drop-shadow-sm whitespace-nowrap hover:underline" data-i18n="news_loading_live">Lädt Live-Nachrichten...</span>
             </div>
@@ -2489,7 +2489,7 @@
 
         <!-- 3.0b EINSTELLUNGS-ICON & OPTIONEN-MENÜ (Purple) -->
         <div id="ticker-options-wrapper" class="shrink-0 flex items-center overflow-visible transition-all duration-200 relative z-30 select-none" onmouseenter="RadioNewsEngine.pauseTickerOnHover()" onmouseleave="RadioNewsEngine.resumeTickerOnHover()">
-          <button id="ticker-options-btn" type="button" data-action="RadioNewsEngine.toggleTickerSettingsDropdown" data-action-args='["$event"]' class="h-6 w-6 sm:h-7 sm:w-7 rounded-xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-400/50 hover:border-purple-300 text-purple-200 hover:text-purple-100 transition-all duration-200 cursor-pointer flex items-center justify-center shadow-sm select-none shrink-0 group/opt text-[10px] font-bold" title="Nachrichten-Optionen (Ein/Aus, Sprache, Region & Medien)" aria-label="Nachrichten-Optionen">
+          <button id="ticker-options-btn" type="button" data-action="RadioNewsEngine.toggleTickerSettingsDropdown" data-action-args='["$event"]' class="h-6 w-6 sm:h-7 sm:w-7 rounded-xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-400/50 hover:border-purple-300 text-purple-200 hover:text-purple-100 transition-all duration-200 cursor-pointer flex items-center justify-center shadow-sm select-none shrink-0 group/opt text-[10px] font-bold" title="Nachrichten-Optionen (Ein/Aus, Sprache, Region & Medien)" aria-label="Nachrichten-Optionen" data-i18n-aria-label="ui_b913a57a" data-i18n-title="ui_e93e3b28">
             <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-purple-200 group-hover/opt:rotate-90 transition-transform duration-300 shrink-0"></i>
           </button>
 
@@ -2503,16 +2503,16 @@
                   <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
                 </div>
                 <div class="min-w-0">
-                  <h4 class="font-bold text-xs sm:text-sm font-display text-purple-300 leading-tight">Nachrichten-Optionen</h4>
-                  <p class="text-[10px] text-cyan-300 font-mono truncate" id="ticker-options-subtext">DE → DE · Alle Medien</p>
+                  <h4 class="font-bold text-xs sm:text-sm font-display text-purple-300 leading-tight" data-i18n="ui_b913a57a">Nachrichten-Optionen</h4>
+                  <p class="text-[10px] text-cyan-300 font-mono truncate" id="ticker-options-subtext" data-i18n="ui_95a58275">DE → DE · Alle Medien</p>
                 </div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button id="ticker-enable-toggle-btn" type="button" data-action="RadioNewsEngine.toggleNewsTickerEnabled" data-action-args='["$event"]' class="px-2.5 py-1 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/60 text-emerald-200 text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs select-none" title="Nachrichten leicht ein- und ausschalten" role="switch" aria-checked="true">
+                <button id="ticker-enable-toggle-btn" type="button" data-action="RadioNewsEngine.toggleNewsTickerEnabled" data-action-args='["$event"]' class="px-2.5 py-1 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/60 text-emerald-200 text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs select-none" title="Nachrichten leicht ein- und ausschalten" role="switch" aria-checked="true" data-i18n-title="ui_00f6b5df">
                   <span id="ticker-enable-dot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.9)]"></span>
                   <span id="ticker-enable-label">Ein</span>
                 </button>
-                <button type="button" data-action="RadioNewsEngine.closeTickerSettingsDropdown" class="w-6 h-6 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 hover:text-rose-200 text-xs font-bold transition cursor-pointer flex items-center justify-center" title="Schließen">✕</button>
+                <button type="button" data-action="RadioNewsEngine.closeTickerSettingsDropdown" class="w-6 h-6 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 hover:text-rose-200 text-xs font-bold transition cursor-pointer flex items-center justify-center" title="Schließen" data-i18n-title="close">✕</button>
               </div>
             </div>
 
@@ -2565,7 +2565,7 @@
         </div>
 
         <!-- UNDO BUTTON (GANZ RECHTS IN DER ZWEITEN ZEILE) -->
-        <button id="btn-board-undo" onclick="handleUndo()" oncontextmenu="event.preventDefault(); openUndoHistoryModal();" class="h-6.5 w-6.5 sm:h-7 sm:w-7 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 hover:border-sky-400/80 text-sky-100 hover:text-white transition-all duration-200 flex items-center justify-center cursor-pointer shadow-[0_0_10px_rgba(56,189,248,0.25)] group/undo shrink-0 relative active:scale-95" title="Letzte Aktion rückgängig machen (Strg+Z / Rechtsklick für genauen Verlauf)" data-i18n-title="undo_action_title" aria-label="Rückgängig">
+        <button id="btn-board-undo" onclick="handleUndo()" oncontextmenu="event.preventDefault(); openUndoHistoryModal();" class="h-6.5 w-6.5 sm:h-7 sm:w-7 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 hover:border-sky-400/80 text-sky-100 hover:text-white transition-all duration-200 flex items-center justify-center cursor-pointer shadow-[0_0_10px_rgba(56,189,248,0.25)] group/undo shrink-0 relative active:scale-95" title="Letzte Aktion rückgängig machen (Strg+Z / Rechtsklick für genauen Verlauf)" data-i18n-title="undo_action_title" aria-label="Rückgängig" data-i18n-aria-label="board_undo">
           <i data-lucide="undo-2" class="w-3.5 h-3.5 text-sky-300 group-hover/undo:text-white group-hover/undo:-translate-x-0.5 transition-transform"></i>
           <span id="undo-count-badge" class="hidden absolute -top-1 -right-1 min-w-[15px] h-3.5 px-1 rounded-full bg-sky-400 text-slate-950 text-[8px] font-mono font-black flex items-center justify-center leading-none shadow-sm pointer-events-none"></span>
         </button>
@@ -2577,7 +2577,7 @@
 
     <!-- SIDEBAR / DASHBOARD TOGGLE ARROW (GANZ LINKS IN DER MITTE) - Reversibel deaktiviert zugunsten von #btn-header-tools -->
     <div class="hidden fixed left-0 top-1/2 -translate-y-1/2 z-[120] flex items-center" aria-hidden="true">
-      <button id="btn-dashboard-arrow-toggle" data-action="toggleDashboardOverlay" data-action-args='["$event"]' data-mouseenter="showPanelHover" data-mouseenter-args='["header-tools", 0]' data-mouseleave="hidePanelHover" data-mouseleave-args='["header-tools"]' class="w-7 h-12 sm:w-8 sm:h-14 rounded-r-2xl bg-[#0e0d18]/90 hover:bg-[#1b172c] border-y border-r border-purple-500/50 hover:border-purple-400 text-purple-300 hover:text-white flex items-center justify-center cursor-pointer shadow-[0_4px_20px_rgba(168,85,247,0.35)] backdrop-blur-md transition-all duration-200 active:scale-95 group/arrow" title="Tools-Menü öffnen" aria-label="Tools-Menü umschalten">
+      <button id="btn-dashboard-arrow-toggle" data-action="toggleDashboardOverlay" data-action-args='["$event"]' data-mouseenter="showPanelHover" data-mouseenter-args='["header-tools", 0]' data-mouseleave="hidePanelHover" data-mouseleave-args='["header-tools"]' class="w-7 h-12 sm:w-8 sm:h-14 rounded-r-2xl bg-[#0e0d18]/90 hover:bg-[#1b172c] border-y border-r border-purple-500/50 hover:border-purple-400 text-purple-300 hover:text-white flex items-center justify-center cursor-pointer shadow-[0_4px_20px_rgba(168,85,247,0.35)] backdrop-blur-md transition-all duration-200 active:scale-95 group/arrow" title="Tools-Menü öffnen" aria-label="Tools-Menü umschalten" data-i18n-aria-label="ui_3651985d" data-i18n-title="ui_7c723c4b">
         <i id="dashboard-arrow-icon" data-lucide="chevron-right" class="w-5 h-5 transition-transform duration-300 group-hover/arrow:translate-x-0.5"></i>
       </button>
     </div>
@@ -2589,7 +2589,7 @@
     <!-- FLOATING BOTTOM-RIGHT (integriert in Karten anpassen; Fallback Container) -->
     <div id="floating-add-list-container" class="hidden fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 select-none">
       <div class="relative flex items-center">
-        <button id="btn-add-list-bottom" data-action="toggleAddListPopover" data-action-args='["$event"]' class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#14141c]/95 hover:bg-[#1c1c26] border border-white/10 hover:border-white/20 text-gray-200 hover:text-white transition-colors flex items-center gap-2 text-xs font-semibold cursor-pointer shadow-lg backdrop-blur-xl active:scale-95" title="Neue Liste erstellen">
+        <button id="btn-add-list-bottom" data-action="toggleAddListPopover" data-action-args='["$event"]' class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-[#14141c]/95 hover:bg-[#1c1c26] border border-white/10 hover:border-white/20 text-gray-200 hover:text-white transition-colors flex items-center gap-2 text-xs font-semibold cursor-pointer shadow-lg backdrop-blur-xl active:scale-95" title="Neue Liste erstellen" data-i18n-title="ui_f6c7e652">
           <i data-lucide="plus" class="w-4 h-4 text-gray-400"></i>
           <span class="font-bold" data-i18n="shop_add_list_btn">Liste hinzufügen</span>
         </button>
@@ -2599,11 +2599,11 @@
           <div class="flex items-center justify-between border-b border-white/10 pb-1.5 px-0.5">
             <span class="font-bold text-xs text-white flex items-center gap-1.5">
               <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-purple-400"></i>
-              <span>Neue Liste anlegen</span>
+              <span data-i18n="ui_1d2fd315">Neue Liste anlegen</span>
             </span>
             <button data-action="toggleAddListPopover" data-action-args='["$event",false]' class="text-gray-400 hover:text-white text-xs p-0.5 rounded hover:bg-white/10 cursor-pointer">✕</button>
           </div>
-          <input id="input-new-list-title" type="text" placeholder="Titel der Liste..." class="w-full px-2.5 py-1.5 bg-black/50 border border-white/15 focus:border-purple-400 text-white text-xs rounded-xl focus:outline-none placeholder:text-gray-500 shadow-inner font-medium" />
+          <input id="input-new-list-title" type="text" placeholder="Titel der Liste..." class="w-full px-2.5 py-1.5 bg-black/50 border border-white/15 focus:border-purple-400 text-white text-xs rounded-xl focus:outline-none placeholder:text-gray-500 shadow-inner font-medium"  data-i18n-placeholder="ui_2af6a3c8"/>
           <div class="flex items-center justify-between gap-1 text-[11px] text-gray-300">
             <span class="text-gray-400 text-[10px]">Symbol:</span>
             <select id="select-new-list-icon" class="px-2 py-1 bg-black/40 border border-white/15 text-xs text-gray-200 rounded-lg focus:outline-none focus:border-purple-400">
@@ -2663,7 +2663,7 @@
         
         <!-- FOCUSED TASK TITLE -->
         <div class="w-full text-center my-1">
-          <h1 id="zen-task-text" class="font-display font-black text-2xl md:text-4xl text-white tracking-tight leading-tight max-w-xl mx-auto min-h-[3.5rem] flex items-center justify-center break-words">
+          <h1 id="zen-task-text" class="font-display font-black text-2xl md:text-4xl text-white tracking-tight leading-tight max-w-xl mx-auto min-h-[3.5rem] flex items-center justify-center break-words" data-i18n="zen_loading_task">
             Lade Fokus-Aufgabe...
           </h1>
         </div>
@@ -2686,7 +2686,7 @@
               <button data-action="pauseTimer" id="zen-pause-btn" class="p-2 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded-xl border border-amber-500/40 transition cursor-pointer hidden" title="Timer pausieren">
                 <i data-lucide="pause" class="w-4 h-4"></i>
               </button>
-              <button data-action="stopTimer" class="p-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-xl border border-rose-500/30 transition cursor-pointer" title="Timer zurücksetzen">
+              <button data-action="stopTimer" class="p-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 rounded-xl border border-rose-500/30 transition cursor-pointer" title="Timer zurücksetzen" data-i18n-title="ui_47976f64">
                 <i data-lucide="square" class="w-4 h-4"></i>
               </button>
             </div>
@@ -2723,7 +2723,7 @@
         <div class="w-full max-w-lg relative">
           <div class="flex items-center gap-2 p-2 bg-amber-500/5 border border-amber-500/20 rounded-2xl">
             <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400 shrink-0 ml-1"></i>
-            <input type="text" id="zen-distraction-input" data-keydown="handleZenDistractionInput" data-keydown-args='["$event"]' placeholder="Gedanken parken: Idee oder Notiz tippen (Enter)..." class="flex-1 bg-transparent border-0 text-xs text-amber-100 placeholder:text-amber-300/40 outline-none font-medium" />
+            <input type="text" id="zen-distraction-input" data-keydown="handleZenDistractionInput" data-keydown-args='["$event"]' placeholder="Gedanken parken: Idee oder Notiz tippen (Enter)..." class="flex-1 bg-transparent border-0 text-xs text-amber-100 placeholder:text-amber-300/40 outline-none font-medium"  data-i18n-placeholder="ui_0816f604"/>
             <button data-action="submitZenDistraction" class="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-[10px] font-semibold rounded-lg transition cursor-pointer shrink-0">Parken</button>
           </div>
         </div>
@@ -2734,13 +2734,13 @@
             <i data-lucide="check-circle" class="w-4 h-4"></i>
             <span data-i18n="complete_btn">Als erledigt markieren</span>
           </button>
-          <button data-action="openHelperModal" data-action-args='["pick"]' class="py-3 px-3.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 hover:text-rose-200 border border-rose-500/30 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer" title="Was soll ich als Nächstes tun? [W]">
+          <button data-action="openHelperModal" data-action-args='["pick"]' class="py-3 px-3.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 hover:text-rose-200 border border-rose-500/30 rounded-xl font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer" title="Was soll ich als Nächstes tun? [W]" data-i18n-title="ui_57f04b12">
             <i data-lucide="lightbulb" class="w-4 h-4 text-rose-400"></i>
             <span data-i18n="whatnow">Was nun?</span>
           </button>
-          <button data-action="updateZenViewNextTask" class="py-3 px-3.5 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white font-semibold text-xs rounded-xl border border-white/10 transition flex items-center justify-center gap-1.5 cursor-pointer" title="Nächste Aufgabe">
+          <button data-action="updateZenViewNextTask" class="py-3 px-3.5 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white font-semibold text-xs rounded-xl border border-white/10 transition flex items-center justify-center gap-1.5 cursor-pointer" title="Nächste Aufgabe" data-i18n-title="ui_f789188f">
             <i data-lucide="skip-forward" class="w-4 h-4"></i>
-            <span>Weiter</span>
+            <span data-i18n="ui_aeff967b">Weiter</span>
           </button>
         </div>
 
@@ -2784,13 +2784,13 @@
           <div class="flex items-center gap-3 w-full justify-center">
             <button id="mobile-timer-play-btn" data-action="startTimer" class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-lime-500 to-green-600 hover:from-lime-400 hover:to-green-500 text-black font-black text-sm transition shadow-[0_0_20px_rgba(132,204,22,0.3)] active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
               <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-              <span>Starten</span>
+              <span data-i18n="mobile_timer_start">Starten</span>
             </button>
             <button id="mobile-timer-pause-btn" data-action="pauseTimer" class="hidden flex-1 py-3.5 px-6 rounded-2xl bg-amber-500 text-black font-black text-sm transition shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
               <i data-lucide="pause" class="w-4 h-4"></i>
               <span>Pause</span>
             </button>
-            <button data-action="stopTimer" class="p-3.5 rounded-2xl bg-white/10 hover:bg-rose-500/20 text-gray-300 hover:text-rose-300 border border-white/10 transition active:scale-95 cursor-pointer" title="Zurücksetzen">
+            <button data-action="stopTimer" class="p-3.5 rounded-2xl bg-white/10 hover:bg-rose-500/20 text-gray-300 hover:text-rose-300 border border-white/10 transition active:scale-95 cursor-pointer" title="Zurücksetzen" data-i18n-title="mobile_reset">
               <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
             </button>
             <button data-action="toggleMinimalist" class="p-3.5 rounded-2xl bg-white/10 hover:bg-purple-500/20 text-gray-300 hover:text-purple-300 border border-white/10 transition active:scale-95 cursor-pointer" title="Zen Vollbild">
@@ -2981,7 +2981,7 @@
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button data-action="playNextMusicTrack" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white transition cursor-pointer active:scale-95" title="Nächster Track (sanftes Überblenden)">
+              <button data-action="playNextMusicTrack" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white transition cursor-pointer active:scale-95" title="Nächster Track (sanftes Überblenden)" data-i18n-title="ui_5be6a320">
                 <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
               </button>
               <button data-action="toggleMusicPlayback" id="mobile-music-play-btn" class="p-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white transition cursor-pointer shadow-md active:scale-95" title="Play / Pause">
@@ -2993,7 +2993,7 @@
           <!-- Crossfade Duration Control -->
           <div class="flex items-center justify-between pt-1 border-t border-white/5 text-[11px]">
             <label for="mobile-music-crossfade-select" class="flex items-center gap-1 text-gray-300">
-              <i data-lucide="blend" class="w-3.5 h-3.5 text-purple-400"></i>Überblenden
+              <i data-lucide="blend" class="w-3.5 h-3.5 text-purple-400"></i><span data-i18n="ui_5cf49b7b">Überblenden</span>
             </label>
             <select id="mobile-music-crossfade-select" data-change="setMusicCrossfadeSeconds" data-change-args='["$value"]' class="bg-black/50 border border-purple-500/30 rounded-lg px-2 py-0.5 text-xs text-purple-200 cursor-pointer focus:outline-none focus:border-purple-400">
               <option value="0">Aus</option>
@@ -3015,7 +3015,7 @@
           </h4>
           <div id="mobile-radio-now-playing" class="text-[11px] text-sky-200/90 truncate font-medium bg-sky-500/10 rounded-xl px-2.5 py-1.5 border border-sky-500/20 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-gray-500 shrink-0" id="mobile-radio-live-dot"></span>
-            <span id="mobile-radio-now-playing-text" class="truncate">Kein Sender gewählt</span>
+            <span id="mobile-radio-now-playing-text" class="truncate" data-i18n="radio_no_station">Kein Sender gewählt</span>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs font-bold">
             <button onclick="if(typeof RadioNewsEngine!=='undefined')RadioNewsEngine.playRadioStation('dlf')" class="p-2.5 bg-white/5 hover:bg-sky-500/20 border border-white/10 rounded-2xl text-left active:scale-95 transition flex items-center gap-2">
@@ -3070,7 +3070,7 @@
               <p class="text-[11px] text-purple-200/70" data-i18n="mobile_tools_subtitle">Alle Apps, Audio & Lifestyle-Helfer</p>
             </div>
           </div>
-          <button data-action="openMobileMenuDrawer" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white transition active:scale-95 cursor-pointer" title="Menü & Optionen">
+          <button data-action="openMobileMenuDrawer" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white transition active:scale-95 cursor-pointer" title="Menü & Optionen" data-i18n-title="ui_344ce2d7">
             <i data-lucide="sliders" class="w-4 h-4"></i>
           </button>
         </div>
@@ -3096,7 +3096,7 @@
               </div>
               <div>
                 <h4 class="text-xs font-bold text-white leading-tight" data-i18n="tool_radio">Live-Radio</h4>
-                <p class="text-[10px] text-gray-400 mt-0.5 truncate">Sender & Sparten</p>
+                <p class="text-[10px] text-gray-400 mt-0.5 truncate"><span data-i18n="ui_17b874d2">Sender</span> & Sparten</p>
               </div>
             </div>
 
@@ -3253,7 +3253,7 @@
               </div>
               <div>
                 <h4 class="text-xs font-bold text-white leading-tight" data-i18n="tool_sport">Bewegung</h4>
-                <p class="text-[10px] text-gray-400 mt-0.5 truncate">1-Minuten Workouts</p>
+                <p class="text-[10px] text-gray-400 mt-0.5 truncate" data-i18n="mobile_tool_sport_sub">1-Minuten Workouts</p>
               </div>
             </div>
 
@@ -3364,7 +3364,7 @@
               </div>
               <div>
                 <h4 class="text-xs font-bold text-white leading-tight" data-i18n="mobile_tools_whatnow_title">Was nun?</h4>
-                <p class="text-[10px] text-gray-400 mt-0.5 truncate">Zufall & nächste Aufgabe</p>
+                <p class="text-[10px] text-gray-400 mt-0.5 truncate">Zufall & <span data-i18n="ui_25a1b24d">nächste Aufgabe</span></p>
               </div>
             </div>
           </div>
@@ -3429,11 +3429,11 @@
                 <div class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 group-hover:scale-105 transition-transform">
                   <i data-lucide="cloud-sun" class="w-4 h-4"></i>
                 </div>
-                <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[10px] font-bold border border-sky-500/25">Wetter</span>
+                <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[10px] font-bold border border-sky-500/25" data-i18n="dock_weather">Wetter</span>
               </div>
               <div>
                 <h4 class="text-xs font-bold text-white leading-tight" data-i18n="dock_weather">Live-Wetter</h4>
-                <p class="text-[10px] text-gray-400 mt-0.5 truncate">Temperatur & 5-Tage</p>
+                <p class="text-[10px] text-gray-400 mt-0.5 truncate">Temperatur & <span data-i18n="ui_3c0c91e7">5-Tage</span></p>
               </div>
             </div>
 
@@ -3515,18 +3515,18 @@
             <i data-lucide="plus" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="text-white font-bold text-sm font-display leading-tight">Aufgabe hinzufügen</h3>
-            <p id="mobile-quick-add-cat-label" class="text-[10px] text-purple-300 font-mono">Täglich</p>
+            <h3 class="text-white font-bold text-sm font-display leading-tight" data-i18n="add">Aufgabe hinzufügen</h3>
+            <p id="mobile-quick-add-cat-label" class="text-[10px] text-purple-300 font-mono" data-i18n="recurrence_daily">Täglich</p>
           </div>
         </div>
-        <button onclick="closeMobileQuickAddModal()" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition cursor-pointer" title="Schließen" aria-label="Schließen">
+        <button onclick="closeMobileQuickAddModal()" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <!-- Input Field -->
       <div class="relative">
-        <textarea id="mobile-quick-add-input" rows="2" placeholder="Was möchtest du erledigen?..." class="w-full bg-black/50 border border-white/15 focus:border-purple-400 rounded-2xl p-3 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none transition resize-none custom-scrollbar" data-keydown="submitOnEnter" data-keydown-args='["$event","submitMobileQuickAdd"]'></textarea>
+        <textarea id="mobile-quick-add-input" rows="2" placeholder="Was möchtest du erledigen?..." class="w-full bg-black/50 border border-white/15 focus:border-purple-400 rounded-2xl p-3 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none transition resize-none custom-scrollbar" data-keydown="submitOnEnter" data-keydown-args='["$event","submitMobileQuickAdd"]' data-i18n-placeholder="ui_f0631f46"></textarea>
         <button id="mobile-mic-voice-btn" type="button" data-action="toggleMobileVoiceInput" onclick="toggleMobileVoiceInput()" class="absolute right-2.5 bottom-3 p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white transition cursor-pointer" title="Spracheingabe">
           <i data-lucide="mic" class="w-4 h-4"></i>
         </button>
@@ -3534,7 +3534,7 @@
 
       <!-- Category Chips Scrollable -->
       <div class="space-y-1">
-        <span class="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider">Tabelle / Liste wählen:</span>
+        <span class="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider" data-i18n="ui_803233d7">Tabelle / Liste wählen:</span>
         <div id="mobile-quick-add-cat-chips" class="flex items-center gap-1.5 overflow-x-auto py-1 no-scrollbar shrink-0">
           <!-- Dynamisch via renderMobileQuickAddChips() -->
         </div>
@@ -3542,7 +3542,7 @@
 
       <!-- Priority Selector -->
       <div class="space-y-1">
-        <span class="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider">Priorität:</span>
+        <span class="text-[10px] font-mono text-gray-400 font-bold uppercase tracking-wider" data-i18n="ui_987bc4e8">Priorität:</span>
         <div class="grid grid-cols-3 gap-2">
           <button id="mob-prio-normal" type="button" onclick="selectMobilePriority('normal')" class="mob-prio-btn py-2 px-2.5 rounded-xl border border-purple-400 bg-purple-500/30 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md">
             <span>Normal</span>
@@ -3560,10 +3560,10 @@
       <div class="pt-2 border-t border-white/10 flex items-center gap-2">
         <button type="button" onclick="submitMobileQuickAdd()" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
           <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Hinzufügen</span>
+          <span data-i18n="cook_add_ingredient">Hinzufügen</span>
         </button>
         <button type="button" onclick="closeMobileQuickAddModal()" class="py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 font-semibold text-xs transition cursor-pointer active:scale-95">
-          <span>Abbrechen</span>
+          <span data-i18n="appointment_form_cancel_btn">Abbrechen</span>
         </button>
       </div>
     </div>
@@ -3587,7 +3587,7 @@
             <p id="mobile-lists-sheet-subtitle" class="text-[10px] text-purple-300 font-mono">Arbeitsbereich: Privat</p>
           </div>
         </div>
-        <button onclick="closeMobileListsSheet()" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition cursor-pointer" title="Schließen" aria-label="Schließen">
+        <button onclick="closeMobileListsSheet()" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -3617,7 +3617,7 @@
       <div class="pt-2 border-t border-white/10 flex items-center gap-2 shrink-0">
         <button onclick="closeMobileListsSheet(); if(typeof openAddListInline==='function') openAddListInline(true); else if(typeof toggleAddListPopover==='function') toggleAddListPopover();" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-          <span>Neue Liste erstellen</span>
+          <span data-i18n="ui_f6c7e652">Neue Liste erstellen</span>
         </button>
         <button onclick="closeMobileListsSheet(); if(typeof toggleManageTablesDropdown==='function') toggleManageTablesDropdown();" class="py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95" title="Karten verwalten">
           <i data-lucide="sliders" class="w-3.5 h-3.5 text-sky-400"></i>
@@ -3645,7 +3645,7 @@
             <p class="text-[10px] text-gray-400" data-i18n="mobile_quick_desc">Essential functions on the go</p>
           </div>
         </div>
-        <button data-action="closeMobileQuickMenu" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">
+        <button data-action="closeMobileQuickMenu" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -3803,10 +3803,10 @@
           </div>
           <div class="flex items-baseline gap-2">
             <span class="font-display font-bold text-sm text-white">Was nun?</span>
-            <span class="text-[10px] text-gray-400 font-mono hidden sm:inline">Dein nächster Schritt</span>
+            <span class="text-[10px] text-gray-400 font-mono hidden sm:inline" data-i18n="ui_d0c8a373">Dein nächster Schritt</span>
           </div>
         </div>
-        <button data-action="closeHelperModal" class="btn-ghost p-1 rounded-lg text-gray-400 hover:text-white transition cursor-pointer" title="Schließen" aria-label="Schließen">
+        <button data-action="closeHelperModal" class="btn-ghost p-1 rounded-lg text-gray-400 hover:text-white transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -3866,7 +3866,7 @@
             <span class="text-gray-600">|</span>
             <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3 text-emerald-400"></i> <strong class="text-emerald-300">0</strong>m</span>
           </div>
-          <button data-action="closeSportModal" class="btn-ghost w-7 h-7 rounded-xl text-gray-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" title="Schließen" aria-label="Schließen">✕</button>
+          <button data-action="closeSportModal" class="btn-ghost w-7 h-7 rounded-xl text-gray-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">✕</button>
         </div>
       </div>
 
@@ -3966,7 +3966,7 @@
             <div class="flex items-center justify-between text-[10px] font-bold text-gray-400 px-1 mb-1.5">
               <span data-i18n="sport_composed_exercises">Zusammengestellte Übungen:</span>
               <button data-action="updateCustomWorkoutPreview" class="text-emerald-300 hover:text-emerald-200 text-[10px] flex items-center gap-1 cursor-pointer">
-                <i data-lucide="refresh-cw" class="w-3 h-3"></i> <span>Neu mischen</span>
+                <i data-lucide="refresh-cw" class="w-3 h-3"></i> <span data-i18n="ui_68e774a5">Neu mischen</span>
               </button>
             </div>
             <div id="sport-custom-preview-list" class="space-y-1.5 max-h-[150px] overflow-y-auto pr-1 custom-scrollbar"></div>
@@ -3982,7 +3982,7 @@
         <div id="sport-pane-library" class="hidden space-y-3">
           <div class="flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
-              <input type="text" id="sport-library-search" data-input="renderExerciseLibrary" placeholder="Übung suchen (z.B. Nacken, Squat, Plank)..." class="w-full py-2 pl-8 pr-3 bg-[#14141e] border border-white/15 rounded-xl text-xs text-white placeholder-gray-500 outline-none focus:border-emerald-500">
+              <input type="text" id="sport-library-search" data-input="renderExerciseLibrary" placeholder="Übung suchen (z.B. Nacken, Squat, Plank)..." class="w-full py-2 pl-8 pr-3 bg-[#14141e] border border-white/15 rounded-xl text-xs text-white placeholder-gray-500 outline-none focus:border-emerald-500" data-i18n-placeholder="ui_9f132083">
               <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5"></i>
             </div>
             <select id="sport-library-category-filter" data-change="renderExerciseLibrary" class="py-2 px-2.5 bg-[#14141e] border border-white/15 rounded-xl text-xs text-emerald-300 font-semibold outline-none focus:border-emerald-500 cursor-pointer">
@@ -4001,7 +4001,7 @@
 
         <!-- PANE 4: 1-3 LÖFFEL MINI-IMPULSE -->
         <div id="sport-pane-spoons" class="hidden space-y-4">
-          <p class="text-xs text-gray-400 leading-relaxed font-semibold">
+          <p class="text-xs text-gray-400 leading-relaxed font-semibold" data-i18n="ui_ce2c0a7e">
             Ganz entspannt bewegen: Wähle einfach dein aktuelles Energie-Level, um eine perfekt passende, wohltuende Einzelbewegung zu erhalten:
           </p>
 
@@ -4041,7 +4041,7 @@
           <div class="flex items-center justify-between px-1">
             <div>
               <span id="sport-player-routine-title" class="font-bold text-xs text-emerald-300 font-display">Workout</span>
-              <div class="text-[10px] text-gray-400 font-mono">Übung <span id="sport-player-step-counter" class="text-white font-bold">1 / 8</span></div>
+              <div class="text-[10px] text-gray-400 font-mono"><span data-i18n="exercise">Übung</span> <span id="sport-player-step-counter" class="text-white font-bold">1 / 8</span></div>
             </div>
             <span id="sport-player-state-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/25 text-emerald-300 border border-emerald-400/40">Los geht's!</span>
           </div>
@@ -4071,7 +4071,7 @@
 
           <!-- Player Controls -->
           <div class="flex items-center gap-2 pt-1">
-            <button data-action="prevWorkoutExercise" class="px-3 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1" title="Vorherige Übung">
+            <button data-action="prevWorkoutExercise" class="px-3 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1" title="Vorherige Übung" data-i18n-title="ui_b4d687c8">
               <i data-lucide="skip-back" class="w-4 h-4"></i>
             </button>
             <button id="sport-player-play-btn" data-action="resumeWorkoutRoutine" class="hidden flex-1 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
@@ -4080,7 +4080,7 @@
             <button id="sport-player-pause-btn" data-action="pauseWorkoutRoutine" class="flex-1 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
               <i data-lucide="pause" class="w-4 h-4 fill-slate-950"></i> <span>Pausieren</span>
             </button>
-            <button data-action="nextWorkoutExercise" class="px-3 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1" title="Nächste Übung">
+            <button data-action="nextWorkoutExercise" class="px-3 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-gray-300 hover:text-white rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1" title="Nächste Übung" data-i18n-title="ui_50154e8e">
               <i data-lucide="skip-forward" class="w-4 h-4"></i>
             </button>
             <button data-action="quitWorkoutRoutine" class="px-3 py-2.5 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 rounded-xl text-xs font-bold transition cursor-pointer" title="Workout beenden">
@@ -4109,13 +4109,13 @@
           <span id="break-modal-title" class="hidden"></span>
           <span id="break-modal-subtitle" class="hidden"></span>
         </div>
-        <button data-action="closeBreakModal" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">✕</button>
+        <button data-action="closeBreakModal" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">✕</button>
       </div>
 
       <!-- Modal Body / Timer Section -->
       <div class="flex flex-col items-center justify-center py-5 space-y-6">
         <!-- Friendly Guidance Text -->
-        <div id="break-modal-desc" class="text-xs text-gray-300 text-center px-2 leading-relaxed">
+        <div id="break-modal-desc" class="text-xs text-gray-300 text-center px-2 leading-relaxed" data-i18n="ui_3e45687e">
           Atme tief ein und lass den Alltagsstress für einen kurzen Augenblick los. Du machst das großartig! 🌿
         </div>
 
@@ -4138,11 +4138,11 @@
           <button id="break-toggle-btn" data-action="toggleBreakTimer" class="btn-primary flex-1 py-2.5 font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
             <i data-lucide="play" class="w-4 h-4"></i> <span id="break-toggle-label">Pause starten</span>
           </button>
-          <button data-action="resetBreakTimer" class="btn-secondary px-3.5 py-2.5 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1 cursor-pointer" title="Zurücksetzen">
+          <button data-action="resetBreakTimer" class="btn-secondary px-3.5 py-2.5 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1 cursor-pointer" title="Zurücksetzen" data-i18n-title="mobile_reset">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           </button>
-          <button data-action="finishBreakEarly" class="btn-secondary px-3.5 py-2.5 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1 cursor-pointer" title="Frühzeitig beenden & belohnen">
-            <i data-lucide="check" class="w-3.5 h-3.5"></i> Fertig
+          <button data-action="finishBreakEarly" class="btn-secondary px-3.5 py-2.5 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1 cursor-pointer" title="Frühzeitig beenden & belohnen" data-i18n-title="ui_7332e913">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i> <span data-i18n="ui_708ad54e">Fertig</span>
           </button>
         </div>
       </div>
@@ -4163,7 +4163,7 @@
             <p class="text-[10px] text-teal-400 font-medium" data-i18n="settings_all_devices">Alle Geräte synchron halten</p>
           </div>
         </div>
-        <button data-action="closeP2PSyncModal" class="btn-ghost text-gray-400 hover:text-white p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">
+        <button data-action="closeP2PSyncModal" class="btn-ghost text-gray-400 hover:text-white p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -4180,12 +4180,12 @@
             </button>
             <button type="button" id="sync-tab-btn-register" data-action="switchAuthMode" data-action-args='["register"]' class="py-1.5 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 text-gray-400 hover:text-white border border-transparent cursor-pointer">
               <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-              <span>Neu registrieren</span>
+              <span data-i18n="ui_f89c3759">Neu registrieren</span>
             </button>
           </div>
 
           <div class="p-3 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/20 text-xs space-y-1">
-            <p id="sync-auth-mode-hint" class="text-[11px] text-gray-300 leading-snug">
+            <p id="sync-auth-mode-hint" class="text-[11px] text-gray-300 leading-snug" data-i18n="ui_62315fa4">
               Bereits ein Konto? Melde dich mit deiner E-Mail und deinem Passwort an, um alle Geräte automatisch zu synchronisieren.
             </p>
           </div>
@@ -4204,7 +4204,7 @@
             </div>
             <div id="sync-password-repeat-wrapper" class="hidden">
               <label for="sync-password-repeat-input" class="text-[10px] uppercase font-mono text-teal-300 font-bold block mb-1">Passwort wiederholen:</label>
-              <input id="sync-password-repeat-input" type="password" placeholder="Passwort bestätigen" data-keydown="submitOnEnter" data-keydown-args='["$event","handleEmailAuth"]' class="w-full px-3 py-2 bg-black/60 border border-white/15 focus:border-emerald-400 rounded-xl text-xs text-white placeholder-gray-500 outline-none transition" />
+              <input id="sync-password-repeat-input" type="password" placeholder="Passwort bestätigen" data-keydown="submitOnEnter" data-keydown-args='["$event","handleEmailAuth"]' class="w-full px-3 py-2 bg-black/60 border border-white/15 focus:border-emerald-400 rounded-xl text-xs text-white placeholder-gray-500 outline-none transition"  data-i18n-placeholder="ui_478b138f"/>
             </div>
             <button id="sync-auth-submit-btn" data-action="handleEmailAuth" class="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
               <i data-lucide="log-in" class="w-4 h-4"></i>
@@ -4216,7 +4216,7 @@
           <div id="sync-auth-success-msg" class="hidden p-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] leading-tight"></div>
 
           <p id="sync-auth-switch-prompt" class="text-[10px] text-gray-400 text-center">
-            Noch kein Konto? <button type="button" data-action="switchAuthMode" data-action-args='["register"]' class="text-emerald-400 font-bold hover:underline cursor-pointer">Jetzt kostenlos registrieren →</button>
+            <span data-i18n="ui_25a118ce">Noch kein Konto?</span> <button type="button" data-action="switchAuthMode" data-action-args='["register"]' class="text-emerald-400 font-bold hover:underline cursor-pointer" data-i18n="ui_4dcd7429">Jetzt kostenlos registrieren →</button>
           </p>
         </div>
 
@@ -4239,28 +4239,28 @@
           <div class="flex gap-2">
             <button data-action="handleManualCloudSync" class="flex-1 py-2 px-3 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              <span>Jetzt synchronisieren</span>
+              <span data-i18n="ui_8a663dc2">Jetzt synchronisieren</span>
             </button>
             <button data-action="handleLogout" class="px-3.5 py-2 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 hover:text-rose-100 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer" title="Abmelden">
               <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
               <span>Abmelden</span>
             </button>
           </div>
-          <button data-action="handleDeleteAccount" class="w-full py-1.5 px-3 text-[10px] text-gray-500 hover:text-rose-300 underline transition cursor-pointer">Konto und Cloud-Daten löschen</button>
+          <button data-action="handleDeleteAccount" class="w-full py-1.5 px-3 text-[10px] text-gray-500 hover:text-rose-300 underline transition cursor-pointer" data-i18n="ui_c6abe61f">Konto und Cloud-Daten löschen</button>
 
           <!-- ENDE-ZU-ENDE-VERSCHLÜSSELUNG (E2E) OPT-IN & PASSPHRASE -->
           <div class="p-3 rounded-2xl bg-purple-500/[0.08] border border-purple-500/30 space-y-2 text-left">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <i data-lucide="shield-check" class="w-4 h-4 text-purple-300"></i>
-                <span class="text-xs font-bold text-purple-200">Ende-zu-Ende-Verschlüsselung</span>
+                <span class="text-xs font-bold text-purple-200" data-i18n="ui_0f3e2648">Ende-zu-Ende-Verschlüsselung</span>
               </div>
               <label class="relative inline-flex items-center cursor-pointer">
                 <input type="checkbox" id="sync-e2e-toggle" data-change="toggleE2EEncryption" data-change-args='["$checked"]' class="sr-only peer">
                 <div class="w-9 h-5 bg-zinc-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-purple-600"></div>
               </label>
             </div>
-            <p class="text-[10px] text-zinc-400 leading-tight">
+            <p class="text-[10px] text-zinc-400 leading-tight" data-i18n="ui_6aa6089e">
               Schützt deine Syncdaten mit AES-GCM (256-Bit) und PBKDF2. Selbst Supabase kann deine Daten nicht lesen.
             </p>
             <div id="sync-e2e-input-wrapper" class="hidden space-y-1.5 pt-1 border-t border-purple-500/20">
@@ -4269,7 +4269,7 @@
                 <button type="button" data-action="saveE2EPassphrase" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs rounded-xl shadow-sm transition cursor-pointer">Aktivieren</button>
               </div>
               <p class="text-[9.5px] text-amber-300/90 leading-tight flex items-center gap-1">
-                <span>⚠️</span> <span>Wichtig: Ohne Passphrase können verschlüsselte Daten nicht wiederhergestellt werden!</span>
+                <span>⚠️</span> <span data-i18n="ui_e807e876">Wichtig: Ohne Passphrase können verschlüsselte Daten nicht wiederhergestellt werden!</span>
               </p>
             </div>
           </div>
@@ -4310,7 +4310,7 @@
             </div>
           </div>
         </div>
-        <button data-action="closeLearningHubModal" aria-label="Learning Hub schließen" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer">
+        <button data-action="closeLearningHubModal" aria-label="Learning Hub schließen" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" data-i18n-aria-label="ui_b0a481d7">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -4344,7 +4344,7 @@
             <button data-action="setDashboardTimeframe" data-action-args='["month"]' id="dash-tab-month" class="btn-ghost btn-sm px-3 py-1.5 rounded-lg text-gray-400 hover:text-white transition cursor-pointer" data-i18n="month">30 Tage</button>
           </div>
 
-          <button data-action="closeReportDashboard" aria-label="Statistiken Dialog schließen" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" title="Schließen">
+          <button data-action="closeReportDashboard" aria-label="Statistiken Dialog schließen" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" title="Schließen" data-i18n-aria-label="ui_9e1ca5ac" data-i18n-title="close">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -4425,7 +4425,7 @@
                 <span id="dash-history-badge" class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 font-mono">0</span>
               </h4>
               <div class="relative w-full sm:w-64">
-                <input type="text" id="dash-search-input" data-input="filterDashboardHistory" data-input-args='["$value"]' placeholder="Aufgaben durchsuchen..." class="theme-surface-input w-full pl-8 pr-3 py-1.5 rounded-xl text-xs text-white outline-none font-medium" />
+                <input type="text" id="dash-search-input" data-input="filterDashboardHistory" data-input-args='["$value"]' placeholder="Aufgaben durchsuchen..." class="theme-surface-input w-full pl-8 pr-3 py-1.5 rounded-xl text-xs text-white outline-none font-medium"  data-i18n-placeholder="ui_1de6597f"/>
                 <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-2.5"></i>
               </div>
             </div>
@@ -4479,7 +4479,7 @@
             <p class="text-xs text-gray-400" data-i18n="settings_modal_subtitle">App-Optionen, Datenschutzerklärung und Open-Source-Transparenz</p>
           </div>
         </div>
-        <button onclick="closeSettingsModal()" data-action="closeSettingsModal" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" aria-label="Einstellungen schließen">
+        <button onclick="closeSettingsModal()" data-action="closeSettingsModal" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" aria-label="Einstellungen schließen" data-i18n-aria-label="ui_ccf9da7b">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -4540,20 +4540,20 @@
             <div>
               <span class="font-bold text-teal-300 text-xs flex items-center gap-1.5">
                 <i data-lucide="cloud" class="w-3.5 h-3.5 text-teal-400"></i>
-                <span>Cloud-Synchronisation & Geräte-Kopplung</span>
+                <span>Cloud-Synchronisation & <span data-i18n="ui_5c460a4c">Geräte-Kopplung</span></span>
               </span>
-              <p class="text-[11px] text-gray-400 mt-0.5">Synchronisiere deine Aufgaben (Privat, Arbeit & Studium) automatisch über alle Geräte oder per QR-Code / Direkt-Link.</p>
+              <p class="text-[11px] text-gray-400 mt-0.5"><span data-i18n="ui_7d109a68">Synchronisiere deine Aufgaben (Privat, Arbeit</span> & <span data-i18n="ui_2adaedf8">Studium) automatisch über alle Geräte oder per QR-Code / Direkt-Link.</span></p>
             </div>
             <span class="sync-auth-indicator w-2.5 h-2.5 rounded-full bg-gray-500 shrink-0" title="Sync-Status"></span>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="closeSettingsModal(); openP2PSyncModal();" class="py-2 px-3.5 bg-teal-500/20 hover:bg-teal-500/30 border border-teal-500/40 text-teal-200 rounded-xl font-bold transition cursor-pointer flex items-center gap-1.5 text-xs shadow-sm">
               <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
-              <span>Cloud-Sync & QR-Kopplung öffnen</span>
+              <span>Cloud-Sync & <span data-i18n="ui_8af6bbb2">QR-Kopplung öffnen</span></span>
             </button>
             <button data-action="handleManualCloudSync" class="py-2 px-3 bg-white/5 hover:bg-white/10 border border-white/15 text-emerald-300 hover:text-emerald-200 rounded-xl font-bold transition cursor-pointer flex items-center gap-1.5 text-xs">
               <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              <span>Jetzt abgleichen</span>
+              <span data-i18n="ui_dfda7c42">Jetzt abgleichen</span>
             </button>
           </div>
         </div>
@@ -4566,7 +4566,7 @@
                 <i data-lucide="database" class="w-3.5 h-3.5 text-purple-400"></i>
                 <span data-i18n="backup_hub_title">Lokale Datensicherung & Backup</span>
               </span>
-              <p class="text-[11px] text-gray-400 mt-0.5">Sichere alle deine Aufgaben, Workspaces, Einstellungen und Historie in eine Datei oder stelle sie wieder her.</p>
+              <p class="text-[11px] text-gray-400 mt-0.5" data-i18n="ui_616d406d">Sichere alle deine Aufgaben, Workspaces, Einstellungen und Historie in eine Datei oder stelle sie wieder her.</p>
             </div>
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
@@ -4746,12 +4746,12 @@
           <div class="pt-1 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-black/40 border border-white/5">
             <div class="text-[11px]">
               <div class="font-semibold text-white">Widerspruch (Opt-Out)</div>
-              <div class="text-gray-400 text-[10px]">Schaltet die Messung für diesen Browser ab.</div>
+              <div class="text-gray-400 text-[10px]" data-i18n="ui_f583833c">Schaltet die Messung für diesen Browser ab.</div>
             </div>
             <button data-action="toggleUmamiOptOut" class="umami-optout-btn px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition cursor-pointer shrink-0">
               <span class="flex items-center gap-1.5">
                 <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i>
-                <span>Analyse ist aktiv – Klick für Opt-Out</span>
+                <span data-i18n="ui_dd833504">Analyse ist aktiv – Klick für Opt-Out</span>
               </span>
             </button>
           </div>
@@ -4790,7 +4790,7 @@
             <i data-lucide="heart" class="w-4 h-4 text-rose-400"></i>
             <span>Open-Source Danksagung & Third-Party Lizenzen</span>
           </h4>
-          <p class="text-[11px] text-gray-400">
+          <p class="text-[11px] text-gray-400" data-i18n="ui_165021ab">
             Diese Anwendung verwendet freie Open-Source Software unter der MIT / ISC Lizenz:
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
@@ -4825,7 +4825,7 @@
       <div class="flex items-center gap-2 px-3 py-2.5 bg-[#12121c] border-b border-white/10">
         <i data-lucide="search" class="w-4 h-4 text-cyan-400 shrink-0 ml-1"></i>
         <input type="text" id="cmd-palette-input" data-input="filterCommandPalette" data-input-args='["$value"]' data-keydown="handleCommandPaletteKeyDown" data-keydown-args='["$event"]' placeholder="Suchen oder Befehl ausführen... (Strg+K)" data-i18n-placeholder="cmd_search_placeholder" class="flex-1 bg-transparent border-0 outline-none text-white text-xs placeholder:text-gray-500 font-medium" autofocus />
-        <button onclick="closeCommandPalette()" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0" title="Schließen (ESC)" aria-label="Schließen">✕</button>
+        <button onclick="closeCommandPalette()" class="w-6 h-6 rounded-lg bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white flex items-center justify-center text-xs font-bold transition cursor-pointer shrink-0" title="Schließen (ESC)" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="ui_616297fa">✕</button>
       </div>
 
       <!-- Results & Action List -->
@@ -4849,7 +4849,7 @@
             <p class="text-[10px] text-gray-400" data-i18n="shortcuts_desc">Schnellere Bedienung ohne Maus</p>
           </div>
         </div>
-        <button data-action="closeKeyboardShortcuts" aria-label="Tastaturkürzel Dialog schließen" class="btn-ghost p-1.5 rounded-xl text-gray-400 hover:text-white transition cursor-pointer">
+        <button data-action="closeKeyboardShortcuts" aria-label="Tastaturkürzel Dialog schließen" class="btn-ghost p-1.5 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" data-i18n-aria-label="ui_75f74ffa">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -4938,13 +4938,13 @@
             <span class="badge-tool-subtext select-none">STEPS</span>
           </div>
         </div>
-        <button data-action="closeHelperModal" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">✕</button>
+        <button data-action="closeHelperModal" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">✕</button>
       </div>
 
       <div class="space-y-3 min-h-0 flex-1 flex flex-col">
         <!-- Selected Task Selector -->
         <div class="shrink-0">
-          <label class="text-[9px] text-gray-400 font-bold uppercase tracking-wider block mb-1">Aufgabe</label>
+          <label class="text-[9px] text-gray-400 font-bold uppercase tracking-wider block mb-1" data-i18n="ui_7964532f">Aufgabe</label>
           <select id="helper-task-select" data-change="onHelperSelectTask" class="theme-surface-input w-full p-2.5 rounded-xl text-xs font-semibold cursor-pointer"></select>
         </div>
 
@@ -5000,7 +5000,7 @@
             </div>
           </div>
         </div>
-        <button data-action="closeCleaningGuideModal" class="btn-ghost w-7 h-7 rounded-xl text-gray-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" title="Schließen" aria-label="Schließen">✕</button>
+        <button data-action="closeCleaningGuideModal" class="btn-ghost w-7 h-7 rounded-xl text-gray-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">✕</button>
       </div>
 
       <!-- Scrollable Body -->
@@ -5026,7 +5026,7 @@
         <div class="p-3.5 bg-gradient-to-r from-emerald-950/40 via-teal-950/30 to-purple-950/30 border border-emerald-500/20 rounded-2xl">
           <div class="flex items-center justify-between mb-1">
             <h4 id="cleaning-guide-title" class="text-xs sm:text-sm font-bold text-emerald-200" data-i18n="clean_standard_title">45-Minuten Standard-Grundreinigung</h4>
-            <span id="cleaning-guide-subtitle" class="text-[10px] text-gray-400 font-mono">Alle Kernzonen frisch</span>
+            <span id="cleaning-guide-subtitle" class="text-[10px] text-gray-400 font-mono" data-i18n="ui_df1fca57">Alle Kernzonen frisch</span>
           </div>
           <p id="cleaning-guide-intro-tip" class="text-[11px] text-gray-300 leading-relaxed font-normal" data-i18n="clean_standard_desc">Die solide Grundreinigung nach der goldenen Regel: Von oben nach unten, von innen nach außen, trocken vor nass!</p>
         </div>
@@ -5044,7 +5044,7 @@
               <button id="cleaning-timer-pause" data-action="pauseCleaningTimer" class="p-1 hover:bg-amber-500/20 text-amber-400 rounded transition cursor-pointer hidden" title="Timer pausieren">
                 <i data-lucide="pause" class="w-3 h-3"></i>
               </button>
-              <button data-action="resetCleaningTimer" class="p-1 hover:bg-white/10 text-gray-400 hover:text-white rounded transition cursor-pointer" title="Timer zurücksetzen">
+              <button data-action="resetCleaningTimer" class="p-1 hover:bg-white/10 text-gray-400 hover:text-white rounded transition cursor-pointer" title="Timer zurücksetzen" data-i18n-title="ui_47976f64">
                 <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
               </button>
             </div>
@@ -5056,7 +5056,7 @@
               <i data-lucide="music" class="w-3 h-3 text-purple-400"></i>
               <span data-i18n="clean_lofi_btn">LoFi-Musik</span>
             </button>
-            <button data-action="transferCleaningStepsToBoard" data-action-args='["weekly"]' class="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 rounded-xl text-[10px] font-bold text-emerald-300 transition cursor-pointer flex items-center gap-1" title="Als Aufgaben ins Noodle Studio-Board übernehmen">
+            <button data-action="transferCleaningStepsToBoard" data-action-args='["weekly"]' class="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 rounded-xl text-[10px] font-bold text-emerald-300 transition cursor-pointer flex items-center gap-1" title="Als Aufgaben ins Noodle Studio-Board übernehmen" data-i18n-title="ui_921d9c5d">
               <i data-lucide="plus-circle" class="w-3 h-3"></i>
               <span data-i18n="clean_transfer_board">In Board übernehmen</span>
             </button>
@@ -5104,14 +5104,14 @@
             <div class="p-2.5 rounded-xl bg-white/5 space-y-1">
               <div class="font-bold text-emerald-300">Die 3 goldenen Haushalts-Regeln:</div>
               <p>1. <strong>Von oben nach unten:</strong> Zuerst Regale & Tische entstauben, ganz zum Schluss saugen & wischen.</p>
-              <p>2. <strong>Einwirken lassen:</strong> Sprühe Kalklöser & Badreiniger ein und mache 5 Min was anderes – kein Schrubben nötig!</p>
-              <p>3. <strong>Trocken vor nass:</strong> Erst Krümel und Staub trocken wegfegen/saugen, bevor du mit Wasser wischst.</p>
+              <p>2. <strong>Einwirken lassen:</strong> <span data-i18n="ui_bc6cface">Sprühe Kalklöser</span> & <span data-i18n="ui_3eb7e325">Badreiniger ein und mache 5 Min was anderes – kein Schrubben nötig!</span></p>
+              <p>3. <strong>Trocken vor nass:</strong> <span data-i18n="clean_tip_dry_before_wet">Erst Krümel und Staub trocken wegfegen/saugen, bevor du mit Wasser wischst.</span></p>
             </div>
           </div>
         </details>
 
         <div class="flex justify-end pt-1">
-          <button data-action="resetCleaningProgress" class="text-[10px] text-gray-500 hover:text-rose-400 transition cursor-pointer">
+          <button data-action="resetCleaningProgress" class="text-[10px] text-gray-500 hover:text-rose-400 transition cursor-pointer" data-i18n="ui_5702ecab">
             Fortschritt zurücksetzen
           </button>
         </div>
@@ -5128,7 +5128,7 @@
           <i data-lucide="sticky-note" class="w-4 h-4 text-amber-400"></i>
           <span>Notiz bearbeiten</span>
         </h3>
-        <button data-action="closeNoteDetailModal" class="btn-ghost w-7 h-7 rounded-xl text-gray-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" title="Schließen" aria-label="Schließen">✕</button>
+        <button data-action="closeNoteDetailModal" class="btn-ghost w-7 h-7 rounded-xl text-gray-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">✕</button>
       </div>
 
       <div class="space-y-3.5">
@@ -5141,14 +5141,14 @@
               <i data-lucide="arrow-right-circle" class="w-3.5 h-3.5"></i>
               <span>In To-Do umwandeln</span>
             </button>
-            <button data-action="openNoteScannerModal" data-action-args='["note-detail"]' class="btn-secondary btn-sm px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-1" title="Handschriftlichen Text / Foto scannen und anfügen">
+            <button data-action="openNoteScannerModal" data-action-args='["note-detail"]' class="btn-secondary btn-sm px-2.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer flex items-center gap-1" title="Handschriftlichen Text / Foto scannen und anfügen" data-i18n-title="ui_d3e80206">
               <i data-lucide="camera" class="w-3.5 h-3.5"></i>
               <span>Scan</span>
             </button>
             <button data-action="copyCurrentNoteDetailText" class="btn-ghost p-2 rounded-xl text-gray-300 hover:text-white transition cursor-pointer" title="Kopieren">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             </button>
-            <button data-action="deleteCurrentNoteDetail" class="btn-danger p-2 rounded-xl transition cursor-pointer" title="Löschen">
+            <button data-action="deleteCurrentNoteDetail" class="btn-danger p-2 rounded-xl transition cursor-pointer" title="Löschen" data-i18n-title="delete">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -5177,12 +5177,12 @@
           <span class="text-xs text-gray-400 font-normal">➔ Ziel:</span>
           <span id="text-import-cat-label" class="px-2 py-0.5 rounded-full bg-[var(--accent)]/20 text-[var(--accent-light)] text-[10px] font-bold uppercase tracking-wider font-mono">To-Do</span>
         </h3>
-        <button data-action="closeTextImportModal" class="btn-ghost w-7 h-7 rounded-xl text-gray-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" title="Schließen" aria-label="Schließen">✕</button>
+        <button data-action="closeTextImportModal" class="btn-ghost w-7 h-7 rounded-xl text-gray-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">✕</button>
       </div>
 
       <div class="space-y-3.5">
         <p class="text-xs text-gray-400 leading-relaxed">
-          Wähle eine Datei (<strong>.txt, .md, .csv, .json, .ics</strong>) aus oder füge Text direkt ein. Kalendereinladungen (.ics), Listen und Checkboxen werden automatisch erkannt:
+          <span data-i18n="ui_3be35c5e">Wähle eine Datei (</span><strong>.txt, .md, .csv, .json, .ics</strong><span data-i18n="ui_6f388ee4">) aus oder füge Text direkt ein. Kalendereinladungen (.ics), Listen und Checkboxen werden automatisch erkannt:</span>
         </p>
 
         <!-- FILE UPLOAD TRIGGER -->
@@ -5192,12 +5192,12 @@
             <span>Datei laden (.txt, .md, .csv, .json, .ics)</span>
             <input type="file" id="text-import-file-input" accept=".txt,.text,.md,.markdown,.csv,.json,.tsv,.ics,.log,.rtf" data-change="handleTextFileSelected" data-change-args='["$event"]' class="hidden" />
           </label>
-          <span id="text-import-count-badge" class="px-3 py-2 bg-black/40 border border-white/10 rounded-xl text-[10px] font-mono text-emerald-400 font-bold shrink-0">0 Einträge</span>
+          <span id="text-import-count-badge" class="px-3 py-2 bg-black/40 border border-white/10 rounded-xl text-[10px] font-mono text-emerald-400 font-bold shrink-0" data-i18n="ui_12fab98b">0 Einträge</span>
         </div>
 
         <!-- PASTE TEXTAREA -->
         <div>
-          <textarea id="text-import-textarea" data-input="updateTextImportPreview" rows="6" placeholder="Aufgaben oder Notizen hier einfügen...&#10;&#10;Beispiel:&#10;Milch und Obst einkaufen&#10;Steuerunterlagen sortieren&#10;Fahrrad aufpumpen" class="theme-surface-input w-full p-3 rounded-xl text-xs text-gray-200 outline-none font-medium leading-relaxed resize-none"></textarea>
+          <textarea id="text-import-textarea" data-input="updateTextImportPreview" rows="6" placeholder="Aufgaben oder Notizen hier einfügen...&#10;&#10;Beispiel:&#10;Milch und Obst einkaufen&#10;Steuerunterlagen sortieren&#10;Fahrrad aufpumpen" class="theme-surface-input w-full p-3 rounded-xl text-xs text-gray-200 outline-none font-medium leading-relaxed resize-none" data-i18n-placeholder="ui_dcf78d48"></textarea>
         </div>
 
         <!-- ACTION BUTTONS -->
@@ -5225,7 +5225,7 @@
             <p id="postpone-termin-current-info" class="text-[11px] text-sky-300 font-mono">Aktuell: Unbekannt</p>
           </div>
         </div>
-        <button data-action="closePostponeTerminModal" aria-label="Termin verschieben Dialog schließen" class="btn-ghost p-1.5 rounded-xl text-gray-400 hover:text-white transition cursor-pointer">✕</button>
+        <button data-action="closePostponeTerminModal" aria-label="Termin verschieben Dialog schließen" class="btn-ghost p-1.5 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" data-i18n-aria-label="ui_7b7ddcef">✕</button>
       </div>
 
       <div class="space-y-3">
@@ -5233,9 +5233,9 @@
         <div>
           <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1.5">Schnellauswahl:</label>
           <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" data-action="quickPostponeTerminDays" data-action-args='[1]' class="btn-secondary btn-sm py-1.5 px-2 text-[11px] font-semibold transition cursor-pointer text-center">+1 Tag (Morgen)</button>
-            <button type="button" data-action="quickPostponeTerminDays" data-action-args='[2]' class="btn-secondary btn-sm py-1.5 px-2 text-[11px] font-semibold transition cursor-pointer text-center">+2 Tage</button>
-            <button type="button" data-action="quickPostponeTerminDays" data-action-args='[7]' class="btn-secondary btn-sm py-1.5 px-2 text-[11px] font-semibold transition cursor-pointer text-center">+1 Woche</button>
+            <button type="button" data-action="quickPostponeTerminDays" data-action-args='[1]' class="btn-secondary btn-sm py-1.5 px-2 text-[11px] font-semibold transition cursor-pointer text-center" data-i18n="postpone_plus_1d">+1 Tag (Morgen)</button>
+            <button type="button" data-action="quickPostponeTerminDays" data-action-args='[2]' class="btn-secondary btn-sm py-1.5 px-2 text-[11px] font-semibold transition cursor-pointer text-center" data-i18n="postpone_plus_2d">+2 Tage</button>
+            <button type="button" data-action="quickPostponeTerminDays" data-action-args='[7]' class="btn-secondary btn-sm py-1.5 px-2 text-[11px] font-semibold transition cursor-pointer text-center" data-i18n="postpone_plus_1w">+1 Woche</button>
           </div>
         </div>
 
@@ -5246,7 +5246,7 @@
             <input type="date" id="postpone-termin-date" class="theme-surface-input w-full p-2 rounded-xl text-xs text-white outline-none transition font-semibold cursor-pointer" />
           </div>
           <div>
-            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1">Neue Uhrzeit:</label>
+            <label class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1" data-i18n="postpone_new_time">Neue Uhrzeit:</label>
             <input type="time" id="postpone-termin-time" class="theme-surface-input w-full p-2 rounded-xl text-xs text-white outline-none transition font-semibold cursor-pointer" />
           </div>
         </div>
@@ -5276,9 +5276,9 @@
         <h3 class="text-white font-bold text-sm md:text-base font-display flex items-center gap-2">
           <i data-lucide="file-text" class="w-4 h-4 text-purple-400"></i>
           <span data-i18n="report_title">Statistik- & Fortschrittsbericht</span>
-          <span class="text-xs text-purple-300 font-mono font-normal">(Woche & Monat)</span>
+          <span class="text-xs text-purple-300 font-mono font-normal"><span data-i18n="ui_68e6f165">(Woche</span> & <span data-i18n="ui_c1681d7a">Monat)</span></span>
         </h3>
-        <button data-action="closeReportExportModal" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">✕</button>
+        <button data-action="closeReportExportModal" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">✕</button>
       </div>
 
       <div class="space-y-3.5">
@@ -5314,7 +5314,7 @@
           <i data-lucide="menu" class="w-4 h-4 text-purple-400"></i>
           <span data-i18n="mobile_menu_title">Menü & Einstellungen</span>
         </h3>
-        <button data-action="closeMobileMenuDrawer" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">
+        <button data-action="closeMobileMenuDrawer" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -5324,7 +5324,7 @@
         <button onclick="closeMobileMenuDrawer(); openP2PSyncModal();" class="w-full p-3 bg-teal-500/15 border border-teal-500/35 rounded-2xl text-left hover:bg-teal-500/25 transition flex items-center justify-between text-xs font-bold text-teal-200 cursor-pointer">
           <span class="flex items-center gap-2.5">
             <i data-lucide="cloud" class="w-4 h-4 text-teal-300"></i>
-            <span>Cloud-Sync & Geräte-Kopplung</span>
+            <span>Cloud-Sync & <span data-i18n="ui_5c460a4c">Geräte-Kopplung</span></span>
           </span>
           <span class="sync-auth-indicator w-2 h-2 rounded-full bg-gray-500"></span>
         </button>
@@ -5432,7 +5432,7 @@
             </p>
           </div>
         </div>
-        <button data-action="closeSafeSpaceModal" aria-label="Safe Space schließen" class="btn-ghost text-gray-400 hover:text-white p-1.5 rounded-xl transition cursor-pointer">
+        <button data-action="closeSafeSpaceModal" aria-label="Safe Space schließen" class="btn-ghost text-gray-400 hover:text-white p-1.5 rounded-xl transition cursor-pointer" data-i18n-aria-label="ui_c572366c">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -5493,7 +5493,7 @@
 
         <div class="p-4 bg-teal-500/10 border border-teal-500/20 rounded-2xl space-y-2">
           <div id="anchor-step-title" class="text-xs font-bold uppercase tracking-wider text-teal-300 font-mono">5 DINGE SEHEN 👀</div>
-          <p id="anchor-step-instruction" class="text-xs text-gray-200 leading-relaxed">
+          <p id="anchor-step-instruction" class="text-xs text-gray-200 leading-relaxed" data-i18n="ui_dfc21af4">
             Blicke dich um und benenne 5 Gegenstände, die du in deiner Umgebung siehst.
           </p>
         </div>
@@ -5503,7 +5503,7 @@
             Neustart 🔄
           </button>
           <button data-action="nextAnchorStep" class="btn-primary px-4 py-2 font-bold text-xs rounded-xl shadow-lg transition cursor-pointer flex items-center gap-1.5">
-            <span>Weiter</span>
+            <span data-i18n="ui_aeff967b">Weiter</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
         </div>
@@ -5516,7 +5516,7 @@
             <span>✨</span>
             <span data-i18n="safespace_eyes_rule">20-20-20 Regel & Hand-Palming</span>
           </div>
-          <p class="text-xs text-gray-300 leading-relaxed">
+          <p class="text-xs text-gray-300 leading-relaxed" data-i18n="ui_4ce05a73">
             Reibe deine Handflächen 5 Sekunden aneinander, bis sie warm sind. Lege sie sanft wie kleine Schalen über deine geschlossenen Augen (ohne Druck) oder blicke 20 Sekunden lang in die Ferne (mind. 6 Meter).
           </p>
         </div>
@@ -5540,7 +5540,7 @@
           <div class="text-xs font-bold text-emerald-300 flex items-center gap-2">
             <span data-i18n="safespace_stretch_neck">1️⃣ Nacken-Dehnung</span>
           </div>
-          <p class="text-xs text-gray-300 leading-relaxed">
+          <p class="text-xs text-gray-300 leading-relaxed" data-i18n="ui_f956bc53">
             Neige deinen Kopf sanft zur rechten Schulter für 10 Sekunden, dann langsam zur linken. Nicht ruckartig ziehen.
           </p>
         </div>
@@ -5548,7 +5548,7 @@
           <div class="text-xs font-bold text-cyan-300 flex items-center gap-2">
             <span data-i18n="safespace_stretch_shoulders">2️⃣ Schulterkreisen & Brustöffner</span>
           </div>
-          <p class="text-xs text-gray-300 leading-relaxed">
+          <p class="text-xs text-gray-300 leading-relaxed" data-i18n="ui_6cb307a8">
             Ziehe beide Schultern hoch zu den Ohren und rolle sie 5x weit nach hinten unten. Atme dabei tief in den Brustkorb ein.
           </p>
         </div>
@@ -5556,7 +5556,7 @@
           <div class="text-xs font-bold text-purple-300 flex items-center gap-2">
             <span data-i18n="safespace_stretch_wrists">3️⃣ Handgelenke & Finger lockern</span>
           </div>
-          <p class="text-xs text-gray-300 leading-relaxed">
+          <p class="text-xs text-gray-300 leading-relaxed" data-i18n="ui_8ede7609">
             Verschränke die Finger und mache 8er-Kreise mit den Handgelenken, um Maus- und Tastaturspannung zu lösen.
           </p>
         </div>
@@ -5622,7 +5622,7 @@
             </div>
           </div>
         </div>
-        <button data-action="closeClarityModal" aria-label="Clarity Dialog schließen" class="btn-ghost text-gray-400 hover:text-white p-1.5 rounded-xl transition cursor-pointer">
+        <button data-action="closeClarityModal" aria-label="Clarity Dialog schließen" class="btn-ghost text-gray-400 hover:text-white p-1.5 rounded-xl transition cursor-pointer" data-i18n-aria-label="ui_14126f48">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -5658,11 +5658,11 @@
           <div class="w-full bg-black/60 h-2.5 rounded-full overflow-hidden border border-white/10 p-0.5">
             <div id="clarity-urge-bar" class="bg-gradient-to-r from-teal-400 via-cyan-400 to-emerald-400 h-full w-0 rounded-full transition-all duration-300"></div>
           </div>
-          <div id="clarity-urge-breath-guide" class="text-xs font-bold text-teal-300 animate-pulse">💨 Sanft durch die Nase einatmen (4s)...</div>
+          <div id="clarity-urge-breath-guide" class="text-xs font-bold text-teal-300 animate-pulse" data-i18n="ui_a4b7fa6b">💨 Sanft durch die Nase einatmen (4s)...</div>
         </div>
 
         <div class="p-3.5 bg-black/40 border border-white/5 rounded-2xl min-h-[64px] flex items-center justify-center">
-          <p id="clarity-urge-phrase" class="text-xs text-gray-300 italic leading-relaxed">
+          <p id="clarity-urge-phrase" class="text-xs text-gray-300 italic leading-relaxed" data-i18n="ui_a45948d9">
             Ein Impuls ist wie eine Welle im Meer: Er steigt an, erreicht seinen Scheitelpunkt und ebbt sanft von allein ab. Du musst ihm nicht nachgeben.
           </p>
         </div>
@@ -5674,17 +5674,17 @@
 
         <div class="p-3 bg-white/[0.02] border border-white/5 rounded-2xl text-[11px] text-gray-400 text-left flex items-start gap-2">
           <span class="text-base shrink-0">💡</span>
-          <span><strong>Warum das funktioniert:</strong> Der biochemische Drang dauert im Nervensystem selten länger als 60–90 Sekunden. Wenn du diese Zeit achtsam überbrückst, gewinnst du deine volle Handlungsfreiheit zurück.</span>
+          <span><strong data-i18n="ui_7e6c06eb">Warum das funktioniert:</strong> <span data-i18n="ui_5985f74e">Der biochemische Drang dauert im Nervensystem selten länger als 60–90 Sekunden. Wenn du diese Zeit achtsam überbrückst, gewinnst du deine volle Handlungsfreiheit zurück.</span></span>
         </div>
       </div>
 
       <!-- TAB 2: BEDÜRFNIS-SPIEGEL (HALT+) -->
       <div id="clarity-pane-halt" class="hidden space-y-3.5">
         <div class="text-left space-y-1">
-          <p class="text-xs font-semibold text-gray-200">
+          <p class="text-xs font-semibold text-gray-200" data-i18n="ui_a845212a">
             Was braucht dein Nervensystem gerade wirklich?
           </p>
-          <p class="text-[11px] text-gray-400">
+          <p class="text-[11px] text-gray-400" data-i18n="ui_c31313e4">
             Jeder Drang ist meist der Versuch deines Gehirns, ein unbefriedigtes Grundbedürfnis schnell zu regulieren:
           </p>
         </div>
@@ -5744,7 +5744,7 @@
 
       <!-- TAB 3: SOMATISCHE SOFORT-BRÜCKEN (SHIFT) -->
       <div id="clarity-pane-shift" class="space-y-3.5 text-center hidden">
-        <p class="text-xs text-gray-300 text-left">
+        <p class="text-xs text-gray-300 text-left" data-i18n="ui_334a2bfc">
           Dein Körper will handeln. Lenke die Energie in eine sofort spürbare, gesunde somatische Erdung um:
         </p>
 
@@ -5754,7 +5754,7 @@
               <i data-lucide="snowflake" class="w-5 h-5 text-teal-400"></i>
               <span>Kaltwasser-Reiz (Tauchreflex & Vagus-Reset)</span>
             </div>
-            <p class="text-xs text-gray-200 leading-relaxed">
+            <p class="text-xs text-gray-200 leading-relaxed" data-i18n="ui_45bcea91">
               Wasche dein Gesicht 20 Sekunden mit kaltem Wasser und kühle deine Handgelenke. Das aktiviert den Vagusnerv, senkt den Puls und dämpft den Drang sofort ab.
             </p>
           </div>
@@ -5771,25 +5771,25 @@
         <div class="grid grid-cols-2 gap-2.5 text-xs">
           <div class="p-3.5 bg-rose-500/10 border border-rose-500/20 rounded-2xl space-y-1.5">
             <div class="font-bold text-rose-300 flex items-center gap-1 text-xs">
-              <span>⏳</span> 10 Minuten danach:
+              <span>⏳</span> <span data-i18n="ui_6b667124">10 Minuten danach:</span>
             </div>
-            <p class="text-[11px] text-gray-300 leading-relaxed">
+            <p class="text-[11px] text-gray-300 leading-relaxed" data-i18n="ui_8805a87d">
               Der flüchtige Kick verpufft sofort. Zurück bleiben oft Müdigkeit, Frustration und das Gefühl, fremdbestimmt gehandelt zu haben.
             </p>
           </div>
 
           <div class="p-3.5 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl space-y-1.5">
             <div class="font-bold text-emerald-300 flex items-center gap-1 text-xs">
-              <span>🌅</span> Morgen früh:
+              <span>🌅</span> <span data-i18n="ui_c8f01cef">Morgen früh:</span>
             </div>
-            <p class="text-[11px] text-gray-300 leading-relaxed">
+            <p class="text-[11px] text-gray-300 leading-relaxed" data-i18n="ui_16b8bba3">
               Stolz, gestärktes Selbstvertrauen, ein klarer Kopf und das tiefe Glück, heute ganz bei dir geblieben zu sein.
             </p>
           </div>
         </div>
 
         <div class="space-y-2.5 pt-2 border-t border-white/10">
-          <label class="text-xs text-gray-300 font-bold block">Deine persönlichen Anker (Warum lohnt es sich standhaft zu bleiben?):</label>
+          <label class="text-xs text-gray-300 font-bold block" data-i18n="safespace_personal_anchors_title">Deine persönlichen Anker (Warum lohnt es sich standhaft zu bleiben?):</label>
           
           <div class="flex flex-wrap gap-1.5 pb-1">
             <button data-action="saveClarityReason" data-action-args='["Klarer, scharfer Kopf & Energie"]' class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-teal-500/20 border border-white/10 text-[10px] text-gray-300 hover:text-teal-200 transition cursor-pointer">🧠 Klarer Kopf</button>
@@ -5810,28 +5810,28 @@
       <!-- TAB 5: TAGE DER KLARHEIT & TAGEBUCH (TRACKER) -->
       <div id="clarity-pane-tracker" class="space-y-4 text-center hidden">
         <div class="p-5 bg-gradient-to-b from-teal-500/20 via-teal-500/5 to-transparent border border-teal-500/30 rounded-3xl space-y-2">
-          <div class="text-[10px] uppercase font-bold tracking-widest text-teal-400 font-mono">Deine Tage in bewusster Klarheit</div>
+          <div class="text-[10px] uppercase font-bold tracking-widest text-teal-400 font-mono" data-i18n="ui_720e6281">Deine Tage in bewusster Klarheit</div>
           <div class="text-5xl font-black font-display text-white drop-shadow-md" id="clarity-streak-count">0</div>
-          <div class="text-xs text-gray-300">Tage der inneren Freiheit & Selbstbestimmung</div>
+          <div class="text-xs text-gray-300"><span data-i18n="ui_5749ce63">Tage der inneren Freiheit</span> & Selbstbestimmung</div>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5 text-[10px] font-bold text-left">
           <div class="p-2.5 bg-white/[0.025] border border-white/5 rounded-xl">
-            <span class="text-teal-400 block mb-0.5">🌱 Tag 1</span>
+            <span class="text-teal-400 block mb-0.5" data-i18n="ui_919e7b6b">🌱 Tag 1</span>
             <span class="text-gray-400 font-normal text-[9px]">Erster bewusster Sieg</span>
           </div>
           <div class="p-2.5 bg-white/[0.025] border border-white/5 rounded-xl">
-            <span class="text-teal-400 block mb-0.5">⚡ Tag 7</span>
+            <span class="text-teal-400 block mb-0.5" data-i18n="ui_20f28b53">⚡ Tag 7</span>
             <span class="text-gray-400 font-normal text-[9px]">Neuroplastischer Neustart</span>
           </div>
           <div class="p-2.5 bg-white/[0.025] border border-white/5 rounded-xl">
-            <span class="text-teal-400 block mb-0.5">🏆 Tag 30</span>
+            <span class="text-teal-400 block mb-0.5" data-i18n="ui_3e67be3e">🏆 Tag 30</span>
             <span class="text-gray-400 font-normal text-[9px]">Tiefe, feste Freiheit</span>
           </div>
         </div>
 
         <div class="flex gap-2">
-          <button data-action="incrementClarityStreak" class="flex-1 py-2.5 bg-teal-500 hover:bg-teal-400 text-black text-xs font-bold rounded-xl transition cursor-pointer shadow-md active:scale-98">
+          <button data-action="incrementClarityStreak" class="flex-1 py-2.5 bg-teal-500 hover:bg-teal-400 text-black text-xs font-bold rounded-xl transition cursor-pointer shadow-md active:scale-98" data-i18n="ui_57a13488">
             +1 Tag gemeistert! 🎉
           </button>
           <button data-action="resetClarityStreak" class="px-3.5 py-2.5 bg-white/5 hover:bg-rose-500/20 text-gray-400 hover:text-rose-300 rounded-xl text-xs font-semibold border border-white/10 hover:border-rose-500/30 transition cursor-pointer" title="Schamfreier Neubeginn">
@@ -5842,11 +5842,11 @@
         <!-- Sanftes Klarheits-Tagebuch -->
         <div class="space-y-2 pt-3 border-t border-white/10 text-left">
           <label class="text-xs font-bold text-gray-300 flex items-center justify-between">
-            <span>📖 Sanftes Tagebuch der Klarheit</span>
+            <span data-i18n="ui_555b8292">📖 Sanftes Tagebuch der Klarheit</span>
             <span class="text-[10px] font-normal text-gray-500">100% lokal & privat</span>
           </label>
           <div class="flex gap-1.5">
-            <input type="text" id="clarity-journal-input" placeholder="Was hat dir heute geholfen? (z.B. Spaziergang, Wasser, Geduld)..." class="flex-1 p-2 bg-black/50 border border-white/10 rounded-xl text-xs text-white outline-none focus:border-teal-500 font-medium" data-keydown="submitOnEnter" data-keydown-args='["$event","addClarityJournalNote"]' />
+            <input type="text" id="clarity-journal-input" placeholder="Was hat dir heute geholfen? (z.B. Spaziergang, Wasser, Geduld)..." class="flex-1 p-2 bg-black/50 border border-white/10 rounded-xl text-xs text-white outline-none focus:border-teal-500 font-medium" data-keydown="submitOnEnter" data-keydown-args='["$event","addClarityJournalNote"]'  data-i18n-placeholder="ui_73b13c2c"/>
             <button data-action="addClarityJournalNote" class="px-3 bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 rounded-xl text-xs font-bold border border-teal-500/30 transition cursor-pointer">Eintragen</button>
           </div>
           <div id="clarity-journal-list" class="space-y-1.5 pt-1 max-h-36 overflow-y-auto pr-1"></div>
@@ -5879,7 +5879,7 @@
             </div>
           </div>
         </div>
-        <button data-action="closeRegulationModal" aria-label="Regulation Dialog schließen" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer">
+        <button data-action="closeRegulationModal" aria-label="Regulation Dialog schließen" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" data-i18n-aria-label="ui_8e3f61c0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -5967,9 +5967,9 @@
         <!-- Modul C: TIPP Kältereiz -->
         <div class="p-3.5 bg-sky-500/10 border border-sky-500/20 rounded-2xl space-y-1.5 text-xs text-gray-300">
           <div class="font-bold text-sky-300 flex items-center gap-1.5">
-            <span>🧊</span> <span>TIPP-Kältereiz (Taucher-Reflex aus DBT):</span>
+            <span>🧊</span> <span data-i18n="ui_757dc837">TIPP-Kältereiz (Taucher-Reflex aus DBT):</span>
           </div>
-          <p class="text-[11px] leading-relaxed text-gray-300">
+          <p class="text-[11px] leading-relaxed text-gray-300" data-i18n="ui_fe5fbd71">
             Halte einen kalten Waschlappen oder kühles Wasser 15–20 Sekunden sanft auf Stirn und Augenpartie. Dies aktiviert sofort den Vagusnerv und senkt die Herzfrequenz messbar.
           </p>
         </div>
@@ -5978,7 +5978,7 @@
       <!-- TAB 2: SENSORISCHES GROUNDING (5-4-3-2-1) -->
       <div id="reg-pane-grounding" class="hidden space-y-4 text-left">
         <div class="flex items-center justify-between">
-          <span id="reg-ground-badge" class="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/40 text-xs font-mono font-bold">Schritt 1 von 5</span>
+          <span id="reg-ground-badge" class="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/40 text-xs font-mono font-bold" data-i18n="ui_b8e3da31">Schritt 1 von 5</span>
           <span class="text-[11px] text-gray-400" data-i18n="safespace_sensory_grounding">Sensorische Verankerung</span>
         </div>
 
@@ -5988,7 +5988,7 @@
 
         <div class="p-5 bg-gradient-to-br from-teal-950/30 to-black/60 border border-teal-500/30 rounded-3xl space-y-3 shadow-xl min-h-[140px] flex flex-col justify-center">
           <div id="reg-ground-title" class="text-sm font-bold uppercase tracking-wider text-teal-300 font-mono">5 DINGE SEHEN 👀</div>
-          <p id="reg-ground-text" class="text-xs text-gray-200 leading-relaxed">
+          <p id="reg-ground-text" class="text-xs text-gray-200 leading-relaxed" data-i18n="ui_673719fe">
             Schau dich um: Finde 5 Gegenstände mit einer bestimmten Farbe oder Form.
           </p>
         </div>
@@ -5998,7 +5998,7 @@
             Neustart 🔄
           </button>
           <button data-action="RegulationStudio.nextGrounding" class="px-5 py-2.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 text-black font-bold text-xs rounded-xl shadow-lg transition cursor-pointer flex items-center gap-1.5">
-            <span>Weiter</span>
+            <span data-i18n="ui_aeff967b">Weiter</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
         </div>
@@ -6036,8 +6036,8 @@
             <span>🧘</span> <span>Mikro-PMR (Progressive Muskelentspannung):</span>
           </div>
           <p class="text-[11px] text-gray-300 leading-relaxed">
-            1. Ziehe beide Schultern für 5 Sekunden fest zu den Ohren und balle die Fäuste.<br>
-            2. Auf drei: <strong>Komplett loslassen</strong> und das warme Gefühl der Schwere in den Armen spüren.
+            <span data-i18n="ui_7c230595">1. Ziehe beide Schultern für 5 Sekunden fest zu den Ohren und balle die Fäuste.</span><br>
+            2. Auf drei: <strong>Komplett loslassen</strong> <span data-i18n="ui_7aa6bef9">und das warme Gefühl der Schwere in den Armen spüren.</span>
           </p>
         </div>
       </div>
@@ -6070,13 +6070,13 @@
         <div class="space-y-2">
           <label class="text-xs font-bold text-gray-300 block"><span data-i18n="calm_emergency_phrases">Validierende Notfall-Leitsätze:</span></label>
           <div class="p-3 bg-white/[0.03] border border-white/10 rounded-xl text-xs text-gray-200 leading-relaxed">
-            🌿 <em>„Mein Körper schlägt gerade falschen Alarm. Es fühlt sich unangenehm an, ist aber nicht gefährlich.“</em>
+            🌿 <em data-i18n="ui_55b9205c">„Mein Körper schlägt gerade falschen Alarm. Es fühlt sich unangenehm an, ist aber nicht gefährlich.“</em>
           </div>
           <div class="p-3 bg-white/[0.03] border border-white/10 rounded-xl text-xs text-gray-200 leading-relaxed">
-            🌊 <em>„Die Adrenalinwelle hat ihren biologischen Höhepunkt nach 3 Minuten. Sie flacht jetzt bereits ab.“</em>
+            🌊 <em data-i18n="ui_b9b92f90">„Die Adrenalinwelle hat ihren biologischen Höhepunkt nach 3 Minuten. Sie flacht jetzt bereits ab.“</em>
           </div>
           <div class="p-3 bg-white/[0.03] border border-white/10 rounded-xl text-xs text-gray-200 leading-relaxed">
-            ⚓ <em>„Ich bin hier, ich atme, und ich bin in Sicherheit.“</em>
+            ⚓ <em data-i18n="ui_f4e21dd0">„Ich bin hier, ich atme, und ich bin in Sicherheit.“</em>
           </div>
         </div>
       </div>
@@ -6093,7 +6093,7 @@
               <div class="text-[10px] text-gray-400">Harmonisierende Grundfrequenz</div>
             </div>
           </div>
-          <span class="audio-state-text text-[10px] font-bold text-teal-300">Starten</span>
+          <span class="audio-state-text text-[10px] font-bold text-teal-300" data-i18n="mobile_timer_start">Starten</span>
         </button>
 
         <button id="reg-audio-btn-theta" data-action="RegulationStudio.playFrequency" data-action-args='["theta"]' class="w-full py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 flex items-center justify-between cursor-pointer transition-all">
@@ -6104,7 +6104,7 @@
               <div class="text-[10px] text-gray-400" data-i18n="safespace_frequencies_subtitle">Tiefenentspannung für das vegetative System</div>
             </div>
           </div>
-          <span class="audio-state-text text-[10px] font-bold text-cyan-300">Starten</span>
+          <span class="audio-state-text text-[10px] font-bold text-cyan-300" data-i18n="mobile_timer_start">Starten</span>
         </button>
 
         <button id="reg-audio-btn-ocean" data-action="RegulationStudio.playFrequency" data-action-args='["ocean"]' class="w-full py-3 px-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-gray-200 flex items-center justify-between cursor-pointer transition-all">
@@ -6115,7 +6115,7 @@
               <div class="text-[10px] text-gray-400">Sanftes Meeresrauschen & Rhythmus</div>
             </div>
           </div>
-          <span class="audio-state-text text-[10px] font-bold text-teal-300">Starten</span>
+          <span class="audio-state-text text-[10px] font-bold text-teal-300" data-i18n="mobile_timer_start">Starten</span>
         </button>
 
         <div class="pt-2 flex justify-end">
@@ -6128,7 +6128,7 @@
       <!-- TAB 6: NOTFALL-HILFE -->
       <div id="reg-pane-crisis" class="hidden space-y-3 text-left text-xs">
         <div class="p-3.5 bg-teal-500/10 border border-teal-500/20 rounded-2xl space-y-1">
-          <div id="reg-crisis-head" class="font-bold text-white text-xs">Du bist nicht allein 🤝</div>
+          <div id="reg-crisis-head" class="font-bold text-white text-xs" data-i18n="ui_a38461fe">Du bist nicht allein 🤝</div>
           <p class="text-[11px] text-gray-300"><span data-i18n="calm_helpline_title">Kostenfreie, vertrauliche und professionelle Ansprechpartner rund um die Uhr:</span></p>
         </div>
 
@@ -6136,14 +6136,14 @@
           <div id="reg-crisis-local" class="hidden p-3 bg-teal-500/10 border border-teal-500/30 rounded-xl"></div>
           <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
             <div class="font-bold text-teal-300">Deutschland:</div>
-            <div class="text-gray-300 mt-0.5">• TelefonSeelsorge (24/7 kostenfrei): <a href="tel:08001110111" class="text-white underline font-mono font-bold">0800 111 0 111</a> oder <a href="tel:08001110222" class="text-white underline font-mono font-bold">0800 111 0 222</a></div>
+            <div class="text-gray-300 mt-0.5">• TelefonSeelsorge (24/7 kostenfrei): <a href="tel:08001110111" class="text-white underline font-mono font-bold">0800 111 0 111</a> <span data-i18n="ui_4b937dbc">oder</span> <a href="tel:08001110222" class="text-white underline font-mono font-bold">0800 111 0 222</a></div>
             <div class="text-gray-300">• Nummer gegen Kummer (Kinder & Jugendliche): <a href="tel:116111" class="text-white underline font-mono font-bold">116 111</a></div>
             <div class="text-gray-300">• Online-Chat: <a href="https://www.telefonseelsorge.de" target="_blank" rel="noopener" class="text-teal-300 underline">telefonseelsorge.de</a></div>
           </div>
 
           <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
-            <div class="font-bold text-teal-300">Österreich & Schweiz:</div>
-            <div class="text-gray-300 mt-0.5">• Österreich: <a href="tel:142" class="text-white underline font-mono font-bold">142</a> (Telefonseelsorge)</div>
+            <div class="font-bold text-teal-300"><span data-i18n="ui_2bbce4e7">Österreich</span> & Schweiz:</div>
+            <div class="text-gray-300 mt-0.5"><span data-i18n="ui_a9ce3ded">• Österreich:</span> <a href="tel:142" class="text-white underline font-mono font-bold">142</a> (Telefonseelsorge)</div>
             <div class="text-gray-300">• Schweiz: <a href="tel:143" class="text-white underline font-mono font-bold">143</a> (Die Dargebotene Hand)</div>
           </div>
 
@@ -6184,17 +6184,17 @@
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span class="hidden sm:inline">Export</span>
           </button>
-          <button data-action="clearAllBrainstormIdeas" class="btn-danger p-2 rounded-xl text-xs transition cursor-pointer" title="Alle Ideen leeren">
+          <button data-action="clearAllBrainstormIdeas" class="btn-danger p-2 rounded-xl text-xs transition cursor-pointer" title="Alle Ideen leeren" data-i18n-title="ui_dd563e82">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           </button>
-          <button data-action="closeBrainstormModal" aria-label="Brainstorm Dialog schließen" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer">
+          <button data-action="closeBrainstormModal" aria-label="Brainstorm Dialog schließen" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" data-i18n-aria-label="ui_caa7a73a">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
       <!-- Live Speech Transcript Banner (Wenn Mikrofon an) -->
-      <div id="brainstorm-live-transcript" class="hidden p-2.5 px-3 bg-rose-500/15 border border-rose-500/40 rounded-2xl text-xs text-rose-200 font-medium flex items-center gap-2 animate-pulse">
+      <div id="brainstorm-live-transcript" class="hidden p-2.5 px-3 bg-rose-500/15 border border-rose-500/40 rounded-2xl text-xs text-rose-200 font-medium flex items-center gap-2 animate-pulse" data-i18n="ui_b2472b55">
         🎙️ Höre zu... sprich deinen Gedanken aus
       </div>
 
@@ -6208,8 +6208,8 @@
             <option value="question">❓ Frage</option>
             <option value="goal">🎯 Ziel</option>
           </select>
-          <input type="text" id="brainstorm-quick-input" data-keydown="handleBrainstormInputKeydown" data-keydown-args='["$event"]' placeholder="Gedanken tippen (Enter zum Speichern)..." class="flex-1 bg-transparent border-0 text-xs sm:text-sm text-white placeholder:text-gray-500 outline-none font-medium px-1" />
-          <button data-action="submitBrainstormInput" aria-label="Gedanken hinzufügen" class="btn-primary p-2.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 shadow-md">
+          <input type="text" id="brainstorm-quick-input" data-keydown="handleBrainstormInputKeydown" data-keydown-args='["$event"]' placeholder="Gedanken tippen (Enter zum Speichern)..." class="flex-1 bg-transparent border-0 text-xs sm:text-sm text-white placeholder:text-gray-500 outline-none font-medium px-1"  data-i18n-placeholder="ui_dc7a0d27"/>
+          <button data-action="submitBrainstormInput" aria-label="Gedanken hinzufügen" class="btn-primary p-2.5 rounded-xl text-xs font-bold transition cursor-pointer shrink-0 shadow-md" data-i18n-aria-label="ui_d1164f75">
             <i data-lucide="plus" class="w-4 h-4"></i>
           </button>
           <button id="brainstorm-mic-btn" data-action="toggleBrainstormRecording" class="btn-secondary p-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer shrink-0" title="Mikrofon-Spracheingabe">
@@ -6237,7 +6237,7 @@
       <!-- Filter & Search Bar -->
       <div class="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-white/5">
         <div class="flex items-center gap-1 flex-wrap">
-          <button data-action="setBrainstormFilter" data-action-args='["all"]' data-filter="all" class="brainstorm-filter-btn px-2.5 py-1 rounded-xl text-xs font-bold transition cursor-pointer bg-teal-500/20 text-teal-300 border border-teal-500/40">Alle</button>
+          <button data-action="setBrainstormFilter" data-action-args='["all"]' data-filter="all" class="brainstorm-filter-btn px-2.5 py-1 rounded-xl text-xs font-bold transition cursor-pointer bg-teal-500/20 text-teal-300 border border-teal-500/40" data-i18n="ui_4c7a986f">Alle</button>
           <button data-action="setBrainstormFilter" data-action-args='["starred"]' data-filter="starred" class="brainstorm-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold text-gray-400 hover:text-white bg-white/5 border border-white/5">⭐ Favoriten</button>
           <button data-action="setBrainstormFilter" data-action-args='["idea"]' data-filter="idea" class="brainstorm-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold text-gray-400 hover:text-white bg-white/5 border border-white/5">💡 Ideen</button>
           <button data-action="setBrainstormFilter" data-action-args='["quickwin"]' data-filter="quickwin" class="brainstorm-filter-btn px-2.5 py-1 rounded-xl text-xs font-semibold text-gray-400 hover:text-white bg-white/5 border border-white/5">⚡ Quick Wins</button>
@@ -6280,7 +6280,7 @@
             </p>
           </div>
         </div>
-        <button data-action="closeSampleManagerModal" aria-label="Beispiel-Aufgaben Dialog schließen" class="btn-ghost p-1.5 rounded-xl text-gray-400 hover:text-white transition cursor-pointer">
+        <button data-action="closeSampleManagerModal" aria-label="Beispiel-Aufgaben Dialog schließen" class="btn-ghost p-1.5 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" data-i18n-aria-label="ui_ecf0e522">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -6288,14 +6288,14 @@
       <!-- Quick Action Buttons -->
       <div class="flex items-center justify-between text-xs pt-1">
         <div class="flex items-center gap-2">
-          <button data-action="toggleAllSampleCheckboxes" data-action-args='[true]' class="btn-secondary btn-sm px-2.5 py-1 text-purple-300 font-semibold text-[11px] transition cursor-pointer">
+          <button data-action="toggleAllSampleCheckboxes" data-action-args='[true]' class="btn-secondary btn-sm px-2.5 py-1 text-purple-300 font-semibold text-[11px] transition cursor-pointer" data-i18n="ui_6cdf97fd">
             ✓ Alle anwählen
           </button>
-          <button data-action="toggleAllSampleCheckboxes" data-action-args='[false]' class="btn-ghost btn-sm px-2.5 py-1 text-gray-400 hover:text-white font-semibold text-[11px] transition cursor-pointer">
+          <button data-action="toggleAllSampleCheckboxes" data-action-args='[false]' class="btn-ghost btn-sm px-2.5 py-1 text-gray-400 hover:text-white font-semibold text-[11px] transition cursor-pointer" data-i18n="ui_a0f57fd0">
             ✕ Alle abwählen
           </button>
         </div>
-        <span id="sample-selected-counter" class="text-[11px] text-gray-400 font-mono">0 ausgewählt</span>
+        <span id="sample-selected-counter" class="text-[11px] text-gray-400 font-mono" data-i18n="ui_d2ca5dca">0 ausgewählt</span>
       </div>
 
       <!-- Categories Container -->
@@ -6330,7 +6330,7 @@
         <p class="hidden" id="supermarket-progress-text">
           Lade Einkaufsliste...
         </p>
-        <button data-action="closeSupermarketModal" aria-label="Supermarkt-Modus schließen" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer">
+        <button data-action="closeSupermarketModal" aria-label="Supermarkt-Modus schließen" class="btn-ghost p-2 rounded-xl text-gray-400 hover:text-white transition cursor-pointer" data-i18n-aria-label="ui_5611e0dd">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -6342,7 +6342,7 @@
 
       <!-- Quick Add Input -->
       <div class="flex gap-2">
-        <input type="text" id="supermarket-add-input" placeholder="Schnell hinzufügen (z.B. 2x Hafermilch, Tomaten)..." class="theme-surface-input flex-1 p-2.5 rounded-xl text-xs text-white outline-none font-semibold" data-keydown="submitOnEnter" data-keydown-args='["$event","handleAddShoppingItem"]' />
+        <input type="text" id="supermarket-add-input" placeholder="Schnell hinzufügen (z.B. 2x Hafermilch, Tomaten)..." class="theme-surface-input flex-1 p-2.5 rounded-xl text-xs text-white outline-none font-semibold" data-keydown="submitOnEnter" data-keydown-args='["$event","handleAddShoppingItem"]'  data-i18n-placeholder="ui_05644818"/>
         <button data-action="handleAddShoppingItem" class="btn-primary px-4 py-2.5 font-bold text-xs transition cursor-pointer flex items-center gap-1.5 shadow-md">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span data-i18n="add">Hinzufügen</span>
@@ -6365,7 +6365,7 @@
   <!-- Feierabend & Tagesabschluss-Celebration-Modal -->
   <div id="feierabend-celebration-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 z-[10000] animate-fadeIn" data-action="closeIfBackdrop" data-action-args='["$event","closeFeierabendModal"]'>
     <div class="theme-surface-modal p-6 md:p-8 rounded-3xl max-w-md w-full shadow-2xl relative flex flex-col items-center text-center space-y-4" data-action="stopPropagation" data-stop-propagation="true">
-      <button data-action="closeFeierabendModal" class="btn-ghost absolute top-4 right-4 p-2 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">
+      <button data-action="closeFeierabendModal" class="btn-ghost absolute top-4 right-4 p-2 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
 
@@ -6413,7 +6413,7 @@
   <!-- ====================================================================== -->
   <aside id="noodle-mini-audio-player" aria-label="Audio-Player Steuerung" class="fixed bottom-4 right-4 z-[99999] hidden flex items-center gap-2.5 p-2 px-3 sm:px-3.5 rounded-2xl bg-[#0c0d16]/95 border border-purple-500/40 shadow-[0_12px_35px_rgba(0,0,0,0.85),0_0_24px_rgba(168,85,247,0.35)] backdrop-blur-2xl ring-1 ring-white/10 text-xs transition-all duration-300 select-none max-w-[calc(100vw-32px)]">
     <!-- Sound Wave & Info (Click opens Audio Studio) -->
-    <button type="button" class="flex items-center gap-2 cursor-pointer group/minip bg-transparent border-0 text-left p-0" onclick="if(typeof openAudioStudioMode==='function')openAudioStudioMode('ambient');else if(typeof togglePanel==='function')togglePanel('audio');" title="Sound Center öffnen">
+    <button type="button" class="flex items-center gap-2 cursor-pointer group/minip bg-transparent border-0 text-left p-0" onclick="if(typeof openAudioStudioMode==='function')openAudioStudioMode('ambient');else if(typeof togglePanel==='function')togglePanel('audio');" title="Sound Center öffnen" data-i18n-title="ui_6941e1f1">
       <div class="relative w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 shrink-0 group-hover/minip:scale-105 group-hover/minip:border-purple-300 transition-all shadow-xs">
         <span id="mini-player-source-emoji" class="text-xs">🎵</span>
       </div>
@@ -6433,7 +6433,7 @@
       </button>
       <div class="flex items-center gap-1 px-1">
         <i data-lucide="volume-2" class="w-3 h-3 text-gray-400"></i>
-        <input type="range" id="mini-player-volume-slider" min="0" max="1" step="0.02" value="0.7" data-input="handleMiniPlayerVolume" data-input-args='["$value"]' class="w-12 sm:w-16 h-1 bg-black/60 rounded accent-purple-400 cursor-pointer" title="Lautstärke">
+        <input type="range" id="mini-player-volume-slider" min="0" max="1" step="0.02" value="0.7" data-input="handleMiniPlayerVolume" data-input-args='["$value"]' class="w-12 sm:w-16 h-1 bg-black/60 rounded accent-purple-400 cursor-pointer" title="Lautstärke" data-i18n-title="volume">
       </div>
     </div>
   </aside>
@@ -6452,12 +6452,12 @@
               <span>Undo-Verlauf</span>
               <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30" data-i18n="step_choose_placeholder">Schritt wählen</span>
             </h3>
-            <p class="text-[10.5px] text-gray-400">
+            <p class="text-[10.5px] text-gray-400" data-i18n="ui_33170d3c">
               Wähle eine vorherige Aktion aus, um den Zustand vor diesem Schritt wiederherzustellen.
             </p>
           </div>
         </div>
-        <button data-action="closeUndoHistoryModal" aria-label="Verlaufsdialog schließen" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer">
+        <button data-action="closeUndoHistoryModal" aria-label="Verlaufsdialog schließen" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" data-i18n-aria-label="ui_b402df45">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -6469,7 +6469,7 @@
 
       <!-- Modal Footer -->
       <div class="flex items-center justify-between border-t border-white/10 pt-3 text-xs">
-        <span class="text-[11px] text-gray-400">Tipp: Schnelles Undo auch mit <kbd class="px-1.5 py-0.5 rounded bg-white/10 border border-white/20 font-mono text-[10px] text-cyan-300">Strg+Z</kbd></span>
+        <span class="text-[11px] text-gray-400"><span data-i18n="ui_21f7688e">Tipp: Schnelles Undo auch mit</span> <kbd class="px-1.5 py-0.5 rounded bg-white/10 border border-white/20 font-mono text-[10px] text-cyan-300">Strg+Z</kbd></span>
         <button data-action="closeUndoHistoryModal" class="btn-secondary px-4 py-2 text-xs font-semibold transition cursor-pointer" data-i18n="close">
           Schließen
         </button>
@@ -6491,12 +6491,12 @@
               <span>Eigene Vorlage erstellen</span>
               <span class="text-[9.5px] font-mono font-semibold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Custom Template</span>
             </h3>
-            <p class="text-[10.5px] text-gray-400">
+            <p class="text-[10.5px] text-gray-400" data-i18n="ui_dea7f454">
               Wähle aus Vorschlägen oder füge eigene Aufgaben hinzu.
             </p>
           </div>
         </div>
-        <button data-action="closeTemplateBuilderModal" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen">
+        <button data-action="closeTemplateBuilderModal" class="btn-ghost p-1.5 rounded-xl transition cursor-pointer" title="Schließen" aria-label="Schließen" data-i18n-aria-label="close" data-i18n-title="close">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -6513,7 +6513,7 @@
           <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 px-0.5">
             <span class="flex items-center gap-1.5">
               <i data-lucide="list-checks" class="w-3.5 h-3.5 text-sky-400"></i>
-              <span>Ausgewählte Aufgaben in dieser Liste:</span>
+              <span data-i18n="ui_2679b3e5">Ausgewählte Aufgaben in dieser Liste:</span>
             </span>
             <span id="template-builder-count-badge" class="text-[9.5px] font-mono text-sky-300 bg-sky-500/20 px-2 py-0.5 rounded-full border border-sky-500/30">0</span>
           </div>
@@ -6526,13 +6526,13 @@
         <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
           <span class="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
             <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>Eigene Aufgabe hinzufügen:</span>
+            <span data-i18n="ui_e082bb75">Eigene Aufgabe hinzufügen:</span>
           </span>
           <div class="flex items-center gap-1.5">
             <input id="template-builder-custom-input" type="text" placeholder="Aufgabenname eingeben..." class="theme-surface-input flex-1 px-2.5 py-1.5 rounded-lg text-xs text-white placeholder-gray-500" data-keydown="handleTemplateEnter" data-keydown-args='["$event"]'>
             <button data-action="addCustomTaskToTemplate" class="btn-secondary btn-sm px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition cursor-pointer active:scale-95 shrink-0">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>Hinzufügen</span>
+              <span data-i18n="cook_add_ingredient">Hinzufügen</span>
             </button>
           </div>
         </div>
@@ -6541,7 +6541,7 @@
         <div class="space-y-1.5">
           <span class="text-[11px] font-bold text-slate-300 flex items-center gap-1.5 px-0.5">
             <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>Vorgeschlagene Aufgaben (Klicken zum Auswählen/Abwählen):</span>
+            <span data-i18n="ui_d1438854">Vorgeschlagene Aufgaben (Klicken zum Auswählen/Abwählen):</span>
           </span>
           <div id="template-builder-suggestions" class="flex flex-wrap gap-1.5 max-h-[170px] overflow-y-auto p-2 bg-black/30 border border-white/10 rounded-xl custom-scrollbar">
             <!-- Rendered dynamically -->
@@ -6551,12 +6551,12 @@
 
       <!-- Modal Footer -->
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs">
-        <button data-action="resetTemplateBuilderToDefault" class="btn-ghost btn-sm px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1" title="Zurück zu den Standard-Empfehlungen">
+        <button data-action="resetTemplateBuilderToDefault" class="btn-ghost btn-sm px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1" title="Zurück zu den Standard-Empfehlungen" data-i18n-title="ui_97e6d893">
           <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-          <span>Standard-Vorschläge</span>
+          <span data-i18n="ui_418759c9">Standard-Vorschläge</span>
         </button>
         <div class="flex items-center gap-1.5">
-          <button data-action="closeTemplateBuilderModal" class="btn-ghost btn-sm px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          <button data-action="closeTemplateBuilderModal" class="btn-ghost btn-sm px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer" data-i18n="appointment_form_cancel_btn">
             Abbrechen
           </button>
           <button data-action="saveTemplateBuilder" data-action-args='[false]' class="btn-secondary btn-sm px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer active:scale-95 flex items-center gap-1">
@@ -6565,7 +6565,7 @@
           </button>
           <button data-action="saveTemplateBuilder" data-action-args='[true]' class="btn-primary btn-sm px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shadow-md active:scale-95 flex items-center gap-1">
             <i data-lucide="play" class="w-3.5 h-3.5"></i>
-            <span>Speichern & Anwenden</span>
+            <span><span data-i18n="appointment_form_save_btn">Speichern</span> & Anwenden</span>
           </button>
         </div>
       </div>
@@ -6621,14 +6621,14 @@
       <i data-lucide="sparkles" class="w-5 h-5"></i>
     </div>
     <div class="flex-1 min-w-0">
-      <p class="font-bold text-white text-xs font-display">Neue Version verfügbar</p>
-      <p class="text-[11px] text-zinc-400 leading-tight">Ein Update für Noodle Studio steht bereit.</p>
+      <p class="font-bold text-white text-xs font-display" data-i18n="ui_55b80ce9">Neue Version verfügbar</p>
+      <p class="text-[11px] text-zinc-400 leading-tight" data-i18n="ui_312bc83a">Ein Update für Noodle Studio steht bereit.</p>
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <button id="sw-update-btn" class="px-3 py-1.5 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 active:scale-95 text-black font-bold text-xs rounded-xl transition-all shadow-md cursor-pointer">
         Aktualisieren
       </button>
-      <button id="sw-update-dismiss" class="p-1.5 hover:bg-white/10 text-zinc-400 hover:text-white rounded-lg transition-all cursor-pointer" aria-label="Schließen">
+      <button id="sw-update-dismiss" class="p-1.5 hover:bg-white/10 text-zinc-400 hover:text-white rounded-lg transition-all cursor-pointer" aria-label="Schließen" data-i18n-aria-label="close">
         <i data-lucide="x" class="w-4 h-4"></i>
       </button>
     </div>
