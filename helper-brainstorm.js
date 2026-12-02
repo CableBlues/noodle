@@ -512,7 +512,7 @@ function transferIdeaToBoard(id, targetColumn) {
     curItems.notes.push(item.text);
   } else if (targetColumn === 'termine') {
     if (!curItems.termine) curItems.termine = [];
-    const today = (typeof getLocalDateISO === 'function') ? getLocalDateISO() : new Date().toISOString().split('T')[0];
+    const today = (typeof getLocalDateISO === 'function') ? getLocalDateISO() : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
     curItems.termine.push({
       task: item.text,
       date: today,

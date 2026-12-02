@@ -600,7 +600,7 @@ function pickRandomTask() {
   if (!box) return;
 
   const curItems = (typeof getCurrentWorkspaceItems === 'function') ? getCurrentWorkspaceItems() : (state?.items || {});
-  const todayISO = new Date().toISOString().split('T')[0];
+  const todayISO = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
 
   const candidatePool = [];
 

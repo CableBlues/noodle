@@ -237,7 +237,7 @@ function getMovementStats() {
 function recordCompletedWorkout(durationMinutes) {
   try {
     const stats = getMovementStats();
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
     stats.totalMinutes = (stats.totalMinutes || 0) + durationMinutes;
     stats.completedWorkouts = (stats.completedWorkouts || 0) + 1;
     

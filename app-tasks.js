@@ -763,7 +763,7 @@ async function archiveColumnTasks(colId, e) {
   if (!Array.isArray(state.archive)) state.archive = [];
   
   const now = new Date();
-  const dateStr = now.toISOString().split('T')[0];
+  const dateStr = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   taskList.forEach(item => {
@@ -1633,11 +1633,11 @@ function renderApp() {
   main.innerHTML = '';
   const fragment = document.createDocumentFragment();
   const now = new Date();
-  const todayISO = now.toISOString().split('T')[0];
+  const todayISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const dayOfWeek = now.getDay();
   const distanceToMonday = (dayOfWeek + 6) % 7;
   const mondayDate = new Date(now.getTime() - distanceToMonday * 24 * 60 * 60 * 1000);
-  const mondayISO = mondayDate.toISOString().split('T')[0];
+  const mondayISO = new Date(mondayDate.getTime() - mondayDate.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   
   const currentItems = getCurrentWorkspaceItems() || {};
   const doneList = getCurrentWorkspaceDone() || [];
@@ -2614,7 +2614,7 @@ function handleCompleteTask(category, index, event) {
 
   const now = new Date();
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  const todayStr = now.toISOString().split('T')[0];
+  const todayStr = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
 
   const doneEntry = {
     id: (typeof rawTask === 'object' && rawTask !== null && rawTask.id) ? rawTask.id : ('done_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4)),
@@ -2625,6 +2625,7 @@ function handleCompleteTask(category, index, event) {
   };
 
   curDone.push(doneEntry);
+  if (typeof logCompletion === 'function') logCompletion(doneEntry);
 
   const s = (typeof state !== 'undefined' && state) ? state : (typeof window !== 'undefined' && window.state ? window.state : null);
   if (s) {
@@ -2789,7 +2790,7 @@ function deleteTask(category, index, event) {
   if (curItems[category]) curItems[category].splice(index, 1);
   if (category === 'occasionally' && /(aufräum|aufraeum|aufraum|tidy|ordenar|ranger|riordinar|τακτοποί)/i.test(taskText)) {
     const sState = (typeof state !== 'undefined' && state) ? state : (typeof window !== 'undefined' && window.state ? window.state : null);
-    if (sState) sState.lastOccasionalAufräumenDoneDate = new Date().toISOString().split('T')[0];
+    if (sState) sState.lastOccasionalAufräumenDoneDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   }
   if (taskText && state.completedSteps) delete state.completedSteps[taskText];
   saveState();
@@ -3496,7 +3497,7 @@ function parseIcsCalendar(icsText) {
 
       events.push({
         name: summary + (location ? ` (${location})` : ''),
-        date: eventDate || new Date().toISOString().split('T')[0],
+        date: eventDate || new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0],
         time: eventTime || '09:00'
       });
     }
@@ -4049,7 +4050,7 @@ function openPostponeTerminModal(index, event) {
   if (!modal) return;
   
   const title = typeof termin === 'object' ? (termin.task || termin.name || 'Termin') : termin;
-  const curDate = (typeof termin === 'object' && termin.date) ? termin.date : new Date().toISOString().split('T')[0];
+  const curDate = (typeof termin === 'object' && termin.date) ? termin.date : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const curTime = (typeof termin === 'object' && termin.time) ? termin.time : '10:00';
   
   const infoEl = document.getElementById('postpone-termin-current-info');
@@ -4085,7 +4086,7 @@ function closePostponeTerminModal() {
 function quickPostponeTerminDays(days) {
   const curItems = getCurrentWorkspaceItems();
   const termin = (activePostponeTerminIndex !== null) ? curItems.termine?.[activePostponeTerminIndex] : null;
-  const baseDateStr = (termin && typeof termin === 'object' && termin.date) ? termin.date : new Date().toISOString().split('T')[0];
+  const baseDateStr = (termin && typeof termin === 'object' && termin.date) ? termin.date : new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   
   const d = new Date(baseDateStr);
   if (isNaN(d.getTime())) d.setTime(Date.now());

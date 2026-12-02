@@ -25,7 +25,7 @@ function downloadFullBackup() {
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    const dateStr = new Date().toISOString().split('T')[0];
+    const dateStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
     a.href = url;
     a.download = `noodle-backup-${dateStr}.json`;
     document.body.appendChild(a);
