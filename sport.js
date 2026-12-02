@@ -717,7 +717,7 @@ const WORKOUT_PRESETS = {
   },
   spine_hips_mobility_10: {
     id: 'spine_hips_mobility_10',
-    icon: 'compass',
+    icon: 'person-standing',
     title: { de: '🌿 Wirbelsäule & Hüft-Befreiung (10 Min)', en: '🌿 Spine & Hip Freedom (10 Min)', fr: '🌿 Libération Colonne & Hanches (10 Min)', es: '🌿 Liberación de Columna y Caderas (10 Min)', it: '🌿 Libertà Colonna & Fianchi (10 Min)', el: '🌿 Αποσυμφόρηση Σπονδυλικής & Ισχίων (10 Min)' },
     subtitle: { de: 'Tiefe Dekompression für langes Sitzen im Homeoffice', en: 'Deep decompression for prolonged office sitting', fr: 'Décompression profonde pour le travail assis', es: 'Descompresión profunda para trabajo sentado', it: 'Decompressione profonda per chi sta seduto', el: 'Βαθιά αποσυμπίεση για καθιστική εργασία' },
     durationMin: 10,
