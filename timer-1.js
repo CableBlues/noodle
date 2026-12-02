@@ -1134,7 +1134,7 @@ function safeTr(obj) {
   if (typeof t === 'function' && typeof obj === 'string') return t(obj);
   if (!obj || typeof obj !== 'object') return String(obj || '');
   const lang = typeof currentLang !== 'undefined' ? currentLang : 'de';
-  return obj[lang] || obj.de || obj.en || Object.values(obj)[0] || '';
+  return obj[lang] || obj.en || obj.de || Object.values(obj)[0] || '';
 }
 
 function safeTranslate(key) {

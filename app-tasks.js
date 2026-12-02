@@ -881,7 +881,11 @@ function clearCompletedInColumn(colId, e) {
 
   showToast(tr({
     de: `${completedIndices.length} ${colId === 'termine' ? 'abgeschlossene Termine' : (colId === 'notes' ? 'Notizen' : 'erledigte Aufgaben')} aufgeräumt 🧹`,
-    en: `${completedIndices.length} ${colId === 'termine' ? 'completed appointments' : (colId === 'notes' ? 'notes' : 'completed tasks')} cleared 🧹`
+    en: `${completedIndices.length} ${colId === 'termine' ? 'completed appointments' : (colId === 'notes' ? 'notes' : 'completed tasks')} cleared 🧹`,
+    fr: `${completedIndices.length} ${colId === 'termine' ? 'rendez-vous terminés' : (colId === 'notes' ? 'notes' : 'tâches terminées')} nettoyé(e)s 🧹`,
+    it: `${completedIndices.length} ${colId === 'termine' ? 'appuntamenti completati' : (colId === 'notes' ? 'note' : 'attività completate')} rimossi 🧹`,
+    es: `${completedIndices.length} ${colId === 'termine' ? 'citas completadas' : (colId === 'notes' ? 'notas' : 'tareas completadas')} limpiadas 🧹`,
+    el: `${completedIndices.length} ${colId === 'termine' ? 'ολοκληρωμένα ραντεβού' : (colId === 'notes' ? 'σημειώσεις' : 'ολοκληρωμένες εργασίες')} καθαρίστηκαν 🧹`
   }), { undo: true, duration: 5000 });
 }
 
@@ -1672,7 +1676,7 @@ function renderApp() {
     const svgFn = (typeof getLucideSvg === 'function') ? getLucideSvg : ((name, cls) => `<i data-lucide="${name}" class="${cls}"></i>`);
     if (isDone) {
       countBadgeHTML = `
-        <div class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-xs flex items-center gap-1 shrink-0" title="${doneList.length} erledigte Aufgaben">
+        <div class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shadow-xs flex items-center gap-1 shrink-0" title="${tr({ de: `${doneList.length} erledigte Aufgaben`, en: `${doneList.length} completed tasks`, fr: `${doneList.length} tâches terminées`, it: `${doneList.length} attività completate`, es: `${doneList.length} tareas completadas`, el: `${doneList.length} ολοκληρωμένες εργασίες` })}">
           ${svgFn('check', 'w-3 h-3 text-emerald-400')}
           <span>${doneList.length}</span>
         </div>
@@ -1695,7 +1699,7 @@ function renderApp() {
       }
       
       countBadgeHTML = `
-        <span class="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold border shadow-xs ${badgeStyle} transition-all duration-300 shrink-0" title="${doneInCat} von ${totalInCat} erledigt (${pct}%)">
+        <span class="px-1.5 py-0.2 rounded text-[9.5px] font-mono font-bold border shadow-xs ${badgeStyle} transition-all duration-300 shrink-0" title="${tr({ de: `${doneInCat} von ${totalInCat} erledigt (${pct}%)`, en: `${doneInCat} of ${totalInCat} done (${pct}%)`, fr: `${doneInCat} sur ${totalInCat} terminées (${pct} %)`, it: `${doneInCat} su ${totalInCat} completate (${pct}%)`, es: `${doneInCat} de ${totalInCat} completadas (${pct}%)`, el: `${doneInCat} από ${totalInCat} ολοκληρώθηκαν (${pct}%)` })}">
           ${doneInCat}/${totalInCat}${checkSuffix}
         </span>
       `;

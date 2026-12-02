@@ -1,3 +1,4 @@
+function collabTr(o) { return typeof tr === 'function' ? tr(o) : (o.en || o.de); }
 /**
  * @file collab-engine.js
  * @module CollabEngine
@@ -220,7 +221,7 @@ const CollabEngine = (function() {
             {
               id: 'sys_welcome',
               isSystem: true,
-              text: `🎉 Willkommen im Team-Room #${activeRoom}! Teile den Link mit deinen Teammitgliedern.`,
+              text: collabTr({ de: `🎉 Willkommen im Team-Room #${activeRoom}! Teile den Link mit deinen Teammitgliedern.`, en: `🎉 Welcome to team room #${activeRoom}! Share the link with your teammates.`, fr: `🎉 Bienvenue dans la salle d'équipe #${activeRoom} ! Partage le lien avec tes coéquipiers.`, it: `🎉 Benvenuto nella stanza del team #${activeRoom}! Condividi il link con i tuoi colleghi.`, es: `🎉 ¡Bienvenido a la sala de equipo #${activeRoom}! Comparte el enlace con tus compañeros.`, el: `🎉 Καλώς ήρθες στο δωμάτιο ομάδας #${activeRoom}! Μοιράσου τον σύνδεσμο με τους συνεργάτες σου.` }),
               time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             }
           ];
@@ -1432,7 +1433,7 @@ const CollabEngine = (function() {
       const speakingAura = isCurrentlyTalking ? 'ring-2 ring-emerald-400 shadow-[0_0_12px_#10b981] animate-pulse scale-110' : '';
       const name = typeof m.name === 'string' ? m.name : String(m.name ?? 'Teammate');
       const avatarText = m.avatar || name.slice(0, 2);
-      const titleText = `${name} (${m.isSelf ? 'Du' : 'Online'}${isCurrentlyTalking ? ' • 🎙️ Spricht gerade' : ''})`;
+      const titleText = `${name} (${m.isSelf ? collabTr({ de: 'Du', en: 'You', fr: 'Toi', it: 'Tu', es: 'Tú', el: 'Εσύ' }) : 'Online'}${isCurrentlyTalking ? collabTr({ de: ' • 🎙️ Spricht gerade', en: ' • 🎙️ Speaking now', fr: ' • 🎙️ Parle en ce moment', it: ' • 🎙️ Sta parlando', es: ' • 🎙️ Hablando ahora', el: ' • 🎙️ Μιλάει τώρα' }) : ''})`;
 
       return html`
         <div class="relative -ml-1.5 first:ml-0 rounded-full border-2 border-[#12121a] shadow-sm cursor-pointer group transition-transform" style="z-index: ${zIndex};" title="${titleText}">
@@ -1491,7 +1492,7 @@ const CollabEngine = (function() {
 
       if (msg.isDjShare && msg.track) {
         // RICH DJ MUSIC SHARE CARD
-        const djName = isSelf ? 'Du' : (msg.sender?.name || 'DJ');
+        const djName = isSelf ? collabTr({ de: 'Du', en: 'You', fr: 'Toi', it: 'Tu', es: 'Tú', el: 'Εσύ' }) : (msg.sender?.name || 'DJ');
         const trackName = msg.track.name || 'Fokus Beat';
         const bpm = Number(msg.track.bpm) || 120;
 
@@ -1526,7 +1527,7 @@ const CollabEngine = (function() {
       }
 
       const col = resolveAvatarColor(msg.sender && msg.sender.color);
-      const senderName = isSelf ? 'Du' : ((msg.sender && msg.sender.name) || 'Teammate');
+      const senderName = isSelf ? collabTr({ de: 'Du', en: 'You', fr: 'Toi', it: 'Tu', es: 'Tú', el: 'Εσύ' }) : ((msg.sender && msg.sender.name) || 'Teammate');
       const avatarText = (msg.sender && msg.sender.avatar) || 'U';
       const msgTime = msg.time || '';
       const msgId = String(msg.id || '');

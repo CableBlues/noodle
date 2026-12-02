@@ -889,7 +889,7 @@ function renderPantryTab() {
 
   for (const deptKey in grouped) {
     const deptInfo = SHOPPING_DEPARTMENTS[deptKey] || { icon: 'box', color: 'gray', title: { en: 'Other', de: 'Sonstiges' } };
-    const deptTitle = deptInfo.title[currentLang] || deptInfo.title.de || deptInfo.title.en || deptKey;
+    const deptTitle = deptInfo.title[currentLang] || deptInfo.title.en || deptInfo.title.de || deptKey;
 
     html += `
       <div class="p-2 bg-black/40 border border-white/5 rounded-2xl space-y-1.5">
@@ -963,7 +963,7 @@ function formatShoppingListForShare() {
   aisleOrder.forEach(deptKey => {
     if (grouped[deptKey] && grouped[deptKey].length > 0) {
       const deptInfo = SHOPPING_DEPARTMENTS[deptKey] || { title: { de: 'Sonstiges', en: 'Other' } };
-      const title = deptInfo.title[currentLang] || deptInfo.title.de || deptInfo.title.en || deptKey;
+      const title = deptInfo.title[currentLang] || deptInfo.title.en || deptInfo.title.de || deptKey;
       lines.push(`\n📍 ${title}:`);
       grouped[deptKey].forEach(item => {
         const qty = (item.qty && item.qty > 1) ? `${item.qty}${item.unit ? ' ' + item.unit : 'x'} ` : '';

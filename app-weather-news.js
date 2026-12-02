@@ -18,6 +18,39 @@ var tr = (typeof tr === 'function' ? tr : function(obj) {
   return (obj && obj[lang]) || (obj && obj['de']) || (obj && obj['en']) || '';
 });
 
+
+// Anzeigenamen von Ländern und Hauptstädten in der gewählten Sprache (gespeichert bleibt der deutsche Name).
+const WX_PLACE_NAMES = {
+  'Deutschland': { en: 'Germany', fr: 'Allemagne', it: 'Germania', es: 'Alemania', el: 'Γερμανία' },
+  'Österreich': { en: 'Austria', fr: 'Autriche', it: 'Austria', es: 'Austria', el: 'Αυστρία' },
+  'Schweiz': { en: 'Switzerland', fr: 'Suisse', it: 'Svizzera', es: 'Suiza', el: 'Ελβετία' },
+  'Großbritannien': { en: 'United Kingdom', fr: 'Royaume-Uni', it: 'Regno Unito', es: 'Reino Unido', el: 'Ηνωμένο Βασίλειο' },
+  'Frankreich': { en: 'France', fr: 'France', it: 'Francia', es: 'Francia', el: 'Γαλλία' },
+  'Italien': { en: 'Italy', fr: 'Italie', it: 'Italia', es: 'Italia', el: 'Ιταλία' },
+  'Spanien': { en: 'Spain', fr: 'Espagne', it: 'Spagna', es: 'España', el: 'Ισπανία' },
+  'Griechenland': { en: 'Greece', fr: 'Grèce', it: 'Grecia', es: 'Grecia', el: 'Ελλάδα' },
+  'Niederlande': { en: 'Netherlands', fr: 'Pays-Bas', it: 'Paesi Bassi', es: 'Países Bajos', el: 'Κάτω Χώρες' },
+  'Japan': { en: 'Japan', fr: 'Japon', it: 'Giappone', es: 'Japón', el: 'Ιαπωνία' },
+  'USA': { en: 'USA', fr: 'États-Unis', it: 'Stati Uniti', es: 'EE. UU.', el: 'ΗΠΑ' },
+  'Rom': { en: 'Rome', fr: 'Rome', it: 'Roma', es: 'Roma', el: 'Ρώμη' },
+  'Athen': { en: 'Athens', fr: 'Athènes', it: 'Atene', es: 'Atenas', el: 'Αθήνα' },
+  'Tokio': { en: 'Tokyo', fr: 'Tokyo', it: 'Tokyo', es: 'Tokio', el: 'Τόκιο' },
+  'Genf': { en: 'Geneva', fr: 'Genève', it: 'Ginevra', es: 'Ginebra', el: 'Γενεύη' },
+  'Luzern': { en: 'Lucerne', fr: 'Lucerne', it: 'Lucerna', es: 'Lucerna', el: 'Λουκέρνη' },
+  'Wien': { en: 'Vienna', fr: 'Vienne', it: 'Vienna', es: 'Viena', el: 'Βιέννη' },
+  'Köln': { en: 'Cologne', fr: 'Cologne', it: 'Colonia', es: 'Colonia', el: 'Κολωνία' },
+  'München': { en: 'Munich', fr: 'Munich', it: 'Monaco di Baviera', es: 'Múnich', el: 'Μόναχο' },
+  'Zürich': { en: 'Zurich', fr: 'Zurich', it: 'Zurigo', es: 'Zúrich', el: 'Ζυρίχη' },
+  'Prag': { en: 'Prague', fr: 'Prague', it: 'Praga', es: 'Praga', el: 'Πράγα' },
+  'Warschau': { en: 'Warsaw', fr: 'Varsovie', it: 'Varsavia', es: 'Varsovia', el: 'Βαρσοβία' }
+};
+function wxPlace(name) {
+  if (!name) return name || '';
+  const lang = (typeof currentLang !== 'undefined' ? currentLang : (typeof window !== 'undefined' && window.currentLang) || 'de');
+  const entry = WX_PLACE_NAMES[name];
+  return (entry && lang !== 'de' && entry[lang]) || name;
+}
+
 const LANGUAGE_CAPITALS = {
   de: { name: 'Berlin', country: 'Deutschland', lat: 52.52, lon: 13.41, defaultTemp: 20, defaultCode: 1, flag: '🇩🇪' },
   en: { name: 'London', country: 'Großbritannien', lat: 51.5074, lon: -0.1278, defaultTemp: 18, defaultCode: 2, flag: '🇬🇧' },
@@ -683,8 +716,8 @@ function renderWeatherData(data) {
           <div class="flex items-center gap-1.5 text-white font-bold text-sm">
             ${flag ? `<span class="text-sm shrink-0">${escapeHtml(flag)}</span>` : ''}
             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i>
-            <span>${typeof escapeHtml === 'function' ? escapeHtml(currentWeatherLocation.name) : (currentWeatherLocation.name || '')}</span>
-            <span class="text-[10px] text-gray-400 font-normal">(${typeof escapeHtml === 'function' ? escapeHtml(currentWeatherLocation.country || '') : (currentWeatherLocation.country || '')})</span>
+            <span>${typeof escapeHtml === 'function' ? escapeHtml(wxPlace(currentWeatherLocation.name)) : (wxPlace(currentWeatherLocation.name) || '')}</span>
+            <span class="text-[10px] text-gray-400 font-normal">(${typeof escapeHtml === 'function' ? escapeHtml(wxPlace(currentWeatherLocation.country) || '') : (wxPlace(currentWeatherLocation.country) || '')})</span>
           </div>
           <div class="text-[11px] text-sky-300 font-medium mt-1 flex items-center gap-2">
             <img src="${mainIconUrl}" width="28" height="28" decoding="async" class="w-7 h-7 object-contain drop-shadow-sm shrink-0" alt="${info.text}" />
@@ -732,7 +765,7 @@ function renderWeatherData(data) {
 
   const locDisplay = document.getElementById('weather-location-display');
   if (locDisplay) {
-    locDisplay.innerText = `${currentWeatherLocation.name}${currentWeatherLocation.country ? ' · ' + currentWeatherLocation.country : ''}`;
+    locDisplay.innerText = `${wxPlace(currentWeatherLocation.name)}${currentWeatherLocation.country ? ' · ' + wxPlace(currentWeatherLocation.country) : ''}`;
   }
   const searchInput = document.getElementById('weather-city-input');
   if (searchInput && document.activeElement !== searchInput && !searchInput.value) {
@@ -990,10 +1023,10 @@ function localizeWeatherForLanguage(lang) {
     } catch (e) {}
 
     const searchInput = document.getElementById('weather-city-input');
-    if (searchInput) searchInput.value = `${currentWeatherLocation.name}${currentWeatherLocation.country ? ' (' + currentWeatherLocation.country + ')' : ''}`;
+    if (searchInput) searchInput.value = `${wxPlace(currentWeatherLocation.name)}${currentWeatherLocation.country ? ' (' + wxPlace(currentWeatherLocation.country) + ')' : ''}`;
 
     const locDisplay = document.getElementById('weather-location-display');
-    if (locDisplay) locDisplay.innerText = `${currentWeatherLocation.name}${currentWeatherLocation.country ? ' · ' + currentWeatherLocation.country : ''}`;
+    if (locDisplay) locDisplay.innerText = `${wxPlace(currentWeatherLocation.name)}${currentWeatherLocation.country ? ' · ' + wxPlace(currentWeatherLocation.country) : ''}`;
 
     fetchLocalWeather(true);
   }

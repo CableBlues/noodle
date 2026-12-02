@@ -3104,7 +3104,7 @@
             isSelected
               ? 'bg-purple-500/35 text-white border border-purple-400/80 font-bold shadow-xs ring-1 ring-purple-400/40'
               : 'bg-white/[0.04] hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 font-medium'
-          }" title="Nachrichten auf ${l.name} lesen">
+          }" title="${(typeof tr === 'function' ? tr : (o) => o.en)({ de: `Nachrichten auf ${l.name} lesen`, en: `Read news in ${l.name}`, fr: `Lire les actualités en ${l.name}`, it: `Leggi le notizie in ${l.name}`, es: `Leer las noticias en ${l.name}`, el: `Ανάγνωση ειδήσεων στα ${l.name}` })}">
             <span class="text-sm leading-none shrink-0">${l.flag}</span>
             <span class="text-[11px] truncate">${l.name}</span>
           </button>
@@ -3296,9 +3296,10 @@
       const langObj = NEWS_LANGUAGES.find(l => l.id === currentNewsLang);
       const outlets = LOCAL_MEDIA_OUTLETS[currentRegion] || LOCAL_MEDIA_OUTLETS.de || [];
       const mediaObj = outlets.find(o => o.id === currentMedia);
-      const mediaLabel = (mediaObj && currentMedia !== 'all') ? mediaObj.name : 'Alle Medien';
+      const _rnT = (typeof tr === 'function' ? tr : (o) => o.en);
+      const mediaLabel = (mediaObj && currentMedia !== 'all') ? mediaObj.name : _rnT({ de: 'Alle Medien', en: 'All media', fr: 'Tous les médias', it: 'Tutti i media', es: 'Todos los medios', el: 'Όλα τα μέσα' });
       if (!isNewsTickerEnabled) {
-        subtext.textContent = 'Nachrichten sind aktuell ausgeschaltet';
+        subtext.textContent = _rnT({ de: 'Nachrichten sind aktuell ausgeschaltet', en: 'News are currently turned off', fr: 'Les actualités sont désactivées', it: 'Le notizie sono attualmente disattivate', es: 'Las noticias están desactivadas', el: 'Οι ειδήσεις είναι προς το παρόν απενεργοποιημένες' });
       } else {
         subtext.textContent = `${regObj ? regObj.name : 'DE'} · ${langObj ? langObj.name : 'Deutsch'} · ${mediaLabel}`;
       }
@@ -4616,7 +4617,7 @@
         }
 
         return `
-          <div onclick="RadioNewsEngine.playRadioStation('${s.id}')" class="p-1.5 px-2 rounded-xl border transition cursor-pointer flex items-center justify-between gap-1.5 group select-none ${cardClasses}" title="${s.desc ? (s.name + ' – ' + s.desc) : s.name}">
+          <div onclick="RadioNewsEngine.playRadioStation('${s.id}')" class="p-1.5 px-2 rounded-xl border transition cursor-pointer flex items-center justify-between gap-1.5 group select-none ${cardClasses}" title="${s.desc ? (s.name + ' – ' + (typeof window !== 'undefined' && window.AutoI18n && typeof currentLang !== 'undefined' ? (t) => window.AutoI18n.lookup(t, currentLang) || t : (t) => t)(s.desc)) : s.name}">
             <div class="flex items-center gap-1.5 min-w-0 flex-1">
               <div class="w-6 h-6 rounded-lg flex items-center justify-center text-xs shrink-0 border ${logoClasses}">
                 <span>${s.logo || '📻'}</span>
@@ -4633,7 +4634,7 @@
                 </div>
               </div>
             </div>
-            <button type="button" class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition active:scale-95 ${btnClasses}" title="${isLive ? 'Sender stoppen' : 'Sender abspielen & für Timer wählen'}">
+            <button type="button" class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition active:scale-95 ${btnClasses}" title="${(typeof tr === 'function' ? tr : (o) => o.en)(isLive ? { de: 'Sender stoppen', en: 'Stop station', fr: 'Arrêter la station', it: 'Ferma la stazione', es: 'Detener la emisora', el: 'Διακοπή σταθμού' } : { de: 'Sender abspielen & für Timer wählen', en: 'Play station & choose it for the timer', fr: 'Lire la station et la choisir pour le minuteur', it: 'Riproduci la stazione e sceglila per il timer', es: 'Reproducir la emisora y elegirla para el temporizador', el: 'Αναπαραγωγή σταθμού και επιλογή για το χρονόμετρο' })}">
               <i data-lucide="${isLive ? 'square' : 'play'}" class="w-3 h-3 ${isLive ? 'fill-white' : ''}"></i>
             </button>
           </div>

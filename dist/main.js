@@ -71,6 +71,7 @@ import './app-dice.js';
 import './app-command-palette.js';
 import './app-voice-control.js';
 import './app-guided-assistant.js';
+import './app-auto-i18n.js';
 import './app-routine-presets.js';
 import './app-feature-bridge.js';
 import './app-multitasking-hub.js';

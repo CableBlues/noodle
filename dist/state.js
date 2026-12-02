@@ -1515,7 +1515,7 @@ function t(key) {
   const lang = (typeof window !== 'undefined' && window.currentLang) 
     ? window.currentLang 
     : (typeof globalThis !== 'undefined' && globalThis.currentLang ? globalThis.currentLang : (typeof currentLang !== 'undefined' ? currentLang : 'de'));
-  return trans[lang]?.[key] || trans['de']?.[key] || trans['en']?.[key] || (typeof TRANSLATIONS !== 'undefined' ? (TRANSLATIONS[lang]?.[key] || TRANSLATIONS['de']?.[key] || TRANSLATIONS['en']?.[key]) : null) || key;
+  return trans[lang]?.[key] || trans['en']?.[key] || trans['de']?.[key] || (typeof TRANSLATIONS !== 'undefined' ? (TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key] || TRANSLATIONS['de']?.[key]) : null) || key;
 }
 
 // Kleiner Helfer für lokale, funktionsnahe Textbausteine (Toasts, Inline-Labels),
@@ -1526,7 +1526,8 @@ function tr(map) {
   const lang = (typeof window !== 'undefined' && window.currentLang) 
     ? window.currentLang 
     : (typeof globalThis !== 'undefined' && globalThis.currentLang ? globalThis.currentLang : (typeof currentLang !== 'undefined' ? currentLang : 'de'));
-  return map[lang] || map.de || map.en || Object.values(map)[0] || '';
+  // Fehlt eine Sprache, ist Englisch der bessere Ersatz als Deutsch (außer die Oberfläche ist selbst Deutsch).
+  return map[lang] || map.en || map.de || Object.values(map)[0] || '';
 }
 
 function getGermanStandardKey(taskName) {

@@ -202,6 +202,7 @@ try {
     'app-command-palette.js',
     'app-voice-control.js',
     'app-guided-assistant.js',
+    'app-auto-i18n.js',
     'app-routine-presets.js',
     'app-feature-bridge.js',
     'app-multitasking-hub.js',

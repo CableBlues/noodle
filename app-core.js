@@ -1083,6 +1083,8 @@ function translateUI() {
     const translated = TRANSLATIONS[currentLang]?.[key] || TRANSLATIONS['en']?.[key] || TRANSLATIONS['de']?.[key];
     if (translated) el.setAttribute('title', translated);
   });
+  // Sicherheitsnetz: deutsche Resttexte aus dem Code in der gewählten Sprache anzeigen
+  if (typeof window !== 'undefined' && window.AutoI18n) { try { window.AutoI18n.apply(document.body); } catch (e) {} }
 }
 
 function translateTaskString(taskName, targetLang) {
