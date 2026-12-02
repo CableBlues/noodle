@@ -23,7 +23,7 @@ var cleanStepText = (typeof cleanStepText === 'function')
 // Intelligentere Standardschritte für Aufgaben ohne eigene Schrittliste (Arbeit, Lernen, Nachrichten ...).
 var SMART_STEP_TEMPLATES = {
  "tidy": {
-  "rx": "aufräum|tidy|rangement|ranger|riordin|recoger|ordenar|τακτοποίηση|ordnen",
+  "rx": "aufräum|tidy|rangement|ranger|riordin|recoger|ordenar|τακτοποίηση|ordnen|καθάρισ|καθαρισμ|σκούπ|σφουγγάρ|σιδέρωμα|πλύσιμο|πλυντήριο|μάζεμα|συγύρισ|νοικοκυρ|pulire|pulizi|lavare|stirare|limpiar|lavar|planchar|nettoyer|laver|repasser|putzen|waschen|bügeln|staubsaug|clean|laundry|vacuum|iron",
   "de": [
    "1. Timer auf 5 Minuten stellen",
    "2. Nur den Bereich vornehmen, der dir am meisten ins Auge fällt",
@@ -296,7 +296,7 @@ var SMART_STEP_TEMPLATES = {
   ]
  },
  "learn": {
-  "rx": "lern|studi|vokabel|lesen|übung|learn|study|read|exercise|vocab|apprend|étudi|lire|révis|impar|studia|legg|esercit|aprend|estudi|leer|μελέτ|μάθη|διάβασ|ασκήσ|prüfung|exam|examen|esame|εξέταση",
+  "rx": "lern|studi|vokabel|lesen|übung|learn|study|read|exercise|vocab|apprend|étudi|lire|révis|impar|studia|legg|esercit|aprend|estudi|leer|μελέτ|μάθη|διάβασ|ασκήσ|prüfung|exam|examen|esame|εξέταση|μάθημα|μαθαίν|κιθάρα|εξάσκηση|διάβασμα|εξετάσεις|μελέτη|γλώσσα|lezione|imparare|esercit|esame|lección|aprender|practicar|examen|leçon|apprendre|exercice|examen|lernen|üben|unterricht|prüfung|lesson|practice|exam",
   "de": [
    "1. Nur das Material für dieses Thema bereitlegen",
    "2. Timer auf 15 Minuten stellen und nur das eine Thema lesen oder üben",
@@ -333,11 +333,442 @@ var SMART_STEP_TEMPLATES = {
    "3. Γράψε σε δύο προτάσεις τι σου έμεινε",
    "4. Κάνε ένα μικρό διάλειμμα και τσέκαρέ το 🎉"
   ]
+ },
+ "appointment": {
+   "rx": "termin|arzt|ärztin|zahnarzt|doktor|appointment|doctor|dentist|booking|rendez|médecin|dentiste|appuntamento|medico|dentista|cita|médico|ραντεβ|γιατρ|οδοντ|εξέταση ιατρ",
+   "de": [
+     "1. Klären: Wofür genau brauchst du den Termin? (ein Satz)",
+     "2. Versichertenkarte, Unterlagen und Wunschzeiten bereitlegen",
+     "3. Anrufen oder online buchen und den Termin direkt in den Kalender eintragen",
+     "4. Zettel oder Fragen für den Termin notieren und abhaken 🎉"
+   ],
+   "en": [
+     "1. Clarify in one sentence what exactly you need the appointment for",
+     "2. Put your insurance card, documents and preferred times ready",
+     "3. Call or book online and enter the appointment in your calendar right away",
+     "4. Note down questions for the appointment and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Précise en une phrase pourquoi tu as besoin de ce rendez-vous",
+     "2. Prépare ta carte vitale, tes documents et tes créneaux souhaités",
+     "3. Appelle ou réserve en ligne et note tout de suite le rendez-vous dans ton agenda",
+     "4. Note tes questions pour le rendez-vous et coche 🎉"
+   ],
+   "it": [
+     "1. Chiarisci in una frase per cosa ti serve l'appuntamento",
+     "2. Tieni pronti tessera sanitaria, documenti e orari che preferisci",
+     "3. Chiama o prenota online e segna subito l'appuntamento in calendario",
+     "4. Annota le domande per l'appuntamento e spunta 🎉"
+   ],
+   "es": [
+     "1. Aclara en una frase para qué necesitas la cita",
+     "2. Ten a mano la tarjeta sanitaria, los documentos y tus horarios preferidos",
+     "3. Llama o reserva en línea y apunta la cita enseguida en el calendario",
+     "4. Anota las preguntas para la cita y márcala como hecha 🎉"
+   ],
+   "el": [
+     "1. Ξεκαθάρισε σε μία πρόταση για ποιο λόγο χρειάζεσαι το ραντεβού",
+     "2. Έχε έτοιμα την κάρτα υγείας (ΑΜΚΑ), τα έγγραφα και τις ώρες που σε βολεύουν",
+     "3. Κάλεσε ή κλείσε online και γράψε αμέσως το ραντεβού στο ημερολόγιό σου",
+     "4. Σημείωσε τις ερωτήσεις που θες να κάνεις και τσέκαρέ το 🎉"
+   ]
+ },
+ "buy": {
+   "rx": "kaufen|einkauf|besorg|bestell|geschenk|\\bbuy\\b|purchase|\\border\\b|gift|\\bshop\\b|acheter|commande|cadeau|courses|comprare|acquist|ordin|regalo|comprar|pedir|regalo|compra|αγορ|παραγγελ|δώρο|ψώνια|προμήθει",
+   "de": [
+     "1. Aufschreiben, was genau du brauchst (und was es höchstens kosten darf)",
+     "2. Zwei bis drei Möglichkeiten vergleichen: Preis, Bewertung, Lieferzeit",
+     "3. Entscheiden, kaufen oder bestellen und die Bestätigung aufheben",
+     "4. Termin für Lieferung oder Abholung notieren und abhaken 🎉"
+   ],
+   "en": [
+     "1. Write down exactly what you need and your maximum budget",
+     "2. Compare two or three options: price, reviews, delivery time",
+     "3. Decide, buy or order, and keep the confirmation",
+     "4. Note the delivery or pickup date and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Note précisément ce dont tu as besoin et ton budget maximum",
+     "2. Compare deux ou trois options : prix, avis, délai de livraison",
+     "3. Décide, achète ou commande et garde la confirmation",
+     "4. Note la date de livraison ou de retrait et coche 🎉"
+   ],
+   "it": [
+     "1. Scrivi cosa ti serve esattamente e il budget massimo",
+     "2. Confronta due o tre opzioni: prezzo, recensioni, tempi di consegna",
+     "3. Decidi, compra o ordina e conserva la conferma",
+     "4. Segna la data di consegna o ritiro e spunta 🎉"
+   ],
+   "es": [
+     "1. Anota qué necesitas exactamente y tu presupuesto máximo",
+     "2. Compara dos o tres opciones: precio, opiniones y plazo de entrega",
+     "3. Decide, compra o pide y guarda la confirmación",
+     "4. Apunta la fecha de entrega o recogida y márcalo como hecho 🎉"
+   ],
+   "el": [
+     "1. Γράψε τι ακριβώς χρειάζεσαι και πόσα το πολύ θες να ξοδέψεις",
+     "2. Σύγκρινε δύο ή τρεις επιλογές: τιμή, κριτικές, χρόνο παράδοσης",
+     "3. Αποφάσισε, αγόρασε ή παράγγειλε και κράτα την επιβεβαίωση",
+     "4. Σημείωσε την ημερομηνία παράδοσης ή παραλαβής και τσέκαρέ το 🎉"
+   ]
+ },
+ "paperwork": {
+   "rx": "dichiarazion|redditi|imposte|declaración|déclaration|steuer|antrag|formular|versicherung|behörde|amt|kündig|vertrag|bescheid|anmeld|\\btax\\b|\\bform\\b|application|insurance|contract|cancel|impôt|formulaire|assurance|contrat|résili|demande|tasse|modulo|assicurazione|contratto|disdett|domanda|impuesto|formulario|seguro|contrato|cancelar|solicitud|φορολογ|δήλωση|αίτηση|έντυπο|ασφάλι|σύμβαση|διαγραφή|δημόσιο|εφορία",
+   "de": [
+     "1. Alle nötigen Unterlagen und Zugangsdaten an einen Platz legen",
+     "2. Erst nur lesen: Was wird verlangt, und bis wann? Frist notieren",
+     "3. Ausfüllen oder schreiben, Fehlendes auf einem Zettel sammeln",
+     "4. Abschicken oder abgeben, Beleg speichern und abhaken 🎉"
+   ],
+   "en": [
+     "1. Gather all required documents and logins in one place",
+     "2. Read first only: what is required and by when? Note the deadline",
+     "3. Fill it in or write it, collect anything missing on a note",
+     "4. Send or hand it in, save the receipt and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Rassemble tous les documents et identifiants nécessaires au même endroit",
+     "2. Lis d'abord seulement : qu'est-ce qui est demandé et pour quand ? Note la date limite",
+     "3. Remplis ou rédige, note ce qui manque sur un papier",
+     "4. Envoie ou dépose, garde le justificatif et coche 🎉"
+   ],
+   "it": [
+     "1. Metti insieme in un posto tutti i documenti e le credenziali necessari",
+     "2. Prima leggi soltanto: cosa viene richiesto e entro quando? Segna la scadenza",
+     "3. Compila o scrivi, annota ciò che manca su un foglio",
+     "4. Invia o consegna, salva la ricevuta e spunta 🎉"
+   ],
+   "es": [
+     "1. Reúne en un sitio todos los documentos y accesos necesarios",
+     "2. Primero solo lee: ¿qué piden y para cuándo? Apunta el plazo",
+     "3. Rellénalo o redáctalo y anota en un papel lo que falte",
+     "4. Envíalo o entrégalo, guarda el justificante y márcalo como hecho 🎉"
+   ],
+   "el": [
+     "1. Μάζεψε σε ένα μέρος όλα τα απαραίτητα έγγραφα και τους κωδικούς πρόσβασης",
+     "2. Πρώτα μόνο διάβασε: τι ζητείται και μέχρι πότε; Σημείωσε την προθεσμία",
+     "3. Συμπλήρωσέ το ή γράψ' το και κράτα σε ένα χαρτάκι ό,τι λείπει",
+     "4. Υπέβαλέ το ή παράδωσέ το, αποθήκευσε την απόδειξη και τσέκαρέ το 🎉"
+   ]
+ },
+ "money": {
+   "rx": "überweis|bezahl|rechnung|konto|bank|miete|geld|\\bpay\\b|\\bbill\\b|invoice|\\baccount\\b|transfer|\\brent\\b|payer|facture|virement|loyer|argent|pagare|fattura|bonifico|affitto|conto|pagar|factura|transferencia|alquiler|dinero|πλήρωμ|πληρώσ|λογαριασμός|τράπεζα|μεταφορά χρημάτων|ενοίκι|τιμολόγιο",
+   "de": [
+     "1. Rechnung oder Zahlungsaufforderung öffnen: Betrag, Empfänger, Frist prüfen",
+     "2. Zugang zum Online-Banking öffnen",
+     "3. Überweisung eintragen und vor dem Absenden die IBAN einmal kontrollieren",
+     "4. Beleg speichern, Rechnung als bezahlt markieren und abhaken 🎉"
+   ],
+   "en": [
+     "1. Open the bill or payment request: check amount, recipient and due date",
+     "2. Open your online banking",
+     "3. Enter the transfer and double-check the IBAN before sending",
+     "4. Save the receipt, mark the bill as paid and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Ouvre la facture ou la demande de paiement : vérifie montant, destinataire, échéance",
+     "2. Ouvre ta banque en ligne",
+     "3. Saisis le virement et revérifie l'IBAN avant d'envoyer",
+     "4. Enregistre le justificatif, marque la facture comme payée et coche 🎉"
+   ],
+   "it": [
+     "1. Apri la fattura o la richiesta di pagamento: controlla importo, destinatario e scadenza",
+     "2. Apri il tuo home banking",
+     "3. Inserisci il bonifico e ricontrolla l'IBAN prima di inviare",
+     "4. Salva la ricevuta, segna la fattura come pagata e spunta 🎉"
+   ],
+   "es": [
+     "1. Abre la factura o la solicitud de pago: revisa importe, destinatario y fecha límite",
+     "2. Abre tu banca en línea",
+     "3. Introduce la transferencia y comprueba el IBAN otra vez antes de enviar",
+     "4. Guarda el justificante, marca la factura como pagada y tíchala 🎉"
+   ],
+   "el": [
+     "1. Άνοιξε τον λογαριασμό ή το αίτημα πληρωμής: έλεγξε ποσό, δικαιούχο και προθεσμία",
+     "2. Άνοιξε το e-banking",
+     "3. Συμπλήρωσε τη μεταφορά και έλεγξε άλλη μία φορά τον IBAN πριν την αποστολή",
+     "4. Αποθήκευσε την απόδειξη, σημείωσε τον λογαριασμό ως πληρωμένο και τσέκαρέ το 🎉"
+   ]
+ },
+ "cook": {
+   "rx": "koch|backen|essen vorbereit|mittagessen|abendessen|frühstück|rezept|cook|bake|meal|lunch|dinner|breakfast|recipe|cuisin|cuire|repas|déjeuner|dîner|recette|cucin|prepar.*cena|pranzo|colazione|ricetta|cocin|comida|cena|desayuno|receta|μαγείρ|φαγητό|γεύμα|μεσημεριανό|βραδινό|πρωινό|συνταγή|ψήσιμο",
+   "de": [
+     "1. Entscheiden, was es gibt, und kurz prüfen, was im Haus ist",
+     "2. Zutaten und Geschirr bereitlegen, alles Nötige abwiegen oder schneiden",
+     "3. Kochen oder backen und dabei einen Timer stellen",
+     "4. Anrichten, essen und die Küche kurz aufräumen 🎉"
+   ],
+   "en": [
+     "1. Decide what to cook and quickly check what you already have",
+     "2. Put out the ingredients and cookware, measure or chop what you need",
+     "3. Cook or bake and set a timer while you do",
+     "4. Serve, eat and tidy the kitchen briefly 🎉"
+   ],
+   "fr": [
+     "1. Décide ce que tu cuisines et vérifie vite ce que tu as déjà",
+     "2. Prépare les ingrédients et la vaisselle, pèse ou coupe ce qu'il faut",
+     "3. Cuisine ou fais cuire en réglant un minuteur",
+     "4. Sers, mange et range rapidement la cuisine 🎉"
+   ],
+   "it": [
+     "1. Decidi cosa cucinare e controlla in fretta cosa hai già in casa",
+     "2. Prepara ingredienti e utensili, pesa o taglia ciò che serve",
+     "3. Cuoci o inforna e imposta un timer",
+     "4. Impiatta, mangia e riordina un attimo la cucina 🎉"
+   ],
+   "es": [
+     "1. Decide qué vas a cocinar y mira rápido lo que ya tienes en casa",
+     "2. Prepara los ingredientes y los utensilios, pesa o corta lo necesario",
+     "3. Cocina u hornea y pon un temporizador",
+     "4. Sirve, come y recoge un poco la cocina 🎉"
+   ],
+   "el": [
+     "1. Αποφάσισε τι θα μαγειρέψεις και τσέκαρε γρήγορα τι έχεις ήδη στο σπίτι",
+     "2. Ετοίμασε τα υλικά και τα σκεύη, ζύγισε ή κόψε ό,τι χρειάζεται",
+     "3. Μαγείρεψε ή ψήσε και βάλε χρονόμετρο",
+     "4. Σέρβιρε, φάε και μάζεψε λίγο την κουζίνα 🎉"
+   ]
+ },
+ "travel": {
+   "rx": "reise|urlaub|koffer|packen|flug|zug|ticket|hotel|trip|travel|vacation|pack|flight|train|booking|voyage|vacances|valise|vol|billet|viaggio|vacanza|valigia|volo|viaje|vacaciones|maleta|vuelo|billete|ταξίδι|διακοπές|βαλίτσα|πτήση|εισιτήριο|ξενοδοχείο",
+   "de": [
+     "1. Datum, Ziel und Budget in einem Satz festhalten",
+     "2. Die wichtigsten Dinge buchen: Fahrt oder Flug, Unterkunft",
+     "3. Eine Packliste schreiben: Dokumente, Medikamente, Kleidung, Ladegeräte",
+     "4. Buchungen und Tickets an einem Ort speichern und abhaken 🎉"
+   ],
+   "en": [
+     "1. Note the date, destination and budget in one sentence",
+     "2. Book the key things: transport and accommodation",
+     "3. Write a packing list: documents, medication, clothes, chargers",
+     "4. Save bookings and tickets in one place and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Note la date, la destination et le budget en une phrase",
+     "2. Réserve l'essentiel : transport et hébergement",
+     "3. Écris une liste de bagages : documents, médicaments, vêtements, chargeurs",
+     "4. Garde réservations et billets au même endroit et coche 🎉"
+   ],
+   "it": [
+     "1. Scrivi data, destinazione e budget in una frase",
+     "2. Prenota l'essenziale: viaggio e alloggio",
+     "3. Scrivi una lista dei bagagli: documenti, medicine, vestiti, caricabatterie",
+     "4. Salva prenotazioni e biglietti in un unico posto e spunta 🎉"
+   ],
+   "es": [
+     "1. Anota fecha, destino y presupuesto en una frase",
+     "2. Reserva lo esencial: transporte y alojamiento",
+     "3. Haz una lista del equipaje: documentos, medicamentos, ropa, cargadores",
+     "4. Guarda reservas y billetes en un solo sitio y márcalo como hecho 🎉"
+   ],
+   "el": [
+     "1. Γράψε ημερομηνία, προορισμό και budget σε μία πρόταση",
+     "2. Κλείσε τα βασικά: μετακίνηση και διαμονή",
+     "3. Φτιάξε λίστα για τη βαλίτσα: έγγραφα, φάρμακα, ρούχα, φορτιστές",
+     "4. Αποθήκευσε κρατήσεις και εισιτήρια σε ένα μέρος και τσέκαρέ το 🎉"
+   ]
+ },
+ "repair": {
+   "rx": "reparier|kaputt|defekt|fahrrad|\\bauto\\b|tüv|reifen|glühbirne|wasserhahn|repair|\\bfix\\b|broken|\\bbike\\b|bicycle|\\bcar\\b|tire|bulb|\\btap\\b|réparer|cassé|vélo|voiture|pneu|ampoule|robinet|riparare|rotto|bici|\\bauto\\b|gomma|lampadina|rubinetto|reparar|roto|bici|coche|neumático|bombilla|grifo|επισκευ|χαλασμένο|ποδήλατο|αυτοκίνητο|λάστιχο|λάμπα|βρύση|φτιάξ",
+   "de": [
+     "1. Genau hinschauen: Was ist kaputt, und seit wann? Ein Foto machen",
+     "2. Prüfen, ob du es selbst machen kannst, sonst Hilfe oder Werkstatt suchen",
+     "3. Werkzeug und Ersatzteil bereitlegen und es in Ruhe angehen",
+     "4. Testen, aufräumen und abhaken 🎉"
+   ],
+   "en": [
+     "1. Look closely: what is broken and since when? Take a photo",
+     "2. Check whether you can do it yourself, otherwise find help or a repair shop",
+     "3. Put the tools and spare part ready and take it calmly",
+     "4. Test it, tidy up and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Regarde bien : qu'est-ce qui est cassé et depuis quand ? Prends une photo",
+     "2. Vois si tu peux le faire toi-même, sinon cherche de l'aide ou un garage",
+     "3. Prépare l'outil et la pièce de rechange et vas-y tranquillement",
+     "4. Teste, range et coche 🎉"
+   ],
+   "it": [
+     "1. Osserva bene: cosa è rotto e da quando? Fai una foto",
+     "2. Valuta se puoi farlo da solo, altrimenti cerca aiuto o un'officina",
+     "3. Prepara attrezzi e ricambio e procedi con calma",
+     "4. Prova, riordina e spunta 🎉"
+   ],
+   "es": [
+     "1. Mira bien: ¿qué está roto y desde cuándo? Haz una foto",
+     "2. Comprueba si puedes arreglarlo tú; si no, busca ayuda o un taller",
+     "3. Prepara la herramienta y el repuesto y hazlo con calma",
+     "4. Pruébalo, recoge y márcalo como hecho 🎉"
+   ],
+   "el": [
+     "1. Κοίτα καλά: τι έχει χαλάσει και από πότε; Τράβηξε μια φωτογραφία",
+     "2. Δες αν μπορείς να το φτιάξεις μόνος σου, αλλιώς βρες βοήθεια ή συνεργείο",
+     "3. Ετοίμασε το εργαλείο και το ανταλλακτικό και πιάσε το με την ησυχία σου",
+     "4. Δοκίμασε το, μάζεψε και τσέκαρέ το 🎉"
+   ]
+ },
+ "health": {
+   "rx": "medikament|tablette|vitamin|sport|training|workout|spazier|joggen|dehn|schlaf|meditier|medication|medicine|\\bpill\\b|exercise|\\bwalk\\b|\\brun\\b|stretch|sleep|meditat|médicament|comprimé|entraînement|marche|course|étirement|sommeil|méditer|farmaco|pillola|allenamento|passeggiata|corsa|stretching|sonno|meditare|medicamento|pastilla|entrenamiento|paseo|correr|estiramiento|sueño|meditar|φάρμακο|χάπι|βιταμίν|γυμναστική|προπόνηση|περίπατος|τρέξιμο|διατάσεις|ύπνος|διαλογισμός",
+   "de": [
+     "1. Ort und Zeit festlegen und alles Nötige griffbereit hinlegen",
+     "2. Nur die ersten zwei Minuten machen, mehr musst du nicht",
+     "3. Danach nach Gefühl weitermachen, es muss nicht perfekt sein",
+     "4. Kurz notieren, wie es dir geht, und abhaken 🎉"
+   ],
+   "en": [
+     "1. Decide where and when, and put everything you need within reach",
+     "2. Do just the first two minutes, you don't have to do more",
+     "3. Then continue as it feels right, it doesn't have to be perfect",
+     "4. Briefly note how you feel and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Décide où et quand, et mets tout ce qu'il te faut à portée de main",
+     "2. Fais seulement les deux premières minutes, tu n'es pas obligé d'en faire plus",
+     "3. Continue ensuite selon ton ressenti, ça n'a pas à être parfait",
+     "4. Note brièvement comment tu te sens et coche 🎉"
+   ],
+   "it": [
+     "1. Decidi dove e quando e metti a portata di mano tutto ciò che ti serve",
+     "2. Fai solo i primi due minuti, non devi fare di più",
+     "3. Poi continua come ti senti, non deve essere perfetto",
+     "4. Annota brevemente come stai e spunta 🎉"
+   ],
+   "es": [
+     "1. Decide dónde y cuándo y deja a mano todo lo que necesites",
+     "2. Haz solo los dos primeros minutos, no tienes que hacer más",
+     "3. Después sigue según cómo te sientas, no tiene que ser perfecto",
+     "4. Anota brevemente cómo te sientes y márcalo como hecho 🎉"
+   ],
+   "el": [
+     "1. Αποφάσισε πού και πότε και βάλε κοντά σου ό,τι χρειάζεσαι",
+     "2. Κάνε μόνο τα πρώτα δύο λεπτά, δεν χρειάζεται περισσότερο",
+     "3. Μετά συνέχισε όπως νιώθεις, δεν χρειάζεται να είναι τέλειο",
+     "4. Σημείωσε σύντομα πώς νιώθεις και τσέκαρέ το 🎉"
+   ]
+ },
+ "care": {
+   "rx": "pflanzen|blumen|gießen|haustier|hund|katze|füttern|gassi|plant|flower|\\bwater\\b|\\bpet\\b|\\bdog\\b|\\bcat\\b|feed|walk the|plante|fleur|arroser|animal|chien|chat|nourrir|promener|pianta|fiori|annaffiare|animale|cane|gatto|nutrire|planta|flor|regar|mascota|perro|gato|alimentar|φυτά|λουλούδια|πότισμα|κατοικίδιο|σκύλος|γάτα|ταΐσ|βόλτα με",
+   "de": [
+     "1. Alles Nötige griffbereit holen (Wasser, Futter, Leine oder Gießkanne)",
+     "2. Zuerst das Wichtigste erledigen, den Rest danach",
+     "3. Kurz nachschauen: Sieht alles gut aus? Etwas Auffälliges notieren",
+     "4. Utensilien wegräumen und abhaken 🎉"
+   ],
+   "en": [
+     "1. Get everything you need within reach (water, food, leash or watering can)",
+     "2. Do the most important thing first, the rest afterwards",
+     "3. Take a quick look: does everything look good? Note anything unusual",
+     "4. Put the supplies away and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Prends à portée de main tout ce qu'il te faut (eau, nourriture, laisse ou arrosoir)",
+     "2. Fais d'abord le plus important, le reste ensuite",
+     "3. Jette un œil : tout a l'air en forme ? Note ce qui sort de l'ordinaire",
+     "4. Range le matériel et coche 🎉"
+   ],
+   "it": [
+     "1. Prendi tutto ciò che serve (acqua, cibo, guinzaglio o annaffiatoio)",
+     "2. Fai prima la cosa più importante, il resto dopo",
+     "3. Dai un'occhiata: tutto a posto? Annota ciò che sembra strano",
+     "4. Rimetti a posto il materiale e spunta 🎉"
+   ],
+   "es": [
+     "1. Coge todo lo que necesites (agua, comida, correa o regadera)",
+     "2. Haz primero lo más importante y el resto después",
+     "3. Echa un vistazo: ¿todo está bien? Anota lo que te llame la atención",
+     "4. Guarda el material y márcalo como hecho 🎉"
+   ],
+   "el": [
+     "1. Πάρε κοντά σου ό,τι χρειάζεσαι (νερό, τροφή, λουρί ή ποτιστήρι)",
+     "2. Κάνε πρώτα το πιο σημαντικό, τα υπόλοιπα μετά",
+     "3. Ρίξε μια ματιά: όλα καλά; Σημείωσε ό,τι σου φανεί περίεργο",
+     "4. Μάζεψε τα πράγματα και τσέκαρέ το 🎉"
+   ]
+ },
+ "message": {
+   "rx": "nachricht|schreiben an|glückwunsch|karte|gratulier|danke sagen|entschuldig|einladung|message|congratulat|card|thank|apolog|invitation|text him|text her|message|félicit|carte|merci|excus|invitation|messaggio|auguri|biglietto|ringrazi|scus|invito|mensaje|felicit|tarjeta|agradec|disculp|invitación|μήνυμα|ευχές|κάρτα|ευχαριστ|συγγνώμη|πρόσκληση",
+   "de": [
+     "1. Überlegen: Was ist die eine Sache, die ankommen soll?",
+     "2. Den ersten Satz schreiben, ohne ihn zu perfektionieren",
+     "3. Ein- bis dreimal kurz lesen, dann abschicken oder abgeben",
+     "4. Falls Antwort nötig: Erinnerung für später setzen und abhaken 🎉"
+   ],
+   "en": [
+     "1. Think: what is the one thing that should get across?",
+     "2. Write the first sentence without perfecting it",
+     "3. Read it through once or twice, then send or hand it over",
+     "4. If a reply is needed: set a reminder for later and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Réfléchis : quelle est l'unique chose qui doit passer ?",
+     "2. Écris la première phrase sans chercher la perfection",
+     "3. Relis-la une ou deux fois, puis envoie ou remets-la",
+     "4. Si une réponse est attendue : mets un rappel pour plus tard et coche 🎉"
+   ],
+   "it": [
+     "1. Pensa: qual è l'unica cosa che deve arrivare?",
+     "2. Scrivi la prima frase senza volerla perfetta",
+     "3. Rileggi una o due volte, poi invia o consegna",
+     "4. Se serve una risposta: imposta un promemoria e spunta 🎉"
+   ],
+   "es": [
+     "1. Piensa: ¿cuál es lo único que debe llegar?",
+     "2. Escribe la primera frase sin buscar la perfección",
+     "3. Léela una o dos veces y luego envíala o entrégala",
+     "4. Si necesitas respuesta: pon un recordatorio para después y márcalo como hecho 🎉"
+   ],
+   "el": [
+     "1. Σκέψου: ποιο είναι το ένα πράγμα που θέλεις να περάσει;",
+     "2. Γράψε την πρώτη πρόταση χωρίς να την τελειοποιήσεις",
+     "3. Διάβασέ το μία ή δύο φορές και μετά στείλ' το ή δώσ' το",
+     "4. Αν χρειάζεται απάντηση: βάλε υπενθύμιση για αργότερα και τσέκαρέ το 🎉"
+   ]
+ },
+ "plan": {
+   "rx": "planen|plan erstellen|organisier|liste erstellen|überlegen|entscheiden|vorbereiten|plan|organize|make a list|decide|prepare|planifier|organiser|liste|décider|préparer|pianificare|organizzare|lista|decidere|preparare|planificar|organizar|lista|decidir|preparar|σχεδιασμ|οργάνωσ|λίστα|αποφάσ|προετοιμασία|ετοιμάζ",
+   "de": [
+     "1. Das Ziel in einem Satz aufschreiben",
+     "2. Alles, was dazu gehört, in 5 Minuten als Stichworte sammeln",
+     "3. Die drei wichtigsten Punkte markieren und in eine Reihenfolge bringen",
+     "4. Den ersten Punkt in den Kalender oder auf die Liste setzen und abhaken 🎉"
+   ],
+   "en": [
+     "1. Write the goal down in one sentence",
+     "2. Collect everything that belongs to it as keywords within 5 minutes",
+     "3. Mark the three most important points and put them in order",
+     "4. Put the first point in your calendar or list and tick it off 🎉"
+   ],
+   "fr": [
+     "1. Écris l'objectif en une phrase",
+     "2. Rassemble en 5 minutes tout ce qui s'y rapporte sous forme de mots-clés",
+     "3. Marque les trois points les plus importants et mets-les dans l'ordre",
+     "4. Place le premier point dans ton agenda ou ta liste et coche 🎉"
+   ],
+   "it": [
+     "1. Scrivi l'obiettivo in una frase",
+     "2. Raccogli in 5 minuti, come parole chiave, tutto ciò che c'entra",
+     "3. Segna i tre punti più importanti e mettili in ordine",
+     "4. Inserisci il primo punto in calendario o in lista e spunta 🎉"
+   ],
+   "es": [
+     "1. Escribe el objetivo en una frase",
+     "2. Reúne en 5 minutos, como palabras clave, todo lo que tiene que ver",
+     "3. Marca los tres puntos más importantes y ponlos en orden",
+     "4. Pon el primer punto en el calendario o en la lista y márcalo como hecho 🎉"
+   ],
+   "el": [
+     "1. Γράψε τον στόχο σε μία πρόταση",
+     "2. Μάζεψε σε 5 λεπτά, ως λέξεις-κλειδιά, ό,τι σχετίζεται",
+     "3. Σημείωσε τα τρία πιο σημαντικά σημεία και βάλ' τα σε σειρά",
+     "4. Βάλε το πρώτο σημείο στο ημερολόγιο ή στη λίστα και τσέκαρέ το 🎉"
+   ]
  }
 };
 function classifySmartSteps(taskName, lang) {
   const name = String(taskName || '').toLowerCase();
-  for (const key of Object.keys(SMART_STEP_TEMPLATES)) {
+  const first = ['mail', 'call', 'appointment', 'money', 'paperwork', 'buy', 'travel', 'repair', 'care', 'cook', 'health', 'message'];
+  const keys = first.filter(k => SMART_STEP_TEMPLATES[k]).concat(Object.keys(SMART_STEP_TEMPLATES).filter(k => first.indexOf(k) < 0 && k !== 'plan'), SMART_STEP_TEMPLATES.plan ? ['plan'] : []);
+  for (const key of keys) {
     const tpl = SMART_STEP_TEMPLATES[key];
     if (new RegExp(tpl.rx, 'i').test(name)) return tpl[lang] || tpl.en;
   }
