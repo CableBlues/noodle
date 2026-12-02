@@ -1,6 +1,6 @@
 # Noodle Studio
 
-**Noodle Studio** ist eine lokal-erste (Local-First), datenschutzfreundliche Progressive Web App (PWA) für Tagesplanung, Fokus-Steuerung und Selbstorganisation. Die Anwendung kombiniert ein adaptives Kanban-Board (Privat, Arbeit, Studium, Team-Space) mit einer prozeduralen WebAudio-Klangsynthese, einem ausfallsicheren Live-Radio- und Nachrichten-System sowie spezialisierten Werkzeugen zur Unterstützung exekutiver Funktionen.
+**Noodle Studio** ist ein Multiassistent und Alltagsbegleiter, der dich reibungslos und erfolgreich Schritt für Schritt durch den Tag und durch jede Aufgabe führt (*Noodle Studio is a multi-assistant and everyday companion that guides you smoothly and successfully, step by step, through your day and through every task.*). Technisch ist es eine lokal-erste (Local-First), datenschutzfreundliche Progressive Web App (PWA) für Tagesplanung, Fokus-Steuerung und Selbstorganisation. Die Anwendung kombiniert ein adaptives Kanban-Board (Privat, Arbeit, Studium, Team-Space) mit einer prozeduralen WebAudio-Klangsynthese, einem ausfallsicheren Live-Radio- und Nachrichten-System sowie spezialisierten Werkzeugen zur Unterstützung exekutiver Funktionen.
 
 ---
 

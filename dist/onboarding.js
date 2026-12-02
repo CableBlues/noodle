@@ -25,8 +25,12 @@ const ONBOARDING_STATIONS = [
       en: "Your Personal Life & Flow Workspace"
     },
     subtitle: {
-      de: "3D-Tiefenwirkung, Multi-Workspaces & tabellenbasierte Klarheit",
-      en: "3D Depth, Multi-Workspaces & Effortless Card Clarity"
+      de: "Multiassistent und Alltagsbegleiter – führt dich reibungslos und erfolgreich Schritt für Schritt durch den Tag und durch jede Aufgabe.",
+      en: "Multi-assistant and everyday companion – guides you smoothly and successfully, step by step, through your day and through every task.",
+      fr: "Multi-assistant et compagnon du quotidien – te guide en douceur et avec succès, pas à pas, à travers ta journée et chaque tâche.",
+      it: "Multi-assistente e compagno quotidiano – ti guida con fluidità e successo, passo dopo passo, nella giornata e in ogni attività.",
+      es: "Multiasistente y compañero diario: te guía sin fricciones y con éxito, paso a paso, durante el día y en cada tarea.",
+      el: "Πολυβοηθός και καθημερινός σύντροφος – σε καθοδηγεί ομαλά και με επιτυχία, βήμα βήμα, μέσα στη μέρα και σε κάθε εργασία."
     },
     description: {
       de: "Kein Tab-Chaos und keine sterile Listenansicht mehr. Noodle Studio vereint deine Gedanken, Aufgaben und Vorhaben in einem architektonisch gestalteten Raum. Organisiere dich mühelos mit Tiefenstaffelung und wechsle blitzschnell zwischen Lebensbereichen.",
@@ -289,7 +293,7 @@ const ONBOARDING_STATIONS = [
 function getTourTranslation(obj) {
   const lang = (typeof currentLang !== 'undefined' ? currentLang : 'de');
   if (!obj) return '';
-  return obj[lang] || obj['de'] || obj['en'] || Object.values(obj)[0] || '';
+  return obj[lang] || obj['en'] || obj['de'] || Object.values(obj)[0] || '';
 }
 
 function renderOnboardingStep() {

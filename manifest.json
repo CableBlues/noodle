@@ -1,7 +1,7 @@
 {
   "name": "Noodle Studio",
-  "short_name": "Noodle",
-  "description": "Dein fokussierter, ruhiger und barrierefreier Alltags- und Arbeits-Planer",
+  "short_name": "Noodle Studio",
+  "description": "Multiassistent und Alltagsbegleiter – führt dich reibungslos und erfolgreich Schritt für Schritt durch den Tag und durch jede Aufgabe.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,7 +1,7 @@
 [package]
 name = "noodle-desktop"
 version = "2.0.0"
-description = "Noodle Desktop Application - Mind Planner & Daily Focus"
+description = "Noodle Studio – multi-assistant and everyday companion"
 authors = ["Noodle Studio Team"]
 edition = "2021"
 

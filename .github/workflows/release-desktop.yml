@@ -54,7 +54,7 @@ jobs:
         with:
           projectPath: desktop-app
           tagName: ${{ github.ref_type == 'tag' && github.ref_name || 'desktop-latest' }}
-          releaseName: 'Noodle ${{ github.ref_type == ''tag'' && github.ref_name || ''desktop'' }}'
+          releaseName: 'Noodle Studio ${{ github.ref_type == ''tag'' && github.ref_name || ''desktop'' }}'
           releaseBody: 'Installers for Windows, macOS and Linux.'
           releaseDraft: false
           prerelease: false

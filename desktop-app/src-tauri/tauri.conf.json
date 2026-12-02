@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Noodle",
+  "productName": "Noodle Studio",
   "version": "2.0.0",
   "identifier": "app.noodlestudio.flow",
   "build": {
@@ -11,7 +11,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Noodle",
+        "title": "Noodle Studio",
         "label": "main",
         "width": 1280,
         "height": 840,
@@ -39,8 +39,25 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "shortDescription": "Noodle - Daily Mind Planner & Focus",
-    "longDescription": "Intelligent task management, ambient focus soundscapes, and mindful routines.",
-    "copyright": "© 2026 Noodle Studio. All rights reserved."
+    "shortDescription": "Noodle Studio – Multiassistent & Alltagsbegleiter",
+    "longDescription": "Noodle Studio is a multi-assistant and everyday companion that guides you smoothly and successfully, step by step, through your day and through every task.",
+    "copyright": "© 2026 Noodle Studio. All rights reserved.",
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "installer/header.bmp",
+        "sidebarImage": "installer/sidebar.bmp",
+        "displayLanguageSelector": true,
+        "languages": [
+          "English",
+          "German",
+          "French",
+          "Italian",
+          "Spanish",
+          "Greek"
+        ],
+        "installMode": "currentUser"
+      }
+    }
   }
 }

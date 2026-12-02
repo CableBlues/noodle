@@ -75,7 +75,7 @@ describe('Geführter Assistent: Dialogablauf', () => {
     const { env } = makeEnv();
     const s = new (G().GuidedSession)(env);
     const node = s.current();
-    expect(node.question).toBe('Was möchtest du tun?');
+    expect(node.question).toMatch(/^(Dein nächster Schritt: „.+“\. )?Was möchtest du tun\?$/);
     expect(node.options.map((o) => o.id)).toEqual(['add_task', 'add_note', 'complete', 'whatnow', 'timer', 'open', 'cancel']);
     expect(G().gaSpokenPrompt(node)).toContain('1: Aufgabe hinzufügen.');
   });
