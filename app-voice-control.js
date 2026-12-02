@@ -26,16 +26,33 @@ function voiceNormalize(text) {
 }
 
 const VOICE_PHRASES = {
-  stop: ['sprachsteuerung aus', 'sprachsteuerung beenden', 'mikrofon aus', 'zuhoren beenden', 'stop listening', 'voice control off', 'microphone off'],
-  help: ['hilfe', 'was kann ich sagen', 'befehle', 'help', 'what can i say', 'commands'],
-  read: ['lies vor', 'vorlesen', 'lies das vor', 'read aloud', 'read it', 'read this'],
-  whatNow: ['was nun', 'was jetzt', 'was soll ich tun', 'what now', 'what should i do'],
-  close: ['schliessen', 'schliesse', 'zuruck', 'abbrechen', 'close', 'go back', 'cancel'],
-  addTask: ['neue aufgabe', 'aufgabe hinzufugen', 'fuge aufgabe hinzu', 'new task', 'add task'],
-  addNote: ['neue notiz', 'notiz', 'new note', 'add note']
+  stop: ['sprachsteuerung aus', 'sprachsteuerung beenden', 'mikrofon aus', 'zuhoren beenden', 'stop listening', 'voice control off', 'microphone off',
+    'commande vocale desactivee', 'arreter la commande vocale', 'microphone desactive',
+    'controllo vocale spento', 'disattiva controllo vocale', 'microfono spento',
+    'control por voz apagado', 'desactivar control por voz', 'microfono apagado',
+    'φωνητικος ελεγχος off', 'σταματα η φωνητικη εντολη', 'κλεισε το μικροφωνο'],
+  help: ['hilfe', 'was kann ich sagen', 'befehle', 'help', 'what can i say', 'commands',
+    'aide', 'que puis je dire', 'commandes', 'aiuto', 'cosa posso dire', 'comandi', 'ayuda', 'que puedo decir', 'comandos',
+    'βοηθεια', 'τι μπορω να πω', 'εντολες'],
+  read: ['lies vor', 'vorlesen', 'lies das vor', 'read aloud', 'read it', 'read this',
+    'lis a voix haute', 'lis ca', 'leggi ad alta voce', 'leggi', 'lee en voz alta', 'lee esto',
+    'διαβασε δυνατα', 'διαβασε το'],
+  whatNow: ['was nun', 'was jetzt', 'was soll ich tun', 'what now', 'what should i do',
+    'et maintenant', 'que dois je faire', 'e adesso', 'cosa devo fare', 'y ahora', 'que debo hacer',
+    'και τωρα', 'τι να κανω'],
+  close: ['schliessen', 'schliesse', 'zuruck', 'abbrechen', 'close', 'go back', 'cancel',
+    'fermer', 'retour', 'annuler', 'chiudi', 'indietro', 'annulla', 'cerrar', 'volver', 'cancelar',
+    'κλεισε', 'πισω', 'ακυρο'],
+  addTask: ['neue aufgabe', 'aufgabe hinzufugen', 'fuge aufgabe hinzu', 'new task', 'add task',
+    'nouvelle tache', 'ajouter une tache', 'nuova attivita', 'aggiungi attivita', 'nueva tarea', 'anadir tarea',
+    'νεα εργασια', 'προσθεσε εργασια'],
+  addNote: ['neue notiz', 'notiz', 'new note', 'add note',
+    'nouvelle note', 'note', 'nuova nota', 'nota', 'nueva nota', 'νεα σημειωση', 'σημειωση']
 };
 
-const VOICE_DONE_SUFFIXES = ['erledigt', 'ist erledigt', 'abgehakt', 'fertig', 'done', 'is done', 'finished'];
+const VOICE_DONE_SUFFIXES = ['erledigt', 'ist erledigt', 'abgehakt', 'fertig', 'done', 'is done', 'finished',
+  'termine', 'est termine', 'fait', 'fatto', 'completato', 'hecho', 'terminado', 'completada',
+  'ολοκληρωθηκε', 'εγινε', 'τελειωσε'];
 
 function startsWithPhrase(norm, phrases) {
   for (const p of phrases) {
