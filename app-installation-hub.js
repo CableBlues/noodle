@@ -180,7 +180,9 @@
       const res = await fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } });
       if (!res.ok) return null;
       const release = await res.json();
-      const asset = (release.assets || []).find(a => pattern.test(a.name));
+      const matches = (release.assets || []).filter(a => pattern.test(a.name));
+      // Neue Dateien heißen "Noodle Studio" (GitHub macht daraus "Noodle.Studio"); alte "Noodle_..." nur als Notlösung.
+      const asset = matches.find(a => /^Noodle[.\s_-]Studio/i.test(a.name)) || matches[0];
       return asset ? asset.browser_download_url : null;
     } catch (e) {
       return null;
