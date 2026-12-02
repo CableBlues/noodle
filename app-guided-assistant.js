@@ -533,6 +533,7 @@ const GuidedAssistant = {
     const overlay = this._el('div', { id: 'guided-assistant', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ga-question' });
     const card = this._el('div', { class: 'ga-card' });
     const head = this._el('div', { class: 'ga-head' });
+    head.appendChild(this._el('img', { class: 'ga-logo', src: 'logo-noodle.png', alt: 'Noodle Studio' }));
     head.appendChild(this._el('span', { class: 'ga-title' }, this._tr(L('Noodle Assistent', 'Noodle assistant', 'Assistant Noodle', 'Assistente Noodle', 'Asistente Noodle', 'Βοηθός Noodle'))));
     const closeBtn = this._el('button', { type: 'button', class: 'ga-icon', 'aria-label': this._tr(L('Schließen', 'Close', 'Fermer', 'Chiudi', 'Cerrar', 'Κλείσιμο')) }, '✕');
     closeBtn.addEventListener('click', () => this.close());
@@ -593,6 +594,9 @@ const GuidedAssistant = {
       '#guided-assistant{position:fixed;inset:0;z-index:130000;background:rgba(5,5,12,.72);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}',
       '#guided-assistant .ga-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:#12121c;color:#f3f4f6;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}',
       '#guided-assistant .ga-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}',
+      '#guided-assistant .ga-logo{height:34px;width:auto;margin-right:8px}',
+      '#guided-assistant .ga-head{justify-content:flex-start}',
+      '#guided-assistant .ga-head .ga-icon{margin-left:auto}',
       '#guided-assistant .ga-title{font-weight:700;font-size:14px;letter-spacing:.02em;opacity:.8}',
       '#guided-assistant .ga-icon{background:none;border:0;color:inherit;font-size:18px;cursor:pointer;min-width:44px;min-height:44px}',
       '#guided-assistant .ga-question{font-size:22px;line-height:1.3;font-weight:700;margin:0 0 16px}',
