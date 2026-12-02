@@ -313,7 +313,7 @@ function renderFeedbackModalContent(isSuccess = false) {
           <div class="p-4 rounded-2xl bg-white/[0.05] border border-amber-400/20 flex flex-col gap-1.5 shadow-sm">
             <div class="flex items-center gap-2.5">
               <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
-                <i data-lucide="compass" class="w-4.5 h-4.5"></i>
+                <i data-lucide="sparkles" class="w-4.5 h-4.5"></i>
               </div>
               <div>
                 <h4 class="text-xs sm:text-sm font-bold text-white font-display">${T.tour_welcome_title}</h4>

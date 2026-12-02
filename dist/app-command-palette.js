@@ -19,7 +19,7 @@ function getCommandPaletteActions() {
       id: 'cmd-guided-assistant',
       title: tr({ de: 'Geführter Assistent (ich frage, du antwortest)', en: 'Guided Assistant (I ask, you answer)' }),
       category: tr({ de: 'Ansicht', en: 'View' }),
-      icon: 'compass',
+      icon: 'message-circle',
       color: 'text-indigo-400',
       action: () => {
         if (typeof window.openGuidedAssistant === 'function') window.openGuidedAssistant();
