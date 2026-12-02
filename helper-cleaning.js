@@ -319,7 +319,7 @@ function renderCleaningGuideUI() {
     if (progressBar) progressBar.style.width = progressPercent + '%';
 
     const progressLabel = document.getElementById('cleaning-progress-label');
-    if (progressLabel) progressLabel.innerText = completedCount + ' von ' + data.steps.length + ' erledigt (' + progressPercent + '%)';
+    if (progressLabel) progressLabel.innerText = tr({ de: completedCount + ' von ' + data.steps.length + ' erledigt (' + progressPercent + '%)', en: completedCount + ' of ' + data.steps.length + ' done (' + progressPercent + '%)', fr: completedCount + ' sur ' + data.steps.length + ' terminées (' + progressPercent + ' %)', it: completedCount + ' su ' + data.steps.length + ' completate (' + progressPercent + '%)', es: completedCount + ' de ' + data.steps.length + ' completadas (' + progressPercent + '%)', el: completedCount + ' από ' + data.steps.length + ' ολοκληρώθηκαν (' + progressPercent + '%)' });
   }
 
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
