@@ -74,3 +74,32 @@ describe('Sprachsteuerung: Einbindung', () => {
     expect(window.VoiceControl.isSupported()).toBe(false);
   });
 });
+
+describe('Sprachsteuerung: weitere Sprachen', () => {
+  const cases = [
+    ['Aide', 'help'], ['Et maintenant ?', 'whatNow'], ['Fermer', 'close'], ['Lis à voix haute', 'read'],
+    ['Aiuto', 'help'], ['E adesso', 'whatNow'], ['Annulla', 'close'], ['Leggi ad alta voce', 'read'],
+    ['Ayuda', 'help'], ['¿Y ahora?', 'whatNow'], ['Cerrar', 'close'], ['Lee en voz alta', 'read'],
+    ['Βοήθεια', 'help'], ['Και τώρα;', 'whatNow'], ['Κλείσε', 'close'], ['Διάβασε δυνατά', 'read'],
+    ['Control por voz apagado', 'stop'], ['Contrôle', 'command']
+  ];
+  for (const [text, type] of cases) {
+    it(`"${text}" → ${type}`, () => {
+      expect(P().parseVoiceIntent(text).type).toBe(type);
+    });
+  }
+
+  it('Aufgaben und Notizen in anderen Sprachen', () => {
+    expect(P().parseVoiceIntent('Nouvelle tâche acheter du pain')).toEqual({ type: 'addTask', text: 'acheter du pain' });
+    expect(P().parseVoiceIntent('Nueva tarea lavar ropa')).toEqual({ type: 'addTask', text: 'lavar ropa' });
+    expect(P().parseVoiceIntent('Nuova nota latte')).toEqual({ type: 'addNote', text: 'latte' });
+    expect(P().parseVoiceIntent('Νέα εργασία πλύσιμο')).toEqual({ type: 'addTask', text: 'πλυσιμο' });
+  });
+
+  it('erledigt-Endungen in anderen Sprachen', () => {
+    expect(P().parseVoiceIntent('lavage terminé')).toEqual({ type: 'complete', text: 'lavage' });
+    expect(P().parseVoiceIntent('bucato fatto')).toEqual({ type: 'complete', text: 'bucato' });
+    expect(P().parseVoiceIntent('ropa hecho')).toEqual({ type: 'complete', text: 'ropa' });
+    expect(P().parseVoiceIntent('πλυσιμο ολοκληρώθηκε')).toEqual({ type: 'complete', text: 'πλυσιμο' });
+  });
+});
