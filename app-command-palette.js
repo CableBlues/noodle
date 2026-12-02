@@ -17,7 +17,7 @@ function getCommandPaletteActions() {
   const baseActions = [
     {
       id: 'cmd-guided-assistant',
-      title: tr({ de: 'Geführter Assistent (ich frage, du antwortest)', en: 'Guided Assistant (I ask, you answer)' }),
+      title: tr({ de: 'Noodle Assistent (sprechen oder tippen)', en: 'Noodle Assistant (speak or type)', fr: 'Assistant Noodle (parler ou taper)', it: 'Assistente Noodle (parla o scrivi)', es: 'Asistente Noodle (hablar o escribir)', el: 'Βοηθός Noodle (μίλα ή γράψε)' }),
       category: tr({ de: 'Ansicht', en: 'View' }),
       icon: 'message-circle',
       color: 'text-indigo-400',
