@@ -344,7 +344,7 @@
     const textarea = document.getElementById('social-caption-textarea');
     const text = textarea ? textarea.value : '';
     if (!text || !text.trim()) {
-      if (typeof showToast === 'function') showToast(tr({ de: 'Bitte schreibe zuerst einen Text oder wähle Hashtags.', en: 'Please write a text or select hashtags first.', fr: 'Veuillez d’abord écrire un texte ou choisir des hashtags.', it: 'Scrivi prima un testo o scegli gli hashtag.', es: 'Por favor, escribe un texto o selecciona hashtags primero.', el: 'Γράψε πρώτα κείμενο ή επίλεξε hashtags.' }));
+      if (typeof showToast === 'function') showToast(tr({ de: 'Bitte schreibe zuerst einen Text oder wähle Hashtags.', en: 'Please write a text or select hashtags first.', fr: 'Écris d’abord un texte ou choisis des hashtags.', it: 'Scrivi prima un testo o scegli gli hashtag.', es: 'Por favor, escribe un texto o selecciona hashtags primero.', el: 'Γράψε πρώτα κείμενο ή επίλεξε hashtags.' }));
       return;
     }
 
@@ -497,7 +497,7 @@
               <span>${tr({ de: "POST / CAPTION VERFASSEN", en: "WRITE POST / CAPTION", fr: "RÉDIGER POST / LÉGENDE", it: "SCRIVI POST / DIDASCALIA", es: "ESCRIBIR PUBLICACIÓN / TEXTO", el: "ΣΥΝΤΑΞΗ ΑΝΑΡΤΗΣΗΣ / ΛΕΖΑΝΤΑΣ" })}</span>
               <span id="social-caption-count" class="font-mono text-pink-300">0 Zeichen</span>
             </div>
-            <textarea id="social-caption-textarea" oninput="SocialHubEngine.updateCaptionStats()" rows="3" placeholder="${tr({ de: 'Schreibe deinen Instagram-Post, Facebook-Beitrag oder Tweet hier...', en: 'Write your Instagram post, Facebook update or tweet here...', fr: 'Écrivez votre post Instagram, message Facebook ou tweet ici...', it: 'Scrivi qui il tuo post Instagram, post Facebook o tweet...', es: 'Escribe tu publicación de Instagram, Facebook o tweet aquí...', el: 'Γράψε την ανάρτηση Instagram, Facebook ή tweet εδώ...' })}" class="w-full bg-black/60 border border-white/10 focus:border-pink-500/60 rounded-2xl p-2 text-xs text-white placeholder-gray-500 focus:outline-none transition custom-scrollbar"></textarea>
+            <textarea id="social-caption-textarea" oninput="SocialHubEngine.updateCaptionStats()" rows="3" placeholder="${tr({ de: 'Schreibe deinen Instagram-Post, Facebook-Beitrag oder Tweet hier...', en: 'Write your Instagram post, Facebook update or tweet here...', fr: 'Écris ton post Instagram, message Facebook ou tweet ici...', it: 'Scrivi qui il tuo post Instagram, post Facebook o tweet...', es: 'Escribe tu publicación de Instagram, Facebook o tweet aquí...', el: 'Γράψε την ανάρτηση Instagram, Facebook ή tweet εδώ...' })}" class="w-full bg-black/60 border border-white/10 focus:border-pink-500/60 rounded-2xl p-2 text-xs text-white placeholder-gray-500 focus:outline-none transition custom-scrollbar"></textarea>
           </div>
 
           <!-- Quick Emoji Toolbar -->
@@ -615,7 +615,7 @@
           </div>
           <div>
             <h4 class="text-xs font-bold text-white font-display">${tr({ de: "Visuelles Card & Story Studio", en: "Visual Card & Story Studio", fr: "Studio de cartes visuelles & stories", it: "Studio grafico per card & storie", es: "Estudio de tarjetas visuales e historias", el: "Εργαστήριο οπτικών καρτών & ιστοριών" })}</h4>
-            <p class="text-[10px] text-gray-400 mt-0.5">${tr({ de: "Erstelle ästhetische 9:16 Stories, 1:1 Posts und 16:9 Banner deiner Streak- und Flow-Erfolge für Instagram & LinkedIn.", en: "Create aesthetic 9:16 stories, 1:1 posts and 16:9 banners of your streak & flow achievements.", fr: "Créez des stories 9:16 esthétiques, posts 1:1 et bannières 16:9 de vos réussites.", it: "Crea storie 9:16 estetiche, post 1:1 e banner 16:9 dei tuoi successi di streak e flow.", es: "Crea historias 9:16 estéticas, posts 1:1 y banners 16:9 de tus logros de racha y flow.", el: "Δημιούργησε αισθητικές ιστορίες 9:16, αναρτήσεις 1:1 και banner 16:9 των επιτευγμάτων σου." })}</p>
+            <p class="text-[10px] text-gray-400 mt-0.5">${tr({ de: "Erstelle ästhetische 9:16 Stories, 1:1 Posts und 16:9 Banner deiner Streak- und Flow-Erfolge für Instagram & LinkedIn.", en: "Create aesthetic 9:16 stories, 1:1 posts and 16:9 banners of your streak & flow achievements.", fr: "Crée des stories 9:16 esthétiques, des posts 1:1 et des bannières 16:9 de tes réussites.", it: "Crea storie 9:16 estetiche, post 1:1 e banner 16:9 dei tuoi successi di streak e flow.", es: "Crea historias 9:16 estéticas, posts 1:1 y banners 16:9 de tus logros de racha y flow.", el: "Δημιούργησε αισθητικές ιστορίες 9:16, αναρτήσεις 1:1 και banner 16:9 των επιτευγμάτων σου." })}</p>
           </div>
           <button onclick="openSocialLaunchModal('card')" class="w-full py-2 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white rounded-xl text-xs font-bold transition cursor-pointer shadow-md active:scale-95 flex items-center justify-center gap-1.5">
             <i data-lucide="image" class="w-3.5 h-3.5"></i>

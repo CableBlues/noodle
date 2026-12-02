@@ -1031,7 +1031,7 @@ function updateZenView() {
   
   if (!chosen) {
     if (zenCatEl) zenCatEl.innerText = typeof t === 'function' ? t('completed') : 'Erledigt';
-    const endMsg = typeof tr === 'function' ? tr({ de: '🎉 Alle Aufgaben erledigt! Entspanne dich und genieße deine freie Zeit.', en: '🎉 All tasks completed! Relax and enjoy your free time.', es: '🎉 ¡Todas las tareas completadas! ¡Disfruta de tu tiempo libre!', el: '🎉 Όλες οι εργασίες ολοκληρώθηκαν! Χαλαρώστε και απολαύστε τον ελεύθερο χρόνο σας.', fr: '🎉 Toutes les tâches terminées ! Détends-toi et profite de ton temps libre.', it: '🎉 Tutte le attività completate! Rilassati e goditi il tuo tempo libero.' }) : '🎉 Alle Aufgaben erledigt!';
+    const endMsg = typeof tr === 'function' ? tr({ de: '🎉 Alle Aufgaben erledigt! Entspanne dich und genieße deine freie Zeit.', en: '🎉 All tasks completed! Relax and enjoy your free time.', es: '🎉 ¡Todas las tareas completadas! ¡Disfruta de tu tiempo libre!', el: '🎉 Όλες οι εργασίες ολοκληρώθηκαν! Χαλάρωσε και απόλαυσε τον ελεύθερο χρόνο σου.', fr: '🎉 Toutes les tâches terminées ! Détends-toi et profite de ton temps libre.', it: '🎉 Tutte le attività completate! Rilassati e goditi il tuo tempo libero.' }) : '🎉 Alle Aufgaben erledigt!';
     zenTextEl.innerHTML = `<span class="text-emerald-400">${endMsg}</span>`;
     if (typeof renderZenSubtasks === 'function') renderZenSubtasks(null);
   } else {
@@ -1067,7 +1067,7 @@ function updateZenViewNextTask() {
 
   updateZenView();
   if (typeof showToast === 'function') {
-    showToast(tr({ de: 'Nächste Fokus-Aufgabe geladen ⏭️', en: 'Next focus task loaded ⏭️', es: 'Siguiente tarea de enfoque cargada ⏭️', el: 'Φορτώθηκε η επόμενη εργασία εστίασης ⏭️', fr: 'Tâche de focus suivante chargée ⏭️', it: 'Prossima attività di focus caricata ⏭️' }));
+    showToast(tr({ de: 'Nächste Fokus-Aufgabe geladen ⏭️', en: 'Next focus task loaded ⏭️', es: 'Siguiente tarea de enfoque cargada ⏭️', el: 'Φορτώθηκε η επόμενη εργασία συγκέντρωσης ⏭️', fr: 'Tâche de focus suivante chargée ⏭️', it: 'Prossima attività di focus caricata ⏭️' }));
   }
 }
 

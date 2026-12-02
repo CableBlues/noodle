@@ -1125,7 +1125,7 @@ async function handleEmailAuth(forcedMode = null) {
         en: 'Please enter a valid email address.',
         es: 'Introduce una dirección de correo electrónico válida.',
         el: 'Παρακαλώ εισάγετε μια έγκυρη διεύθυνση email.',
-        fr: 'Veuillez saisir une adresse e-mail valide.',
+        fr: 'Saisis une adresse e-mail valide.',
         it: 'Inserisci un indirizzo email valido.'
       }) : 'Bitte gib eine gültige E-Mail-Adresse ein.';
       errorMsg.classList.remove('hidden');
@@ -1236,8 +1236,8 @@ async function handlePasswordReset() {
         de: 'Bitte gib deine E-Mail-Adresse ein, um das Passwort zurückzusetzen.',
         en: 'Please enter your email address to reset your password.',
         es: 'Introduce tu correo electrónico para restablecer la contraseña.',
-        el: 'Εισάγετε το email σας για να επαναφέρετε τον κωδικό πρόσβασης.',
-        fr: 'Veuillez saisir votre adresse e-mail pour réinitialiser le mot de passe.',
+        el: 'Γράψε το email σου για να επαναφέρεις τον κωδικό πρόσβασης.',
+        fr: 'Saisis ton adresse e-mail pour réinitialiser le mot de passe.',
         it: 'Inserisci il tuo indirizzo email per reimpostare la password.'
       }) : 'Bitte gib deine E-Mail-Adresse ein, um das Passwort zurückzusetzen.';
       errorMsg.classList.remove('hidden');
@@ -1253,8 +1253,8 @@ async function handlePasswordReset() {
           de: 'E-Mail zum Zurücksetzen wurde gesendet! Bitte prüfe dein Postfach.',
           en: 'Reset email sent! Please check your inbox.',
           es: '¡Correo de restablecimiento enviado! Por favor revisa tu bandeja de entrada.',
-          el: 'Το email επαναφοράς στάλθηκε! Ελέγξτε τα εισερχόμενά σας.',
-          fr: 'E-mail de réinitialisation envoyé ! Veuillez vérifier votre boîte de réception.',
+          el: 'Το email επαναφοράς στάλθηκε! Έλεγξε τα εισερχόμενά σου.',
+          fr: 'E-mail de réinitialisation envoyé ! Vérifie ta boîte de réception.',
           it: 'Email di reimpostazione inviata! Controlla la tua casella di posta.'
         }) : 'E-Mail zum Zurücksetzen wurde gesendet! Bitte prüfe dein Postfach.');
         successMsg.classList.remove('hidden');
@@ -1364,7 +1364,7 @@ async function handleLogout() {
     en: 'Do you really want to log out? Your local data will be preserved.',
     es: '¿Seguro que quieres cerrar sesión? Tus datos locales se conservarán.',
     el: 'Θέλετε σίγουρα να αποσυνδεθείτε; Τα τοπικά δεδομένα διατηρούνται.',
-    fr: 'Voulez-vous vraiment vous déconnecter ? Vos données locales seront conservées.',
+    fr: 'Veux-tu vraiment te déconnecter ? Tes données locales seront conservées.',
     it: 'Vuoi davvero disconnetterti? I tuoi dati locali saranno conservati.'
   });
 

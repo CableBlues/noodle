@@ -153,7 +153,7 @@ function handleAddShoppingItem(explicitName = null, options = {}) {
     showToast(tr({
       de: "Bitte Artikelname eingeben!",
       en: "Please enter an item name!",
-      fr: "Veuillez entrer un article !",
+      fr: "Saisis un article !",
       it: "Inserisci il nome dell'articolo!",
       es: "¡Introduce un artículo!",
       el: "Παρακαλώ εισάγετε ένα προϊόν!"
@@ -586,7 +586,7 @@ function renderSupermarketModal() {
       <div class="text-center py-10 space-y-3">
         <div class="text-4xl">🛒</div>
         <h4 class="font-bold text-base text-white">${tr({ en: 'Your cart is clear!', de: 'Dein Einkaufswagen ist leer!', fr: 'Ton panier est vide !', it: 'Il tuo carrello è vuoto!', es: '¡Tu carrito está vacío!', el: 'Το καλάθι είναι άδειο!' })}</h4>
-        <p class="text-xs text-gray-400">${tr({ en: 'Add groceries above to start your organized shopping trip.', de: 'Füge oben Artikel hinzu, um deinen Einkauf zu planen.', fr: 'Ajoute des articles ci-dessus pour préparer tes courses.', it: 'Aggiungi articoli qui sopra per iniziare la spesa.', es: 'Añade artículos arriba para organizar tu compra.', el: 'Προσθέστε προϊόντα παραπάνω για να ξεκινήσετε.' })}</p>
+        <p class="text-xs text-gray-400">${tr({ en: 'Add groceries above to start your organized shopping trip.', de: 'Füge oben Artikel hinzu, um deinen Einkauf zu planen.', fr: 'Ajoute des articles ci-dessus pour préparer tes courses.', it: 'Aggiungi articoli qui sopra per iniziare la spesa.', es: 'Añade artículos arriba para organizar tu compra.', el: 'Πρόσθεσε προϊόντα παραπάνω για να ξεκινήσεις.' })}</p>
       </div>
     `;
     return;

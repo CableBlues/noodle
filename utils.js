@@ -471,10 +471,10 @@ function showConfirmDialog(options = {}) {
 
     if (typeof options === 'string') {
       message = options;
-      title = (typeof tr === 'function' ? tr({ de: 'Bist du sicher?', en: 'Are you sure?', fr: 'Êtes-vous sûr ?', it: 'Sei sicuro?', es: '¿Estás seguro?', el: 'Είσαι σίγουρος;' }) : 'Bist du sicher?');
+      title = (typeof tr === 'function' ? tr({ de: 'Bist du sicher?', en: 'Are you sure?', fr: 'Es-tu sûr ?', it: 'Sei sicuro?', es: '¿Estás seguro?', el: 'Είσαι σίγουρος;' }) : 'Bist du sicher?');
     } else if (typeof options === 'object' && options !== null) {
       message = options.message || options.text || '';
-      title = options.title || (typeof tr === 'function' ? tr({ de: 'Bist du sicher?', en: 'Are you sure?', fr: 'Êtes-vous sûr ?', it: 'Sei sicuro?', es: '¿Estás seguro?', el: 'Είσαι σίγουρος;' }) : 'Bist du sicher?');
+      title = options.title || (typeof tr === 'function' ? tr({ de: 'Bist du sicher?', en: 'Are you sure?', fr: 'Es-tu sûr ?', it: 'Sei sicuro?', es: '¿Estás seguro?', el: 'Είσαι σίγουρος;' }) : 'Bist du sicher?');
       if (options.confirmText) confirmText = options.confirmText;
       if (options.cancelText) cancelText = options.cancelText;
       if (options.isDanger !== undefined) isDanger = options.isDanger;

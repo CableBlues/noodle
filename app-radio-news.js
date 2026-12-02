@@ -225,12 +225,12 @@
   const FEATURE_TIPS_DATA = [
     {
       action: 'dice', icon: 'dices',
-      actionTitle: { de: 'Würfel werfen', en: 'Roll dice', es: 'Lanzar dado', fr: 'Lancer le dé', it: 'Lancia il dado', el: 'Ρίξτε το ζάρι' },
+      actionTitle: { de: 'Würfel werfen', en: 'Roll dice', es: 'Lanzar dado', fr: 'Lancer le dé', it: 'Lancia il dado', el: 'Ρίξε το ζάρι' },
       text: {
         de: 'Unentschlossen bei der Aufgabenauswahl? Der Würfel trifft eine schnelle Entscheidung.',
         en: 'Unsure which task to tackle next? The Decision Dice makes a fast choice.',
         es: '¿Indeciso sobre qué tarea hacer? El dado de decisión elige por ti.',
-        fr: 'Indécis pour votre prochaine tâche ? Le Dé de décision choisit pour vous.',
+        fr: 'Indécis pour ta prochaine tâche ? Le Dé de décision choisit pour toi.',
         it: 'Indeciso su quale attività fare? Il Dado delle decisioni sceglie per te.',
         el: 'Αναποφάσιστοι για την επόμενη εργασία; Το Ζάρι επιλογής αποφασίζει άμεσα.'
       }
@@ -242,9 +242,9 @@
         de: 'Praktische Countdown-Timer, Intervallpausen und Terminerinnerungen einstellen.',
         en: 'Set countdown timers, interval breaks and punctual task reminders.',
         es: 'Configura temporizadores, pausas de intervalo y recordatorios puntuales.',
-        fr: 'Réglez minuteurs, pauses d\'intervalle et rappels de rendez-vous.',
+        fr: 'Règle minuteurs, pauses d\'intervalle et rappels de rendez-vous.',
         it: 'Imposta timer per il conto alla rovescia, pause e promemoria puntuali.',
-        el: 'Ρυθμίστε χρονόμετρα αντίστροφης μέτρησης, διαλείμματα και υπενθυμίσεις.'
+        el: 'Ρύθμισε χρονόμετρα αντίστροφης μέτρησης, διαλείμματα και υπενθυμίσεις.'
       }
     },
     {
@@ -256,7 +256,7 @@
         es: 'Sonidos ambientales relajantes, música LoFi y platos DJ para máxima concentración.',
         fr: 'Ambiance sonore apaisante, musique LoFi et platines DJ pour une concentration totale.',
         it: 'Suoni rilassanti della natura, musica LoFi e consolle DJ per concentrarti al meglio.',
-        el: 'Χαλαρωτικοί ήχοι φύσης, μουσική LoFi και κονσόλες DJ για απόλυτη εστίαση.'
+        el: 'Χαλαρωτικοί ήχοι φύσης, μουσική LoFi και κονσόλες DJ για απόλυτη συγκέντρωση.'
       }
     },
     {
@@ -314,9 +314,9 @@
         de: 'Spontane Ideen, Mindmaps und schnelle Gedanken blitzschnell festhalten.',
         en: 'Capture spontaneous thoughts, mindmaps and rapid inspiration instantly.',
         es: 'Guarda ideas espontáneas, mapas mentales y notas al instante.',
-        fr: 'Notez vos éclairs de génie, cartes mentales et idées spontanées.',
+        fr: 'Note tes éclairs de génie, cartes mentales et idées spontanées.',
         it: 'Annota subito idee spontanee, mappe mentali e pensieri rapidi.',
-        el: 'Καταγράψτε άμεσα αυθόρμητες ιδέες, νοητικούς χάρτες και σημειώσεις.'
+        el: 'Κατάγραψε άμεσα αυθόρμητες ιδέες, νοητικούς χάρτες και σημειώσεις.'
       }
     },
     {
@@ -326,9 +326,9 @@
         de: 'Strukturierte 10-Minuten-Aufräumsprints für frische Energie in deinem Raum.',
         en: 'Structured 10-minute speed cleaning sprints for fresh room energy.',
         es: 'Sprints guiados de limpieza de 10 minutos para renovar tu espacio.',
-        fr: 'Sessions éclair de rangement de 10 minutes pour aérer votre espace.',
+        fr: 'Sessions éclair de rangement de 10 minutes pour aérer ton espace.',
         it: 'Sessioni guidate di riordino da 10 minuti per rinfrescare il tuo ambiente.',
-        el: 'Σύντομα σπριντ καθαριότητας 10 λεπτών για ανανέωση του χώρου σας.'
+        el: 'Σύντομα σπριντ καθαριότητας 10 λεπτών για ανανέωση του χώρου σου.'
       }
     },
     {
@@ -386,9 +386,9 @@
         de: 'Eigene Spalten anpassen, ausblenden, umordnen oder neue Karten anlegen.',
         en: 'Customize columns, reorder, show, hide or create brand new lists.',
         es: 'Personaliza columnas, reordena, muestra, oculta o crea nuevas listas.',
-        fr: 'Personnalisez vos colonnes, réorganisez, masquez ou créez de nouvelles cartes.',
+        fr: 'Personnalise tes colonnes, réorganise, masque ou crée de nouvelles cartes.',
         it: 'Personalizza le colonne, riordina, mostra, nascondi o crea nuove schede.',
-        el: 'Προσαρμόστε στήλες, αποκρύψτε, ταξινομήστε ή δημιουργήστε νέες κάρτες.'
+        el: 'Προσάρμοσε στήλες, απόκρυψε, ταξινόμησε ή δημιούργησε νέες κάρτες.'
       }
     },
     {
@@ -398,9 +398,9 @@
         de: 'Erledigte Aufgaben mit einem Handgriff ins Archiv verschieben und Platz schaffen.',
         en: 'Move completed tasks to the archive with one click to keep boards tidy.',
         es: 'Archiva todas las tareas completadas de una vez y despeja tu tablero.',
-        fr: 'Archivez toutes les tâches terminées en un clic pour faire de la place.',
+        fr: 'Archive toutes les tâches terminées en un clic pour faire de la place.',
         it: 'Archivia le attività completate con un clic per liberare spazio.',
-        el: 'Αρχειοθετήστε τις ολοκληρωμένες εργασίες με ένα κλικ και κρατήστε τον πίνακα καθαρό.'
+        el: 'Αρχειοθέτησε τις ολοκληρωμένες εργασίες με ένα κλικ και κράτα τον πίνακα καθαρό.'
       }
     },
     {
@@ -410,9 +410,9 @@
         de: 'Erledigte Aufgaben, Wochenfortschritt und deinen persönlichen Flow-Score analysieren.',
         en: 'Inspect completed tasks, weekly progress and your personal flow score.',
         es: 'Analiza tareas completadas, progreso semanal y tu puntuación de flujo.',
-        fr: 'Analysez vos tâches accomplies, progrès hebdomadaire et score de flux.',
+        fr: 'Analyse tes tâches accomplies, ta progression hebdomadaire et ton score de flux.',
         it: 'Analizza le attività completate, il progresso settimanale e il flow score.',
-        el: 'Αναλύστε ολοκληρωμένες εργασίες, εβδομαδιαία πρόοδο και flow score.'
+        el: 'Ανάλυσε τις ολοκληρωμένες εργασίες, την εβδομαδιαία πρόοδο και το flow score.'
       }
     },
     {
@@ -422,7 +422,7 @@
         de: 'Farben und Kontraste mit über 15 abgestimmten Themes für Tag und Nacht anpassen.',
         en: 'Fine-tune colors and contrast with 15+ curated themes for day and night.',
         es: 'Personaliza colores y contraste con más de 15 temas pensados para tus ojos.',
-        fr: 'Ajustez couleurs et contrastes avec plus de 15 thèmes adaptés jour et nuit.',
+        fr: 'Ajuste couleurs et contrastes avec plus de 15 thèmes adaptés au jour et à la nuit.',
         it: 'Regola colori e contrasti con oltre 15 temi studiati per il comfort visivo.',
         el: 'Προσαρμόστε χρώματα και αντιθέσεις με 15+ επιλεγμένα θέματα ημέρας και νύχτας.'
       }
@@ -434,7 +434,7 @@
         de: 'Zwischen privatem Bereich und Team-Board wechseln, um live zusammenzuarbeiten.',
         en: 'Switch between private workspace and team board for live collaboration.',
         es: 'Alterna entre espacio privado y tablero de equipo para colaborar en tiempo real.',
-        fr: 'Basculez entre espace privé et tableau d\'équipe pour collaborer en direct.',
+        fr: 'Bascule entre espace privé et tableau d\'équipe pour collaborer en direct.',
         it: 'Alterna tra spazio privato e bacheca di squadra per collaborare dal vivo.',
         el: 'Εναλλαγή μεταξύ προσωπικού χώρου και πίνακα ομάδας για ζωντανή συνεργασία.'
       }
@@ -446,9 +446,9 @@
         de: 'Aktuelle Schlagzeilen und Nachrichten mit angenehmer Stimme vorlesen lassen.',
         en: 'Listen to current headlines and briefings read aloud with natural speech.',
         es: 'Escucha los titulares y noticias actuales narrados con voz natural.',
-        fr: 'Écoutez les gros titres et actualités lus à voix haute avec synthèse vocale.',
+        fr: 'Écoute les gros titres et actualités lus à voix haute avec synthèse vocale.',
         it: 'Ascolta i titoli delle notizie letti ad alta voce con sintesi vocale naturale.',
-        el: 'Ακούστε τους τρέχοντες τίτλους ειδήσεων με φυσική φωνητική ανάγνωση.'
+        el: 'Άκου τους τρέχοντες τίτλους ειδήσεων με φυσική φωνητική ανάγνωση.'
       }
     },
     {
@@ -458,9 +458,9 @@
         de: 'Den Fokus-Timer starten, um hochkonzentriert an einer Aufgabe zu arbeiten.',
         en: 'Start the focus timer to work with deep concentration on your task.',
         es: 'Inicia el temporizador de enfoque para trabajar con máxima concentración.',
-        fr: 'Lancez le minuteur de concentration pour travailler avec une attention absolue.',
+        fr: 'Lance le minuteur de concentration pour travailler avec une attention absolue.',
         it: 'Avvia il timer di concentrazione per lavorare con la massima attenzione.',
-        el: 'Ξεκινήστε το χρονόμετρο εστίασης για βαθιά συγκέντρωση στην εργασία σας.'
+        el: 'Ξεκίνα το χρονόμετρο συγκέντρωσης για βαθιά συγκέντρωση στη δουλειά σου.'
       }
     },
     {
@@ -470,9 +470,9 @@
         de: 'Über Aufgaben gleiten, um Prioritäten, Fälligkeiten und Timer aufzudecken.',
         en: 'Hover over tasks to reveal quick actions, priorities and timers.',
         es: 'Pasa el ratón sobre una tarea para ver opciones rápidas, prioridad y temporizador.',
-        fr: 'Survolez les tâches pour découvrir options rapides, priorités et minuteurs.',
+        fr: 'Survole les tâches pour découvrir options rapides, priorités et minuteurs.',
         it: 'Passa sulle attività per scoprire azioni rapide, priorità e timer.',
-        el: 'Περάστε το ποντίκι πάνω από εργασίες για γρήγορες επιλογές, προτεραιότητα και χρονόμετρο.'
+        el: 'Πέρασε το ποντίκι πάνω από τις εργασίες για γρήγορες επιλογές, προτεραιότητα και χρονόμετρο.'
       }
     },
     {
@@ -482,9 +482,9 @@
         de: 'Komplexe Aufgaben in mundgerechte Teil-Schritte für sofortige Klarheit zerlegen.',
         en: 'Break complex tasks down into bite-sized actionable steps for instant clarity.',
         es: 'Divide tareas complejas en pasos pequeños y accionables para ganar claridad.',
-        fr: 'Décomposez les tâches complexes en étapes simples pour une clarté immédiate.',
+        fr: 'Décompose les tâches complexes en étapes simples pour une clarté immédiate.',
         it: 'Scomponi compiti complessi in piccoli passaggi per la massima chiarezza.',
-        el: 'Χωρίστε σύνθετες εργασίες σε απλά βήματα για άμεση σαφήνεια.'
+        el: 'Χώρισε τις σύνθετες εργασίες σε απλά βήματα για άμεση σαφήνεια.'
       }
     },
     {
@@ -494,9 +494,9 @@
         de: 'Aufgaben per Drag & Drop mit der Maus nahtlos in deinen Listen anordnen.',
         en: 'Reorder tasks seamlessly across lists with fluid mouse drag & drop.',
         es: 'Organiza tareas arrastrando y soltando con el ratón de forma totalmente fluida.',
-        fr: 'Réorganisez vos tâches de façon fluide par simple glisser-déposer.',
+        fr: 'Réorganise tes tâches de façon fluide par simple glisser-déposer.',
         it: 'Riordina le attività trascinandole con il mouse in modo fluido e naturale.',
-        el: 'Ταξινομήστε εργασίες με ομαλό σύρσιμο και απόθεση (Drag & Drop).'
+        el: 'Ταξινόμησε εργασίες με ομαλό σύρσιμο και απόθεση (Drag & Drop).'
       }
     },
     {
@@ -506,7 +506,7 @@
         de: 'Versehentlich gelöschte oder veränderte Aufgaben sofort wiederherstellen.',
         en: 'Instantly restore accidentally deleted or changed tasks with full history.',
         es: 'Restaura al instante cualquier tarea borrada o modificada por error.',
-        fr: 'Restaurez immédiatement toute tâche supprimée ou modifiée par erreur.',
+        fr: 'Restaure immédiatement toute tâche supprimée ou modifiée par erreur.',
         it: 'Ripristina subito qualsiasi attività cancellata o modificata per errore.',
         el: 'Επαναφέρετε αμέσως εργασίες που διαγράφηκαν ή άλλαξαν κατά λάθος.'
       }

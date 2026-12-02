@@ -223,7 +223,7 @@ function stopAmbientSound(silent = false) {
   
   if (!silent) {
     const toastLabel = (typeof tr === 'function')
-      ? tr({ de: 'Focus Sound gestoppt ⏹️', en: 'Focus Sound stopped ⏹️', es: 'Sonido de enfoque detenido ⏹️', el: 'Ήχος εστίασης σταμάτησε ⏹️' })
+      ? tr({ de: 'Focus Sound gestoppt ⏹️', en: 'Focus Sound stopped ⏹️', es: 'Sonido de enfoque detenido ⏹️', el: 'Ήχος συγκέντρωσης σταμάτησε ⏹️' })
       : 'Focus Sound gestoppt ⏹️';
     if (typeof showToast === 'function') showToast(toastLabel);
   }

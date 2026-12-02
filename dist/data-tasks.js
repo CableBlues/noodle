@@ -276,7 +276,7 @@ const ROUTINE_PRESETS = [
       es: 'Claridad y Enfoque Zen',
       fr: 'Clarté & Focus Calme',
       it: 'Chiarezza & Focus Calmo',
-      el: 'Διαύγεια & Ήρεμη Εστίαση'
+      el: 'Διαύγεια & Ήρεμη Συγκέντρωση'
     },
     tagline: {
       de: 'Klare Micro-Steps, niedrige Hürden & schnelle Momentum-Erfolge',
@@ -444,7 +444,7 @@ const TASK_SUGGESTIONS_CATALOG = {
       es: '🎯 Enfoque, Trabajo y Estudio',
       fr: '🎯 Focus, Travail & Études',
       it: '🎯 Focus, Lavoro & Studio',
-      el: '🎯 Εστίαση, Εργασία & Μελέτη'
+      el: '🎯 Συγκέντρωση, Εργασία & Μελέτη'
     },
     items: [
       { de: 'Wichtigste Aufgabe (Fokus)', en: 'Key Priority (Focus)', es: 'Prioridad clave (Foco)', fr: 'Priorité clé (Focus)', it: 'Priorità chiave (Focus)', el: 'Κύρια προτεραιότητα (Focus)' },

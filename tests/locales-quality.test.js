@@ -21,7 +21,7 @@ describe('Übersetzungsqualität', () => {
     it: /\b(Lei|Suo|Sua|Suoi|Sue)\b/,
     es: /\b(usted|ustedes)\b/,
     el: /\b(σας|εσείς)\b/,
-    fr: /\b(vous|votre|vos)\b(?<!rendez-vous)/i,
+    fr: /\b(vous|votre|vos|veuillez|voulez)\b/i,
   };
   for (const [lang, re] of Object.entries(formal)) {
     it(`${lang}: Du-Form statt Sie-Form`, () => {

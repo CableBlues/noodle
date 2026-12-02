@@ -136,7 +136,7 @@
     {
       de: "🚀 Einfach anfangen (2-Minuten-Regel)!",
       en: "🚀 Just start (2-minute rule)!",
-      fr: "🚀 Commencez simplement (règle des 2 minutes) !",
+      fr: "🚀 Commence simplement (règle des 2 minutes) !",
       it: "🚀 Inizia e basta (regola dei 2 minuti)!",
       es: "🚀 ¡Solo empieza (regla de los 2 minutos)!",
       el: "🚀 Απλώς ξεκίνα (κανόνας των 2 λεπτών)!"
@@ -144,7 +144,7 @@
     {
       de: "☕ Hol dir ein Glas Wasser / Tee & los!",
       en: "☕ Grab a glass of water / tea & go!",
-      fr: "☕ Prenez un verre d'eau / thé et c'est parti !",
+      fr: "☕ Prends un verre d'eau / thé et c'est parti !",
       it: "☕ Prendi un bicchiere d'acqua / tè e vai!",
       es: "☕ ¡Toma un vaso de agua / té y listo!",
       el: "☕ Πάρε ένα ποτήρι νερό / τσάι και ξεκίνα!"
@@ -152,7 +152,7 @@
     {
       de: "🎧 Lieblings-Beat anmachen & 10 Min Power!",
       en: "🎧 Put on your favorite beat & 10 min power!",
-      fr: "🎧 Mettez votre musique préférée & 10 min de boost !",
+      fr: "🎧 Mets ta musique préférée & 10 min de boost !",
       it: "🎧 Metti il tuo brano preferito & 10 min di energia!",
       es: "🎧 ¡Pon tu música favorita y 10 min de energía!",
       el: "🎧 Βάλε το αγαπημένο σου κομμάτι & 10 λεπτά δυναμικά!"
@@ -160,7 +160,7 @@
     {
       de: "✂️ Zerlege die Aufgabe in 3 Mini-Schritte!",
       en: "✂️ Break the task down into 3 mini steps!",
-      fr: "✂️ Découpez la tâche en 3 mini-étapes !",
+      fr: "✂️ Découpe la tâche en 3 mini-étapes !",
       it: "✂️ Dividi il compito in 3 mini-passaggi!",
       es: "✂️ ¡Divide la tarea en 3 mini pasos!",
       el: "✂️ Σπάσε την εργασία σε 3 μικρά βήματα!"
@@ -176,7 +176,7 @@
     {
       de: "🎲 Würfeln: Gerade Zahl = Jetzt machen, Ungerade = 5 Min Dehnen!",
       en: "🎲 Roll dice: Even = Do now, Odd = 5 min stretch!",
-      fr: "🎲 Lancez les dés : Pair = Faire maintenant, Impair = 5 min d'étirements !",
+      fr: "🎲 Lance les dés : Pair = Faire maintenant, Impair = 5 min d'étirements !",
       it: "🎲 Lancia il dado: Pari = Fai ora, Dispari = 5 min stretching!",
       es: "🎲 Tira los dados: Par = Hazlo ya, Impar = ¡5 min de estiramiento!",
       el: "🎲 Ρίξε ζάρι: Ζυγός = Κάν' το τώρα, Μονός = 5 λεπτά τέντωμα!"
@@ -2995,7 +2995,7 @@
                 </button>
               </div>
               <div id="humor-decision-output" class="p-1 rounded-xl bg-black/40 border border-purple-500/20 text-[10.5px] text-purple-200 font-medium min-h-[38px] flex items-center justify-center text-center">
-                ${tr({ de: "Klicke auf Würfeln für einen Impuls!", en: "Click roll for a quick nudge!", fr: "Cliquez sur lancer pour une impulsion !", it: "Clicca per lanciare un impulso!", es: "¡Haz clic para obtener un impulso!", el: "Κάνε κλικ στο ζάρι για ώθηση!" })}
+                ${tr({ de: "Klicke auf Würfeln für einen Impuls!", en: "Click roll for a quick nudge!", fr: "Clique sur lancer pour une impulsion !", it: "Clicca per lanciare un impulso!", es: "¡Haz clic para obtener un impulso!", el: "Κάνε κλικ στο ζάρι για ώθηση!" })}
               </div>
             </div>
           </div>

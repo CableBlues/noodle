@@ -734,20 +734,20 @@ function startSafeSpaceBreathCycle() {
   if (currentBreathPattern === '478') {
     // 4-7-8 Breathing (4s Inhale, 7s Hold, 8s Exhale)
     const run478 = () => {
-      text.innerText = tr({ de: "Einatmen (Nase)", en: "Inhale (Nose)", fr: "Inspirez (Nez)", it: "Inspira (Naso)", es: "Inhala (Nariz)", el: "Εισπνοή (Μύτη)" });
+      text.innerText = tr({ de: "Einatmen (Nase)", en: "Inhale (Nose)", fr: "Inspire (Nez)", it: "Inspira (Naso)", es: "Inhala (Nariz)", el: "Εισπνοή (Μύτη)" });
       if (countEl) countEl.innerText = "4s";
       circle.style.transform = "scale(1.4)";
       circle.style.borderColor = "rgba(20, 184, 166, 0.9)";
       circle.style.backgroundColor = "rgba(20, 184, 166, 0.18)";
 
       safeSpaceBreathTimeout = setTimeout(() => {
-        text.innerText = tr({ de: "Anhalten (Sanft)", en: "Hold (Gently)", fr: "Bloquez (Doux)", it: "Trattieni (Dolce)", es: "Mantén (Suave)", el: "Κράτημα (Απαλά)" });
+        text.innerText = tr({ de: "Anhalten (Sanft)", en: "Hold (Gently)", fr: "Bloque (Doux)", it: "Trattieni (Dolce)", es: "Mantén (Suave)", el: "Κράτημα (Απαλά)" });
         if (countEl) countEl.innerText = "7s";
         circle.style.borderColor = "rgba(245, 158, 11, 0.8)";
         circle.style.backgroundColor = "rgba(245, 158, 11, 0.15)";
 
         safeSpaceBreathTimeout = setTimeout(() => {
-          text.innerText = tr({ de: "Langsam Ausatmen (Mund)", en: "Slow Exhale (Mouth)", fr: "Expirez lentement (Bouche)", it: "Espira lentamente (Bocca)", es: "Exhala lento (Boca)", el: "Εκπνοή αργά (Στόμα)" });
+          text.innerText = tr({ de: "Langsam Ausatmen (Mund)", en: "Slow Exhale (Mouth)", fr: "Expire lentement (Bouche)", it: "Espira lentamente (Bocca)", es: "Exhala lento (Boca)", el: "Εκπνοή αργά (Στόμα)" });
           if (countEl) countEl.innerText = "8s";
           circle.style.transform = "scale(0.9)";
           circle.style.borderColor = "rgba(99, 102, 241, 0.7)";
@@ -761,13 +761,13 @@ function startSafeSpaceBreathCycle() {
   } else if (currentBreathPattern === 'sigh') {
     // Physiological Sigh (2s Inhale, 1s Top-up Inhale, 6s Slow Exhale)
     const runSigh = () => {
-      text.innerText = tr({ de: "1. Tief Einatmen", en: "1. Deep Inhale", fr: "1. Inspirez", it: "1. Inspira a fondo", es: "1. Inhala profundo", el: "1. Βαθιά Εισπνοή" });
+      text.innerText = tr({ de: "1. Tief Einatmen", en: "1. Deep Inhale", fr: "1. Inspire", it: "1. Inspira a fondo", es: "1. Inhala profundo", el: "1. Βαθιά Εισπνοή" });
       if (countEl) countEl.innerText = "2s";
       circle.style.transform = "scale(1.25)";
       circle.style.borderColor = "rgba(20, 184, 166, 0.8)";
 
       safeSpaceBreathTimeout = setTimeout(() => {
-        text.innerText = tr({ de: "2. Nochmal nachatmen!", en: "2. Top-up Inhale!", fr: "2. Complétez !", it: "2. Riempi ancora!", es: "2. ¡Inhala más!", el: "2. Συμπληρώστε!" });
+        text.innerText = tr({ de: "2. Nochmal nachatmen!", en: "2. Top-up Inhale!", fr: "2. Complète !", it: "2. Riempi ancora!", es: "2. ¡Inhala más!", el: "2. Συμπληρώστε!" });
         if (countEl) countEl.innerText = "1s";
         circle.style.transform = "scale(1.45)";
         circle.style.borderColor = "rgba(137, 207, 240, 0.9)";
@@ -786,20 +786,20 @@ function startSafeSpaceBreathCycle() {
   } else {
     // 4-4-4 Box Breathing (Navy SEAL 4s Inhale, 4s Hold, 4s Exhale, 4s Hold)
     const run444 = () => {
-      text.innerText = tr({ de: "Einatmen...", en: "Inhale...", fr: "Inspirez...", it: "Inspira...", es: "Inhala...", el: "Εισπνοή..." });
+      text.innerText = tr({ de: "Einatmen...", en: "Inhale...", fr: "Inspire...", it: "Inspira...", es: "Inhala...", el: "Εισπνοή..." });
       if (countEl) countEl.innerText = "4s";
       circle.style.transform = "scale(1.35)";
       circle.style.borderColor = "rgba(20, 184, 166, 0.9)";
       circle.style.backgroundColor = "rgba(20, 184, 166, 0.15)";
 
       safeSpaceBreathTimeout = setTimeout(() => {
-        text.innerText = tr({ de: "Anhalten...", en: "Hold...", fr: "Bloquez...", it: "Trattieni...", es: "Mantén...", el: "Κράτημα..." });
+        text.innerText = tr({ de: "Anhalten...", en: "Hold...", fr: "Bloque...", it: "Trattieni...", es: "Mantén...", el: "Κράτημα..." });
         if (countEl) countEl.innerText = "4s";
         circle.style.borderColor = "rgba(245, 158, 11, 0.8)";
         circle.style.backgroundColor = "rgba(245, 158, 11, 0.15)";
 
         safeSpaceBreathTimeout = setTimeout(() => {
-          text.innerText = tr({ de: "Ausatmen...", en: "Exhale...", fr: "Expirez...", it: "Espira...", es: "Exhala...", el: "Εκπνοή..." });
+          text.innerText = tr({ de: "Ausatmen...", en: "Exhale...", fr: "Expire...", it: "Espira...", es: "Exhala...", el: "Εκπνοή..." });
           if (countEl) countEl.innerText = "4s";
           circle.style.transform = "scale(0.92)";
           circle.style.borderColor = "rgba(20, 184, 166, 0.5)";
