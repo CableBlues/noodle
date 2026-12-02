@@ -9,7 +9,10 @@
       try {
         var shortSide = Math.min(screen.width, screen.height);
         var touch = (navigator.maxTouchPoints || 0) > 0;
-        if (touch && shortSide >= 600 && shortSide < 1024) {
+        var shortInner = Math.min(window.innerWidth || 0, window.innerHeight || 0);
+        var ua = navigator.userAgent || '';
+        var isPhoneUA = /iPhone|iPod/.test(ua) || (/Android/.test(ua) && /Mobile/.test(ua));
+        if (touch && !isPhoneUA && shortSide >= 600 && shortSide < 1024 && shortInner >= 600) {
           var m = document.querySelector('meta[name="viewport"]');
           if (m) m.setAttribute('content', 'width=1024, viewport-fit=cover');
         }
