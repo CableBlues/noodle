@@ -192,18 +192,21 @@ class GuidedSession {
 
     switch (id) {
       case 'root': {
+        const next = this._openTasks()[0];
         const options = [
           { id: 'add_task', label: T(L('Aufgabe hinzufügen', 'Add a task', 'Ajouter une tâche', 'Aggiungi un compito', 'Añadir una tarea', 'Προσθήκη εργασίας')), aliases: ['neue aufgabe', 'aufgabe', 'task', 'to do', 'todo'] },
           { id: 'add_note', label: T(L('Notiz festhalten', 'Write a note', 'Écrire une note', 'Scrivi una nota', 'Escribir una nota', 'Γράψε σημείωση')), aliases: ['notiz', 'note', 'merken', 'aufschreiben'] },
           { id: 'complete', label: T(L('Etwas abhaken', 'Tick something off', 'Cocher quelque chose', 'Spunta qualcosa', 'Marcar algo como hecho', 'Σημείωσε κάτι ως έτοιμο')), aliases: ['erledigt', 'abhaken', 'fertig', 'done', 'complete'] },
-          { id: 'whatnow', label: T(L('Was soll ich jetzt tun?', 'What should I do now?', 'Que faire maintenant ?', 'Cosa faccio ora?', '¿Qué hago ahora?', 'Τι να κάνω τώρα;')), aliases: ['was nun', 'was jetzt', 'vorschlag', 'what now'] },
+                    { id: 'whatnow', label: T(L('Was soll ich jetzt tun?', 'What should I do now?', 'Que faire maintenant ?', 'Cosa faccio ora?', '¿Qué hago ahora?', 'Τι να κάνω τώρα;')), aliases: ['was nun', 'was jetzt', 'vorschlag', 'what now'] },
           { id: 'timer', label: T(L('Timer', 'Timer', 'Minuteur', 'Timer', 'Temporizador', 'Χρονόμετρο')), aliases: ['uhr', 'fokus', 'focus'] },
           { id: 'open', label: T(L('Etwas öffnen', 'Open something', 'Ouvrir quelque chose', 'Apri qualcosa', 'Abrir algo', 'Άνοιγμα')), aliases: ['offnen', 'open', 'bereich'] },
-          cancel
+          { id: 'cancel', role: 'cancel', label: T(L('Zur normalen Ansicht', 'Go to the normal view', 'Vers la vue normale', 'Alla vista normale', 'A la vista normal', 'Στην κανονική προβολή')) }
         ];
+        const ask = T(L('Was möchtest du tun?', 'What would you like to do?', 'Que veux-tu faire ?', 'Cosa vuoi fare?', '¿Qué quieres hacer?', 'Τι θέλεις να κάνεις;'));
+        const nextLead = next && next.task ? T(L(`Dein nächster Schritt: „${next.task}“.`, `Your next step: “${next.task}”.`, `Ta prochaine étape : « ${next.task} ».`, `Il tuo prossimo passo: «${next.task}».`, `Tu siguiente paso: «${next.task}».`, `Το επόμενο βήμα σου: «${next.task}».`)) + ' ' : '';
         return {
           id, type: 'choice', options,
-          question: T(L('Was möchtest du tun?', 'What would you like to do?', 'Que veux-tu faire ?', 'Cosa vuoi fare?', '¿Qué quieres hacer?', 'Τι θέλεις να κάνεις;'))
+          question: nextLead + ask
         };
       }
       case 'text': {
@@ -417,7 +420,7 @@ const GuidedAssistantLogic = {
 const GuidedAssistant = {
   session: null,
   root: null,
-  prefs: { speak: true, listen: false },
+  prefs: { speak: true, listen: false, startView: true },
   recognition: null,
   listenTries: 0,
   voiceControlWasActive: false,
@@ -432,7 +435,7 @@ const GuidedAssistant = {
       const raw = window.localStorage.getItem('noodle_guided_prefs');
       if (raw) {
         const p = JSON.parse(raw);
-        this.prefs = { speak: p.speak !== false, listen: p.listen === true };
+        this.prefs = { speak: p.speak !== false, listen: p.listen === true, startView: p.startView !== false };
       }
     } catch (e) { /* Speicher nicht verfügbar */ }
   },
@@ -530,7 +533,7 @@ const GuidedAssistant = {
     const overlay = this._el('div', { id: 'guided-assistant', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ga-question' });
     const card = this._el('div', { class: 'ga-card' });
     const head = this._el('div', { class: 'ga-head' });
-    head.appendChild(this._el('span', { class: 'ga-title' }, '🧭 ' + this._tr(L('Geführter Assistent', 'Guided assistant', 'Assistant guidé', 'Assistente guidato', 'Asistente guiado', 'Καθοδηγούμενος βοηθός'))));
+    head.appendChild(this._el('span', { class: 'ga-title' }, this._tr(L('Noodle Assistent', 'Noodle assistant', 'Assistant Noodle', 'Assistente Noodle', 'Asistente Noodle', 'Βοηθός Noodle'))));
     const closeBtn = this._el('button', { type: 'button', class: 'ga-icon', 'aria-label': this._tr(L('Schließen', 'Close', 'Fermer', 'Chiudi', 'Cerrar', 'Κλείσιμο')) }, '✕');
     closeBtn.addEventListener('click', () => this.close());
     head.appendChild(closeBtn);
@@ -549,6 +552,12 @@ const GuidedAssistant = {
       this._updateFooter();
       if (this.prefs.speak) this._speakCurrent();
     });
+    const startBtn = this._el('button', { type: 'button', id: 'ga-startview', class: 'ga-chip', 'aria-pressed': String(this.prefs.startView) });
+    startBtn.addEventListener('click', () => {
+      this.prefs.startView = !this.prefs.startView;
+      this._savePrefs();
+      this._updateFooter();
+    });
     const listenBtn = this._el('button', { type: 'button', id: 'ga-listen', class: 'ga-chip', 'aria-pressed': String(this.prefs.listen) });
     listenBtn.addEventListener('click', () => {
       if (!this._recognitionSupported()) {
@@ -565,6 +574,7 @@ const GuidedAssistant = {
     foot.appendChild(speakBtn);
     foot.appendChild(listenBtn);
     foot.appendChild(repeatBtn);
+    foot.appendChild(startBtn);
     card.appendChild(foot);
 
     overlay.appendChild(card);
@@ -599,7 +609,11 @@ const GuidedAssistant = {
       '#guided-assistant .ga-chip{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font-size:14px;cursor:pointer}',
       '#guided-assistant .ga-chip[aria-pressed="true"]{background:rgba(129,140,248,.28);border-color:#818cf8}',
       '#guided-assistant .ga-listening{color:#fb7185;font-weight:600}',
-      '#guided-assistant-btn{position:fixed;left:64px;bottom:12px;z-index:99990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(20,20,30,.85);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}',
+      '#guided-assistant-btn{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99990;width:68px;height:68px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(99,102,241,.55)}',
+      '#guided-assistant-btn:hover{filter:brightness(1.1)}#guided-assistant-btn:active{transform:translateX(-50%) scale(.95)}',
+      '#guided-assistant-btn svg{width:34px;height:34px}',
+      '@media (max-width:768px){#guided-assistant-btn{bottom:132px;width:64px;height:64px}}',
+      '#voice-control-btn{display:none!important}',
       '@media (max-width:768px){#guided-assistant{padding-bottom:88px;align-items:flex-start;padding-top:12px}#guided-assistant .ga-card{max-height:calc(100vh - 100px)}}',
       '@media (prefers-reduced-motion:no-preference){#guided-assistant .ga-card{animation:gaIn .18s ease-out}@keyframes gaIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}'
     ].join('');
@@ -613,6 +627,11 @@ const GuidedAssistant = {
     speakBtn.setAttribute('aria-pressed', String(this.prefs.speak));
     speakBtn.textContent = (this.prefs.speak ? '🔊 ' : '🔇 ') + this._tr(L('Vorlesen', 'Read aloud', 'Lecture', 'Lettura', 'Leer en voz alta', 'Ανάγνωση'));
     listenBtn.setAttribute('aria-pressed', String(this.prefs.listen));
+    const startBtn = this.root.querySelector('#ga-startview');
+    if (startBtn) {
+      startBtn.setAttribute('aria-pressed', String(this.prefs.startView));
+      startBtn.textContent = (this.prefs.startView ? '✅ ' : '⬜ ') + this._tr(L('Beim Start zeigen', 'Show at start', 'Afficher au démarrage', 'Mostra all’avvio', 'Mostrar al iniciar', 'Εμφάνιση στην εκκίνηση'));
+    }
     listenBtn.textContent = '🎙️ ' + this._tr(L('Per Sprache antworten', 'Answer by voice', 'Répondre à voix haute', 'Rispondi a voce', 'Responder por voz', 'Απάντηση με φωνή'));
   },
 
@@ -841,11 +860,27 @@ const GuidedAssistant = {
     const btn = document.createElement('button');
     btn.id = 'guided-assistant-btn';
     btn.type = 'button';
-    btn.textContent = '🧭';
-    btn.setAttribute('aria-label', this._tr(L('Geführter Assistent', 'Guided assistant', 'Assistant guidé', 'Assistente guidato', 'Asistente guiado', 'Καθοδηγούμενος βοηθός')));
-    btn.title = this._tr(L('Geführter Assistent: ich frage, du antwortest (Strg+Umschalt+G)', 'Guided assistant: I ask, you answer (Ctrl+Shift+G)'));
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><rect x="9.5" y="7" width="5" height="7" rx="2.5"/><path d="M8 12.5a4 4 0 0 0 8 0M12 16.5V18"/></svg>';
+    btn.setAttribute('aria-label', this._tr(L('Noodle Assistent', 'Noodle assistant', 'Assistant Noodle', 'Assistente Noodle', 'Asistente Noodle', 'Βοηθός Noodle')));
+    btn.title = this._tr(L('Noodle Assistent: sprechen oder tippen, ich führe dich Schritt für Schritt (Strg+Umschalt+G)', 'Noodle assistant: speak or type, I guide you step by step (Ctrl+Shift+G)', 'Assistant Noodle : parle ou tape, je te guide pas à pas (Ctrl+Maj+G)', 'Assistente Noodle: parla o scrivi, ti guido passo dopo passo (Ctrl+Maiusc+G)', 'Asistente Noodle: habla o escribe, te guío paso a paso (Ctrl+Mayús+G)', 'Βοηθός Noodle: μίλα ή γράψε, σε καθοδηγώ βήμα βήμα (Ctrl+Shift+G)'));
     btn.addEventListener('click', () => GuidedAssistant.open());
     document.body.appendChild(btn);
+    this._maybeAutoOpen();
+  },
+
+  /** Ruhige Startansicht: einmal pro Sitzung, abschaltbar, nie in Tests/Automatisierung. */
+  _maybeAutoOpen() {
+    try {
+      if (typeof navigator === 'undefined' || navigator.webdriver || /happy-dom|jsdom/i.test(navigator.userAgent || '')) return;
+      if (window.sessionStorage.getItem('noodle_ga_start_shown')) return;
+      this._loadPrefs();
+      if (!this.prefs.startView) return;
+      window.sessionStorage.setItem('noodle_ga_start_shown', '1');
+      setTimeout(() => {
+        const blocking = document.querySelector('#onboarding-modal:not(.hidden), #modal-onboarding:not(.hidden)');
+        if (!blocking && !this.isOpen()) this.open();
+      }, 1800);
+    } catch (e) { /* Speicher nicht verfügbar */ }
   }
 };
 
