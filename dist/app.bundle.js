@@ -4388,11 +4388,9 @@ StartupWMClass=noodle-studio
         <!-- TOP BAR: Brand, Stage Tracker & Close -->
         <div class="flex items-center justify-between border-b border-white/10 pb-3 relative z-10">
           <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-300 shadow-sm shrink-0">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </div>
+            <img src="logo-noodle.png" alt="Noodle Studio" class="h-9 sm:h-10 w-auto shrink-0 object-contain" />
             <div>
-              <span class="text-[11px] font-extrabold tracking-wider text-purple-300 font-display uppercase">NOODLE STUDIO</span>
+              <span class="text-[11px] font-extrabold tracking-wider text-purple-300 font-display uppercase">STUDIO</span>
               <span class="text-xs text-zinc-400 ml-1.5 hidden sm:inline">\xB7 Interactive Tour & Workspace Guide</span>
             </div>
           </div>
