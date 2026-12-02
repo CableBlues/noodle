@@ -1,0 +1,32 @@
+name: Android APK (manuell)
+
+# Baut eine Debug-APK aus dem fertigen dist-Ordner (Capacitor). Nur von Hand startbar,
+# beeinflusst weder Deployment noch Releases. Die APK ist debug-signiert (zum Testen/Sideloaden).
+on:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Capacitor installieren (nur im Build, nicht im Projekt)
+        run: npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+      - name: Android-Projekt erzeugen
+        run: |
+          npx cap add android
+          npx cap sync android
+      - name: Debug-APK bauen
+        working-directory: android
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noodle-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk

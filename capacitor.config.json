@@ -1,0 +1,6 @@
+{
+  "appId": "io.github.cableblues.noodle",
+  "appName": "Noodle Studio",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}
