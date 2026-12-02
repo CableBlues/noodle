@@ -1248,7 +1248,7 @@ window.triggerConfetti = triggerConfetti;
 
 function showPraise() {
   const lang = typeof currentLang !== 'undefined' ? currentLang : 'de';
-  const todayISO = new Date().toISOString().split('T')[0];
+  const todayISO = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   
   // Zähle die heute erledigten Aufgaben
   const doneItems = (typeof state !== 'undefined' && state && state.done) ? state.done : ((typeof window !== 'undefined' && window.state && window.state.done) ? window.state.done : []);

@@ -542,6 +542,25 @@ function trackAllListsClear(ws = 'private', curItems = {}, curDone = []) {
 
 
 
+/**
+ * Dauerhaftes Erledigt-Protokoll für die Statistik. Die Erledigt-Spalten werden täglich/wöchentlich
+ * geleert; die Statistik darf dadurch keine Historie verlieren.
+ */
+function logCompletion(entry) {
+  try {
+    const s = (typeof window !== 'undefined' && window.state) ? window.state : (typeof state !== 'undefined' ? state : null);
+    if (!s || !entry) return;
+    if (!Array.isArray(s.completionLog)) s.completionLog = [];
+    const key = entry.id || `${entry.date}|${entry.time}|${entry.task}`;
+    if (s.completionLog.some(e => (e.id || `${e.date}|${e.time}|${e.task}`) === key)) return;
+    s.completionLog.push({ id: entry.id, task: entry.task, origin: entry.origin, date: entry.date, time: entry.time, ws: s.activeWorkspace || 'private' });
+    const MAX = 6000;
+    if (s.completionLog.length > MAX) s.completionLog.splice(0, s.completionLog.length - MAX);
+  } catch (e) { /* Statistik darf nie das Abhaken blockieren */ }
+}
+if (typeof window !== 'undefined') window.logCompletion = logCompletion;
+if (typeof globalThis !== 'undefined') globalThis.logCompletion = logCompletion;
+
 function getYearAndWeek(date = new Date()) {
   const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
   const dayNum = d.getUTCDay() || 7;
@@ -602,7 +621,7 @@ function migrateState(raw, lang) {
   const initWeekly = hasCustomWeekly ? customDefaults.weekly : (localizedDefaults.weekly || []);
   const initOccasionally = hasCustomOccasional ? customDefaults.occasionally : (localizedDefaults.occasionally || []);
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const currentWeekStr = getYearAndWeek(new Date());
 
   if (!raw || typeof raw !== 'object') {
@@ -2092,7 +2111,7 @@ if (typeof globalThis !== 'undefined') {
 }
 
 function handleSaveJson() {
-  const today = state.lastDate || new Date().toISOString().split('T')[0];
+  const today = state.lastDate || new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = `flow-backup-${today}.json`; a.click();
@@ -2173,7 +2192,7 @@ function checkOccasionalAufräumen(s) {
   if (isDeleted || isCleared) return;
 
   if (!hasClean) {
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
     if (!s.lastOccasionalAufräumenDoneDate) {
       s.items.occasionally.push('Aufräumen');
     } else {
@@ -2259,7 +2278,7 @@ function reloadDailyTasks(isAuto = false) {
   // 3. Gelegentlich Aufräumen (jeden 3. Tag wenn gelöscht)
   checkOccasionalAufräumen(currentState);
 
-  currentState.lastDate = new Date().toISOString().split('T')[0];
+  currentState.lastDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   saveState();
   if (typeof renderApp === 'function') renderApp();
   if (typeof populateHelperTaskSelect === 'function') populateHelperTaskSelect();
@@ -2341,7 +2360,7 @@ function checkAutoRollovers() {
   if (!currentState) return;
 
   const now = new Date();
-  const todayISO = now.toISOString().split('T')[0];
+  const todayISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const currentWeekStr = getYearAndWeek(now);
 
   let stateModified = false;
@@ -2355,7 +2374,10 @@ function checkAutoRollovers() {
   }
 
   // 2. Wöchentlicher Rollover für Haushalt (weekly) & Wöchentlicher automatischer Bericht
-  if (currentState.lastWeeklyResetWeek && currentState.lastWeeklyResetWeek !== currentWeekStr) {
+  if (!currentState.lastWeeklyResetWeek) {
+    currentState.lastWeeklyResetWeek = currentWeekStr;
+    stateModified = true;
+  } else if (currentState.lastWeeklyResetWeek !== currentWeekStr) {
     if (typeof generateReportContent === 'function' && typeof triggerAutomaticDownload === 'function') {
       try {
         const lastWeek = currentState.lastWeeklyResetWeek;

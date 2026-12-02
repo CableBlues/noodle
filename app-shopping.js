@@ -785,7 +785,7 @@ function handleAddPantryItem(explicitName = null, options = {}) {
         unit,
         dept,
         expiresAt,
-        addedAt: new Date().toISOString().split('T')[0]
+        addedAt: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0]
       });
     }
   });

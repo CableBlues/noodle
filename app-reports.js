@@ -9,6 +9,24 @@
 
 var currentZenTaskInfo = (typeof window !== 'undefined' && window.currentZenTaskInfo) || null;
 
+/** Alle erledigten Einträge aller Arbeitsbereiche: Protokoll + aktuell sichtbare Erledigt-Spalten (ohne Doppelte). */
+function getCompletionHistory() {
+  const seen = new Set();
+  const out = [];
+  const add = (e) => {
+    if (!e || typeof e !== 'object') return;
+    const k = e.id || `${e.date}|${e.time}|${e.task}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    out.push(e);
+  };
+  (state.completionLog || []).forEach(add);
+  [state.done, state.workDone, state.studyDone].forEach(list => (Array.isArray(list) ? list : []).forEach(add));
+  return out;
+}
+if (typeof window !== 'undefined') window.getCompletionHistory = getCompletionHistory;
+if (typeof globalThis !== 'undefined') globalThis.getCompletionHistory = getCompletionHistory;
+
 function adjustPanelPosition(el, panelName) {
   if (!el || typeof window === 'undefined' || typeof document === 'undefined') return;
 
@@ -456,12 +474,12 @@ function renderWeeklyChart(targetElementId = 'report-weekly-chart', totalElement
 
   const lang = typeof currentLang !== 'undefined' ? currentLang : (typeof state !== 'undefined' && state?.settings?.language ? state.settings.language : 'de');
   for (let i = 6; i >= 0; i--) {
-    const d = new Date(); d.setDate(now.getDate() - i); const iso = d.toISOString().split('T')[0];
+    const d = new Date(); d.setDate(now.getDate() - i); const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
     last7Days.push({ date: iso, label: weekdaysShort[lang]?.[d.getDay()] || weekdaysShort['de']?.[d.getDay()] || weekdaysShort['en'][d.getDay()], count: 0 });
   }
 
   let totalWeekCount = 0;
-  (state.done || []).forEach(item => {
+  getCompletionHistory().forEach(item => {
     const found = last7Days.find(day => day.date === item.date);
     if (found) { found.count++; totalWeekCount++; }
   });
@@ -477,7 +495,7 @@ function renderWeeklyChart(targetElementId = 'report-weekly-chart', totalElement
   const maxCount = Math.max(...last7Days.map(d => d.count), 4);
   last7Days.forEach(day => {
     const pct = Math.max(8, (day.count / maxCount) * 100);
-    const isToday = day.date === now.toISOString().split('T')[0];
+    const isToday = day.date === new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
     const barCol = isToday ? 'bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.5)]' : 'bg-[#00f2ff] hover:bg-emerald-400';
     const barBg = isToday ? 'bg-emerald-500/20 border-emerald-400/40' : 'bg-white/[0.04] border-white/10';
     const barWrapper = document.createElement('div');
@@ -531,11 +549,11 @@ function updateReportPanel() {
   }
 
   const now = new Date();
-  const todayISO = now.toISOString().split('T')[0];
-  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  const todayISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+  const sevenDaysAgo = new Date((now.getTime() - 7 * 24 * 60 * 60 * 1000) - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
+  const thirtyDaysAgo = new Date((now.getTime() - 30 * 24 * 60 * 60 * 1000) - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   
-  let filteredDone = state.done || [];
+  let filteredDone = getCompletionHistory();
   if (reportTimeframe === 'today') {
     filteredDone = filteredDone.filter(item => item.date === todayISO);
   } else if (reportTimeframe === 'week') {
@@ -650,11 +668,11 @@ let activeDashboardDoneList = [];
 
 function renderDashboardView() {
   const now = new Date();
-  const todayISO = now.toISOString().split('T')[0];
-  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  const todayISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+  const sevenDaysAgo = new Date((now.getTime() - 7 * 24 * 60 * 60 * 1000) - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
+  const thirtyDaysAgo = new Date((now.getTime() - 30 * 24 * 60 * 60 * 1000) - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
 
-  let doneList = state.done || [];
+  let doneList = getCompletionHistory();
   if (dashboardTimeframe === 'today') {
     doneList = doneList.filter(item => item.date === todayISO);
   } else if (dashboardTimeframe === 'week') {
@@ -783,15 +801,15 @@ function copyComprehensiveReportText() {
 function generateComprehensiveReportText() {
   const now = new Date();
   const dateStr = now.toLocaleDateString(currentLang === 'de' ? 'de-DE' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-  const todayISO = now.toISOString().split('T')[0];
+  const todayISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const dayOfWeek = now.getDay();
   const distanceToMonday = (dayOfWeek + 6) % 7;
   const mondayDate = new Date(now.getTime() - distanceToMonday * 24 * 60 * 60 * 1000);
-  const mondayISO = mondayDate.toISOString().split('T')[0];
-  const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-  const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  const mondayISO = new Date(mondayDate.getTime() - mondayDate.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+  const sevenDaysAgo = new Date((now.getTime() - 7 * 24 * 60 * 60 * 1000) - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
+  const thirtyDaysAgo = new Date((now.getTime() - 30 * 24 * 60 * 60 * 1000) - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
 
-  const doneAll = state.done || [];
+  const doneAll = getCompletionHistory();
   const doneToday = doneAll.filter(item => item.date === todayISO);
   const doneWeek = doneAll.filter(item => item.date && item.date >= sevenDaysAgo);
   const doneMonth = doneAll.filter(item => item.date && item.date >= thirtyDaysAgo);
@@ -893,7 +911,7 @@ function downloadReportFile() {
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   a.href = url;
   a.download = `Noodle-Bericht_${today}.txt`;
   document.body.appendChild(a);
@@ -1119,7 +1137,7 @@ async function exportReportAsImage() {
     useCORS: true
   }).then(canvas => {
     const link = document.createElement('a');
-    link.download = `noodle-statistik-${new Date().toISOString().split('T')[0]}.png`;
+    link.download = `noodle-statistik-${new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0]}.png`;
     link.href = canvas.toDataURL();
     link.click();
     if (typeof showToast === 'function') showToast(tr({ de: "Statistik als Bild exportiert! 📸", en: "Statistics exported as image! 📸" }));
@@ -1140,7 +1158,7 @@ function triggerAutomaticDownload(reportText, filename) {
 function generateReportContent(timeframe = 'comprehensive', targetDate = '') {
   const reportText = typeof generateComprehensiveReportText === 'function' ? generateComprehensiveReportText() : '';
   const now = new Date();
-  const dateStr = targetDate || now.toISOString().split('T')[0];
+  const dateStr = targetDate || new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const filename = `Noodle-Report-${timeframe}-${dateStr}.txt`;
   return { reportText, filename };
 }
@@ -1152,7 +1170,7 @@ if (typeof globalThis !== 'undefined') {
 }
 
 function checkAndGenerateAutomaticReports() {
-  const now = new Date(); const todayISO = now.toISOString().split('T')[0]; const lang = currentLang || 'en';
+  const now = new Date(); const todayISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0]; const lang = currentLang || 'en';
   // Tageswechsel aktualisieren ohne automatischen Download
   if (state.lastDate && state.lastDate !== todayISO) {
     state.lastDate = todayISO; saveState();

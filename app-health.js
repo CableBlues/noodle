@@ -34,7 +34,7 @@
       { id: 'med_2', name: 'Magnesium', dose: '300 mg', timing: 'evening', takenToday: false }
     ],
     bpLogs: [
-      { id: 'bp_1', date: new Date().toISOString().split('T')[0], sys: 120, dia: 78, pulse: 68 }
+      { id: 'bp_1', date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0], sys: 120, dia: 78, pulse: 68 }
     ],
     doctorQuestions: [
       { id: 'q_1', doctor: 'Hausarzt', question: 'Großes Blutbild inkl. Vitamin D & Ferritin prüfen lassen?', done: false }
@@ -329,7 +329,7 @@
   function markCheckupDone(checkupId) {
     const profile = loadProfile();
     profile.completedCheckups = profile.completedCheckups || {};
-    profile.completedCheckups[checkupId] = new Date().toISOString().split('T')[0];
+    profile.completedCheckups[checkupId] = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
     saveProfile(profile);
     if (typeof window.showToast === 'function') {
       window.showToast('✓ Vorsorge-Checkup als erledigt markiert! 🛡️');

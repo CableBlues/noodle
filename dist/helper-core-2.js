@@ -312,10 +312,12 @@ function completeDopamineKick() {
   saveHistory();
   const now = new Date();
   const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  const todayStr = now.toISOString().split('T')[0];
+  const todayStr = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   const logText = `${safeTranslate('dopamine_kick_success_log')} ${currentDopamineTask}`;
     
-  state.done.push({ task: logText, origin: 'boost', date: todayStr, time: timeStr });
+  const boostEntry = { task: logText, origin: 'boost', date: todayStr, time: timeStr };
+  state.done.push(boostEntry);
+  if (typeof logCompletion === 'function') logCompletion(boostEntry);
   saveState();
   if (typeof playProceduralSound === 'function') playProceduralSound(3);
   if (typeof triggerConfetti === 'function') triggerConfetti();
