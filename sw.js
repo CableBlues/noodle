@@ -8,11 +8,7 @@
  * verlässlich auch ohne bestehende Internetverbindung.
  */
 
-<<<<<<< HEAD
 const CACHE_NAME = 'noodle-cache-v1186385285';
-=======
-const CACHE_NAME = 'noodle-cache-v1995364629';
->>>>>>> ux-install-menu
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
