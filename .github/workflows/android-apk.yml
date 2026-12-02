@@ -23,6 +23,10 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+      - name: Kotlin-Versionskonflikt vermeiden
+        run: |
+          sed -i '0,/^dependencies {/s//dependencies {\n    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")/' android/app/build.gradle
+          grep -n "kotlin-bom" android/app/build.gradle
       - name: Debug-APK bauen
         working-directory: android
         run: ./gradlew assembleDebug
