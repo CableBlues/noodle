@@ -20,6 +20,332 @@ var cleanStepText = (typeof cleanStepText === 'function')
           return cleaned.trim();
         });
 
+// Intelligentere Standardschritte für Aufgaben ohne eigene Schrittliste (Arbeit, Lernen, Nachrichten ...).
+var SMART_STEP_TEMPLATES = {
+ "tidy": {
+  "rx": "aufräum|tidy|rangement|ranger|riordin|recoger|ordenar|τακτοποίηση|ordnen",
+  "de": [
+   "1. Timer auf 5 Minuten stellen",
+   "2. Nur den Bereich vornehmen, der dir am meisten ins Auge fällt",
+   "3. Alles, was nicht hingehört, in einen Korb sammeln und weg damit",
+   "4. Wenn der Timer klingelt: aufhören und abhaken 🎉"
+  ],
+  "en": [
+   "1. Set a timer for 5 minutes",
+   "2. Tackle only the spot that bothers you most",
+   "3. Collect everything that doesn't belong into one basket and put it away",
+   "4. When the timer rings: stop and tick it off 🎉"
+  ],
+  "fr": [
+   "1. Règle un minuteur sur 5 minutes",
+   "2. Ne t'occupe que du coin qui te dérange le plus",
+   "3. Mets dans un panier tout ce qui n'est pas à sa place, puis range-le",
+   "4. Quand le minuteur sonne : arrête-toi et coche 🎉"
+  ],
+  "it": [
+   "1. Imposta un timer di 5 minuti",
+   "2. Occupati solo dell'angolo che ti disturba di più",
+   "3. Metti in un cesto tutto ciò che non va lì e sistemalo",
+   "4. Quando suona il timer: fermati e spunta 🎉"
+  ],
+  "es": [
+   "1. Pon un temporizador de 5 minutos",
+   "2. Ocúpate solo del rincón que más te molesta",
+   "3. Mete en una cesta lo que no va ahí y colócalo en su sitio",
+   "4. Cuando suene el temporizador: para y márcalo como hecho 🎉"
+  ],
+  "el": [
+   "1. Βάλε χρονόμετρο 5 λεπτών",
+   "2. Πιάσε μόνο το σημείο που σε ενοχλεί περισσότερο",
+   "3. Μάζεψε σε ένα καλάθι ό,τι δεν ανήκει εκεί και βάλ' το στη θέση του",
+   "4. Όταν χτυπήσει το χρονόμετρο: σταμάτα και τσέκαρέ το 🎉"
+  ]
+ },
+ "priority": {
+  "rx": "wichtigste|must-do|priorit|prioridad|priorità|προτεραιότητα|top fokus|key priority",
+  "de": [
+   "1. Entscheiden: Was ist heute wirklich das Eine?",
+   "2. Alles andere schließen, Handy weg",
+   "3. 25 Minuten nur daran arbeiten",
+   "4. Fortschritt in einem Satz notieren und abhaken 🎉"
+  ],
+  "en": [
+   "1. Decide: what is the one thing that really matters today?",
+   "2. Close everything else, phone away",
+   "3. Work only on it for 25 minutes",
+   "4. Note your progress in one sentence and tick it off 🎉"
+  ],
+  "fr": [
+   "1. Décide : quelle est l'unique chose qui compte vraiment aujourd'hui ?",
+   "2. Ferme tout le reste, téléphone de côté",
+   "3. Travaille uniquement dessus pendant 25 minutes",
+   "4. Note ton avancée en une phrase et coche 🎉"
+  ],
+  "it": [
+   "1. Decidi: qual è l'unica cosa che conta davvero oggi?",
+   "2. Chiudi tutto il resto, telefono via",
+   "3. Lavora solo su quello per 25 minuti",
+   "4. Annota i progressi in una frase e spunta 🎉"
+  ],
+  "es": [
+   "1. Decide: ¿cuál es lo único que importa de verdad hoy?",
+   "2. Cierra todo lo demás, móvil aparte",
+   "3. Trabaja solo en eso durante 25 minutos",
+   "4. Anota el avance en una frase y márcalo como hecho 🎉"
+  ],
+  "el": [
+   "1. Αποφάσισε: ποιο είναι το ένα πράγμα που μετράει πραγματικά σήμερα;",
+   "2. Κλείσε όλα τα άλλα, το κινητό παράμερα",
+   "3. Δούλεψε μόνο σε αυτό για 25 λεπτά",
+   "4. Σημείωσε την πρόοδο σε μία πρόταση και τσέκαρέ το 🎉"
+  ]
+ },
+ "docs": {
+  "rx": "dokumentation|documentation|documentazione|documentación|τεκμηρίωση|angebot|offerte|preventivo|offre|προσφορά|rechnung|invoice|facture|fattura|factura|τιμολόγιο|freigabe|approval|validation|approvazione|aprobación|έγκριση",
+  "de": [
+   "1. Das Dokument öffnen und nur die offenen Stellen markieren",
+   "2. Fehlende Angaben nacheinander ergänzen oder prüfen",
+   "3. Einmal komplett durchlesen",
+   "4. Speichern bzw. abschicken und abhaken 🎉"
+  ],
+  "en": [
+   "1. Open the document and mark only the open spots",
+   "2. Fill in or check missing details one by one",
+   "3. Read it through once in full",
+   "4. Save or send it and tick it off 🎉"
+  ],
+  "fr": [
+   "1. Ouvre le document et marque uniquement les passages à compléter",
+   "2. Complète ou vérifie les informations manquantes une à une",
+   "3. Relis-le une fois en entier",
+   "4. Enregistre ou envoie, puis coche 🎉"
+  ],
+  "it": [
+   "1. Apri il documento e segna solo i punti aperti",
+   "2. Completa o controlla i dati mancanti uno alla volta",
+   "3. Rileggilo una volta per intero",
+   "4. Salva o invia e spunta 🎉"
+  ],
+  "es": [
+   "1. Abre el documento y marca solo los puntos pendientes",
+   "2. Completa o revisa los datos que faltan uno a uno",
+   "3. Léelo una vez completo",
+   "4. Guárdalo o envíalo y márcalo como hecho 🎉"
+  ],
+  "el": [
+   "1. Άνοιξε το έγγραφο και σημείωσε μόνο τα σημεία που εκκρεμούν",
+   "2. Συμπλήρωσε ή έλεγξε τα στοιχεία που λείπουν ένα-ένα",
+   "3. Διάβασέ το μία φορά ολόκληρο",
+   "4. Αποθήκευσε ή στείλε το και τσέκαρέ το 🎉"
+  ]
+ },
+ "mail": {
+  "rx": "e-?mail|mail|post\\b|nachricht|message|correo|courriel|messaggio|posta|μήνυμα|email|inbox|postfach|antworten|reply|answer|répondre|rispondere|responder|απάντ",
+  "de": [
+   "1. Nur das Postfach öffnen und Wichtiges von Unwichtigem trennen (5 Min)",
+   "2. Die dringendste Nachricht zuerst beantworten, kurz und klar",
+   "3. Alles, was länger dauert, mit Datum auf eine Liste setzen",
+   "4. Postfach schließen und kurz durchatmen 🎉"
+  ],
+  "en": [
+   "1. Open only your inbox and separate what matters from what doesn't (5 min)",
+   "2. Answer the most urgent message first, short and clear",
+   "3. Put anything that takes longer on a list with a date",
+   "4. Close the inbox and take a breath 🎉"
+  ],
+  "fr": [
+   "1. Ouvre uniquement la boîte de réception et trie l'important de l'accessoire (5 min)",
+   "2. Réponds d'abord au message le plus urgent, court et clair",
+   "3. Note avec une date tout ce qui prend plus de temps",
+   "4. Ferme la boîte et respire un instant 🎉"
+  ],
+  "it": [
+   "1. Apri solo la posta e separa ciò che conta dal resto (5 min)",
+   "2. Rispondi prima al messaggio più urgente, breve e chiaro",
+   "3. Segna con una data tutto ciò che richiede più tempo",
+   "4. Chiudi la posta e fai un bel respiro 🎉"
+  ],
+  "es": [
+   "1. Abre solo la bandeja de entrada y separa lo importante de lo accesorio (5 min)",
+   "2. Responde primero al mensaje más urgente, breve y claro",
+   "3. Apunta con fecha lo que lleve más tiempo",
+   "4. Cierra la bandeja y respira un momento 🎉"
+  ],
+  "el": [
+   "1. Άνοιξε μόνο τα εισερχόμενα και ξεχώρισε τα σημαντικά από τα υπόλοιπα (5 λεπτά)",
+   "2. Απάντησε πρώτα στο πιο επείγον μήνυμα, σύντομα και καθαρά",
+   "3. Ό,τι θέλει περισσότερο χρόνο γράψ' το σε λίστα με ημερομηνία",
+   "4. Κλείσε τα εισερχόμενα και πάρε μια ανάσα 🎉"
+  ]
+ },
+ "call": {
+  "rx": "anruf|telefon|call|phone|rufen|appel|téléphon|chiamat|telefon|llamad|llamar|τηλεφών|κλήση|kunden|client|cliente|πελάτ|anfrage|inquiry|demande|richiesta|consulta|αίτημα",
+  "de": [
+   "1. Das Wichtigste in zwei, drei Stichpunkten notieren, bevor du anfängst",
+   "2. Name, Nummer und Unterlagen bereitlegen",
+   "3. Kurz anrufen oder antworten und das Ergebnis sofort notieren",
+   "4. Offene Punkte mit Datum festhalten und abhaken 🎉"
+  ],
+  "en": [
+   "1. Jot down the key points in two or three bullet points before you start",
+   "2. Have the name, number and documents ready",
+   "3. Make the call or reply briefly and note the result straight away",
+   "4. Write down open points with a date and tick it off 🎉"
+  ],
+  "fr": [
+   "1. Note l'essentiel en deux ou trois points avant de commencer",
+   "2. Prépare le nom, le numéro et les documents",
+   "3. Appelle ou réponds brièvement et note tout de suite le résultat",
+   "4. Inscris les points ouverts avec une date et coche la tâche 🎉"
+  ],
+  "it": [
+   "1. Annota l'essenziale in due o tre punti prima di cominciare",
+   "2. Tieni pronti nome, numero e documenti",
+   "3. Chiama o rispondi in breve e annota subito il risultato",
+   "4. Segna i punti aperti con una data e spunta il compito 🎉"
+  ],
+  "es": [
+   "1. Anota lo esencial en dos o tres puntos antes de empezar",
+   "2. Ten a mano el nombre, el número y los documentos",
+   "3. Llama o responde brevemente y apunta el resultado enseguida",
+   "4. Anota los puntos pendientes con fecha y marca la tarea como hecha 🎉"
+  ],
+  "el": [
+   "1. Σημείωσε τα βασικά σε δύο-τρία σημεία πριν ξεκινήσεις",
+   "2. Έχε έτοιμα όνομα, αριθμό και έγγραφα",
+   "3. Κάνε το τηλεφώνημα ή απάντησε σύντομα και σημείωσε αμέσως το αποτέλεσμα",
+   "4. Γράψε τα εκκρεμή με ημερομηνία και τσέκαρε την εργασία 🎉"
+  ]
+ },
+ "write": {
+  "rx": "entwurf|konzept|bericht|plan|schreib|draft|concept|report|write|rédig|concept|rapport|scriv|redact|elabor|σχέδι|σύνταξη|αναφορά|projekt|project|proyecto|progetto|έργο|präsentation|presentation|présentation|presentazione|παρουσίαση",
+  "de": [
+   "1. Ziel in einem Satz festhalten: Was soll am Ende da sein?",
+   "2. Grobe Gliederung mit drei bis fünf Stichpunkten aufschreiben",
+   "3. Ersten Rohentwurf ohne Perfektionsdruck schreiben (20 Min)",
+   "4. Kurz gegenlesen, speichern und abhaken 🎉"
+  ],
+  "en": [
+   "1. State the goal in one sentence: what should exist at the end?",
+   "2. Sketch a rough outline with three to five bullet points",
+   "3. Write a first rough draft with no pressure to be perfect (20 min)",
+   "4. Read it through once, save it and tick it off 🎉"
+  ],
+  "fr": [
+   "1. Formule l'objectif en une phrase : que doit-il exister à la fin ?",
+   "2. Esquisse un plan avec trois à cinq points",
+   "3. Écris un premier jet sans chercher la perfection (20 min)",
+   "4. Relis rapidement, enregistre et coche 🎉"
+  ],
+  "it": [
+   "1. Scrivi l'obiettivo in una frase: cosa deve esserci alla fine?",
+   "2. Abbozza uno schema con tre-cinque punti",
+   "3. Scrivi una prima bozza senza cercare la perfezione (20 min)",
+   "4. Rileggi velocemente, salva e spunta 🎉"
+  ],
+  "es": [
+   "1. Resume el objetivo en una frase: ¿qué debe existir al final?",
+   "2. Esboza un esquema con tres a cinco puntos",
+   "3. Escribe un primer borrador sin buscar la perfección (20 min)",
+   "4. Releélo rápido, guárdalo y márcalo como hecho 🎉"
+  ],
+  "el": [
+   "1. Γράψε τον στόχο σε μία πρόταση: τι πρέπει να υπάρχει στο τέλος;",
+   "2. Φτιάξε ένα πρόχειρο περίγραμμα με τρία έως πέντε σημεία",
+   "3. Γράψε μια πρώτη πρόχειρη εκδοχή χωρίς άγχος για τελειότητα (20 λεπτά)",
+   "4. Διάβασέ το μία φορά, αποθήκευσέ το και τσέκαρέ το 🎉"
+  ]
+ },
+ "wait": {
+  "rx": "warte|feedback|rückmeldung|waiting|awaiting|attente|retour|attesa|esperando|αναμον|σχόλια|nachfassen|follow",
+  "de": [
+   "1. Notieren, worauf genau du wartest und seit wann",
+   "2. Eine kurze, freundliche Nachfrage schreiben",
+   "3. Ein Datum setzen, an dem du erneut nachsiehst",
+   "4. Bis dahin loslassen und etwas anderes tun 🎉"
+  ],
+  "en": [
+   "1. Note exactly what you're waiting for and since when",
+   "2. Write a short, friendly follow-up",
+   "3. Set a date to check again",
+   "4. Let it go until then and do something else 🎉"
+  ],
+  "fr": [
+   "1. Note précisément ce que tu attends et depuis quand",
+   "2. Écris une relance courte et aimable",
+   "3. Fixe une date pour vérifier à nouveau",
+   "4. Lâche prise d'ici là et fais autre chose 🎉"
+  ],
+  "it": [
+   "1. Annota cosa stai aspettando e da quando",
+   "2. Scrivi un breve sollecito gentile",
+   "3. Fissa una data per ricontrollare",
+   "4. Lascia andare fino ad allora e fai altro 🎉"
+  ],
+  "es": [
+   "1. Anota qué esperas exactamente y desde cuándo",
+   "2. Escribe un recordatorio breve y amable",
+   "3. Fija una fecha para volver a mirar",
+   "4. Suéltalo hasta entonces y haz otra cosa 🎉"
+  ],
+  "el": [
+   "1. Σημείωσε τι ακριβώς περιμένεις και από πότε",
+   "2. Γράψε μια σύντομη, ευγενική υπενθύμιση",
+   "3. Όρισε ημερομηνία για να ξανακοιτάξεις",
+   "4. Άφησέ το μέχρι τότε και κάνε κάτι άλλο 🎉"
+  ]
+ },
+ "learn": {
+  "rx": "lern|studi|vokabel|lesen|übung|learn|study|read|exercise|vocab|apprend|étudi|lire|révis|impar|studia|legg|esercit|aprend|estudi|leer|μελέτ|μάθη|διάβασ|ασκήσ|prüfung|exam|examen|esame|εξέταση",
+  "de": [
+   "1. Nur das Material für dieses Thema bereitlegen",
+   "2. Timer auf 15 Minuten stellen und nur das eine Thema lesen oder üben",
+   "3. In zwei Sätzen aufschreiben, was hängen geblieben ist",
+   "4. Kurze Pause machen und abhaken 🎉"
+  ],
+  "en": [
+   "1. Lay out only the material for this topic",
+   "2. Set a timer for 15 minutes and read or practise just that one topic",
+   "3. Write down in two sentences what stuck",
+   "4. Take a short break and tick it off 🎉"
+  ],
+  "fr": [
+   "1. Prépare uniquement le matériel pour ce sujet",
+   "2. Lance un minuteur de 15 minutes et lis ou exerce-toi sur ce seul sujet",
+   "3. Écris en deux phrases ce que tu as retenu",
+   "4. Fais une courte pause et coche 🎉"
+  ],
+  "it": [
+   "1. Prepara solo il materiale per questo argomento",
+   "2. Imposta un timer di 15 minuti e leggi o esercitati solo su quell'argomento",
+   "3. Scrivi in due frasi cosa ti è rimasto",
+   "4. Fai una breve pausa e spunta 🎉"
+  ],
+  "es": [
+   "1. Prepara solo el material de este tema",
+   "2. Pon un temporizador de 15 minutos y lee o practica solo ese tema",
+   "3. Escribe en dos frases lo que se te ha quedado",
+   "4. Haz una pausa corta y márcalo como hecho 🎉"
+  ],
+  "el": [
+   "1. Ετοίμασε μόνο το υλικό για αυτό το θέμα",
+   "2. Βάλε χρονόμετρο 15 λεπτών και διάβασε ή εξασκήσου μόνο σε αυτό το θέμα",
+   "3. Γράψε σε δύο προτάσεις τι σου έμεινε",
+   "4. Κάνε ένα μικρό διάλειμμα και τσέκαρέ το 🎉"
+  ]
+ }
+};
+function classifySmartSteps(taskName, lang) {
+  const name = String(taskName || '').toLowerCase();
+  for (const key of Object.keys(SMART_STEP_TEMPLATES)) {
+    const tpl = SMART_STEP_TEMPLATES[key];
+    if (new RegExp(tpl.rx, 'i').test(name)) return tpl[lang] || tpl.en;
+  }
+  return null;
+}
+if (typeof window !== 'undefined') { window.SMART_STEP_TEMPLATES = SMART_STEP_TEMPLATES; window.classifySmartSteps = classifySmartSteps; }
+if (typeof globalThis !== 'undefined') { globalThis.SMART_STEP_TEMPLATES = SMART_STEP_TEMPLATES; globalThis.classifySmartSteps = classifySmartSteps; }
+
 function getTaskStepsList(taskName) {
   if (!taskName) return [];
   if (state.customSteps && state.customSteps[taskName] && state.customSteps[taskName].length > 0) {
@@ -33,6 +359,8 @@ function getTaskStepsList(taskName) {
   const lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang.slice(0, 2).toLowerCase() : 'de';
   let steps = matchedEntry ? (matchedEntry[lang] || matchedEntry['de'] || matchedEntry['en'] || Object.values(matchedEntry)[0]) : null;
   if (!steps || steps.length === 0) {
+    const smart = classifySmartSteps(taskName, lang);
+    if (smart) return smart.slice();
     const templates = (typeof window !== 'undefined' && window.FALLBACK_STEPS) 
       ? window.FALLBACK_STEPS 
       : ((typeof FALLBACK_STEPS !== 'undefined') ? FALLBACK_STEPS : null);
