@@ -114,7 +114,7 @@ const BRAINSTORM_TAGS = {
 
 const CREATIVE_SPARKS = [
   { de: 'Was wäre die radikalste 5-Minuten-Lösung?', en: 'What would the radical 5-minute solution look like?', fr: 'Quelle serait la solution radicale en 5 minutes ?', it: 'Quale sarebbe la soluzione rapida in 5 minuti ?', es: '¿Cuál sería la solución radical de 5 minutos?', el: 'Ποια θα ήταν η ριζοσπαστική λύση 5 λεπτών;' },
-  { de: 'Wie würde man das genaue Gegenteil davon erreichen?', en: 'How would you achieve the exact opposite of this?', fr: 'Comment obtiendriez-vous exactement le contraire ?', it: 'Come faresti per ottenere l\'esatto opposto?', es: '¿Cómo lograrías exactamente lo opuesto?', el: 'Πώς θα πετύχαινες το ακριβώς αντίθετο;' },
+  { de: 'Wie würde man das genaue Gegenteil davon erreichen?', en: 'How would you achieve the exact opposite of this?', fr: 'Comment obtiendrais-tu exactement le contraire ?', it: 'Come faresti per ottenere l\'esatto opposto?', es: '¿Cómo lograrías exactamente lo opuesto?', el: 'Πώς θα πετύχαινες το ακριβώς αντίθετο;' },
   { de: 'Was, wenn das Budget und der Aufwand 0 € / 0 Std. wären?', en: 'What if the budget and effort were $0 / 0 hours?', fr: 'Et si le budget et l\'effort étaient de 0 € / 0 h ?', it: 'E se budget e impegno fossero 0 € / 0 ore ?', es: '¿Y si el presupuesto y esfuerzo fueran 0€ / 0h?', el: 'Τι θα γινόταν αν ο προϋπολογισμός ήταν 0€ / 0 ώρες;' },
   { de: 'Welches einzelne Element könnte man komplett weglassen?', en: 'Which single element could be completely removed?', fr: 'Quel élément unique pourrait être totalement supprimé ?', it: 'Quale singolo elemento potrebbe essere eliminato ?', es: '¿Qué elemento único podría eliminarse por completo?', el: 'Ποιο στοιχείο θα μπορούσες να παραλείψεις εντελώς;' },
   { de: 'Wie würde ein 10-jähriges Kind dieses Problem anpacken?', en: 'How would a 10-year-old child tackle this problem?', fr: 'Comment un enfant de 10 ans aborderait-il ce problème ?', it: 'Come affronterebbe questo problema un bambino di 10 anni ?', es: '¿Cómo abordaría este problema un niño de 10 años?', el: 'Πώς θα το αντιμετώπιζε ένα παιδί 10 ετών;' },
@@ -201,7 +201,7 @@ async function startBrainstormRecording() {
       showToast(tr({
         de: '🎙️ Spracherkennung (Web Speech API) in diesem Browser nicht verfügbar. Bitte Google Chrome, Edge oder Safari nutzen.',
         en: '🎙️ Speech recognition not supported in this browser. Please use Chrome, Edge or Safari.',
-        fr: '🎙️ Reconnaissance vocale non supportée. Veuillez utiliser Chrome, Edge ou Safari.',
+        fr: '🎙️ Reconnaissance vocale non supportée. Utilise Chrome, Edge ou Safari.',
         it: '🎙️ Riconoscimento vocale non supportato. Usa Chrome, Edge o Safari.',
         es: '🎙️ Reconocimiento de voz no compatible. Usa Chrome, Edge o Safari.',
         el: '🎙️ Η αναγνώριση φωνής απαιτεί Chrome, Edge ή Safari.'

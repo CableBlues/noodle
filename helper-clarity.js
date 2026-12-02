@@ -184,7 +184,7 @@ function stopClarityUrgeTimer() {
   clearInterval(clarityUrgeInterval);
   const btn = document.getElementById('clarity-urge-toggle-btn');
   if (btn) {
-    btn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> <span>' + tr({ en: 'Ride the 90s Wave', de: '90s Welle starten', fr: 'Surfer la vague 90s', it: 'Cavalca l onda di 90s', es: 'Surfear la ola de 90s', el: 'Δαμάστε το κύμα 90δ' }) + '</span>';
+    btn.innerHTML = '<i data-lucide="play" class="w-4 h-4"></i> <span>' + tr({ en: 'Ride the 90s Wave', de: '90s Welle starten', fr: 'Surfer la vague 90s', it: 'Cavalca l onda di 90s', es: 'Surfear la ola de 90s', el: 'Δάμασε το κύμα 90δ' }) + '</span>';
     btn.classList.remove('bg-rose-500/20', 'text-rose-300', 'border-rose-500/40');
     btn.classList.add('bg-teal-500', 'text-black');
     if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -208,13 +208,13 @@ function updateUrgeDisplay() {
   if (breathEl) {
     const cycle = (90 - clarityUrgeSecondsLeft) % 12;
     if (cycle < 4) {
-      breathEl.innerText = tr({ en: 'Inhale softly through the nose (4s)...', de: 'Sanft durch die Nase einatmen (4s)...', fr: 'Inspire doucement par le nez (4s)...', it: 'Inspira dolcemente dal naso (4s)...', es: 'Inhala suave por la nariz (4s)...', el: 'Εισπνεύστε απαλά (4δ)...' });
+      breathEl.innerText = tr({ en: 'Inhale softly through the nose (4s)...', de: 'Sanft durch die Nase einatmen (4s)...', fr: 'Inspire doucement par le nez (4s)...', it: 'Inspira dolcemente dal naso (4s)...', es: 'Inhala suave por la nariz (4s)...', el: 'Πάρε απαλά ανάσα (4δ)...' });
       breathEl.className = 'text-xs font-bold text-teal-300 transition-colors';
     } else if (cycle < 6) {
       breathEl.innerText = tr({ en: 'Hold gently & relax the jaw (2s)...', de: 'Sanft halten & Kiefer lockern (2s)...', fr: 'Maintiens doucement & relâche (2s)...', it: 'Trattieni & rilassa il viso (2s)...', es: 'Mantén y relaja la mandíbula (2s)...', el: 'Κράτημα & χαλάρωση (2δ)...' });
       breathEl.className = 'text-xs font-bold text-cyan-300 transition-colors';
     } else {
-      breathEl.innerText = tr({ en: 'Exhale slowly & drop your shoulders (6s)...', de: 'Langsam ausatmen & Schultern sinken lassen (6s)...', fr: 'Expire lentement & baisse les épaules (6s)...', it: 'Espira lentamente & rilassa le spalle (6s)...', es: 'Exhala despacio y baja los hombros (6s)...', el: 'Εκπνεύστε αργά (6δ)...' });
+      breathEl.innerText = tr({ en: 'Exhale slowly & drop your shoulders (6s)...', de: 'Langsam ausatmen & Schultern sinken lassen (6s)...', fr: 'Expire lentement & baisse les épaules (6s)...', it: 'Espira lentamente & rilassa le spalle (6s)...', es: 'Exhala despacio y baja los hombros (6s)...', el: 'Άφησε την ανάσα να βγει αργά (6δ)...' });
       breathEl.className = 'text-xs font-bold text-emerald-300 transition-colors';
     }
   }

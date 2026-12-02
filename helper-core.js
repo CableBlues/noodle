@@ -404,7 +404,7 @@ function startZenWithTask(taskText, cat = 'todo', minutes = null) {
     de: `Fokus gestartet: "${taskText}" (${timerDuration} Min.) 🧘`,
     en: `Focus started: "${taskText}" (${timerDuration} min.) 🧘`,
     es: `Enfoque iniciado: "${taskText}" (${timerDuration} min.) 🧘`,
-    el: `Η εστίαση ξεκίνησε: "${taskText}" (${timerDuration} λεπ.) 🧘`,
+    el: `Η συγκέντρωση ξεκίνησε: "${taskText}" (${timerDuration} λεπ.) 🧘`,
     fr: `Focus démarré : "${taskText}" (${timerDuration} min.) 🧘`,
     it: `Focus avviato: "${taskText}" (${timerDuration} min.) 🧘`
   }));

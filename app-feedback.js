@@ -160,7 +160,7 @@ function getFeedbackTranslations() {
       title: 'Σχόλια & Ιδέες',
       subtitle: 'Οι σκέψεις και ιδέες σου απευθείας στον δημιουργό',
       tour_welcome_title: 'Καλώς ήρθες στο Noodle Studio',
-      tour_welcome_desc: 'Ο ήρεμος σύντροφός σου για εστίαση και διαύγεια — 100% offline & ιδιωτικό.',
+      tour_welcome_desc: 'Ο ήρεμος σύντροφός σου για συγκέντρωση και διαύγεια — 100% offline & ιδιωτικό.',
       tour_btn_start: 'Έναρξη περιήγησης',
       cat_idea: '💡 Νέα ιδέα',
       cat_praise: '❤️ Εντυπώσεις & Σχόλια',

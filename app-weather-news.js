@@ -1073,7 +1073,7 @@ function selectWeatherCity(name, country, lat, lon, isUserExplicit = true) {
 
 async function useDeviceLocationWeather(silent = false) {
   if (!silent && typeof showToast === 'function') {
-    showToast(tr({ de: 'Ermittle deinen lokalen Standort... 📍', en: 'Detecting your local location... 📍', fr: 'Détection de votre position locale... 📍', it: 'Rilevamento della posizione locale... 📍', es: 'Detectando tu ubicación local... 📍', el: 'Εντοπισμός της τοποθεσίας σας... 📍' }));
+    showToast(tr({ de: 'Ermittle deinen lokalen Standort... 📍', en: 'Detecting your local location... 📍', fr: 'Détection de ta position locale... 📍', it: 'Rilevamento della posizione locale... 📍', es: 'Detectando tu ubicación local... 📍', el: 'Εντοπισμός της τοποθεσίας σου... 📍' }));
   }
 
   const applyDetectedLocation = async (lat, lon, fallbackCity = 'Mein Standort', fallbackCountry = 'Lokal') => {

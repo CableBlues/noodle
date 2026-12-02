@@ -296,7 +296,7 @@ function showRingingModal() {
     de: 'Fokuszeit gemeistert! ✨',
     en: 'Focus Session Conquered! ✨',
     es: '¡Sesión de enfoque dominada! ✨',
-    el: 'Η συνεδρία εστίασης στέφθηκε με επιτυχία! ✨',
+    el: 'Η συνεδρία συγκέντρωσης στέφθηκε με επιτυχία! ✨',
     fr: 'Session de focus accomplie ! ✨',
     it: 'Sessione di focus completata con successo! ✨'
   }[lang] || 'Focus Session Conquered! ✨';

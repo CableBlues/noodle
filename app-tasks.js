@@ -1488,7 +1488,7 @@ async function deleteColumn(colId, e) {
     de: `Möchtest du die Karte "${listTitle}" wirklich vom Board entfernen?${taskCount > 0 ? ` (${taskCount} Aufgaben)` : ''}`,
     en: `Do you really want to remove list "${listTitle}"?${taskCount > 0 ? ` (${taskCount} tasks)` : ''}`,
     es: `¿Seguro que deseas eliminar la lista "${listTitle}"?`,
-    fr: `Voulez-vous vraiment supprimer la liste "${listTitle}" ?`,
+    fr: `Veux-tu vraiment supprimer la liste "${listTitle}" ?`,
     it: `Vuoi davvero eliminare la lista "${listTitle}"?`,
     el: `Θέλετε σίγουρα να διαγράψετε τη λίστα "${listTitle}";`
   });
@@ -1882,7 +1882,7 @@ function renderApp() {
 
       const addInput = document.createElement('textarea');
       addInput.rows = 2;
-      addInput.placeholder = t('notesPlaceholder') || tr({ de: 'Neue Notiz tippen (Enter zum Speichern)...', en: 'Type new note (Enter to save)...', fr: 'Écrire une note (Entrée pour enregistrer)...', it: 'Scrivi nuova nota (Invio per salvare)...', es: 'Escribir nota (Enter para guardar)...', el: 'Πληκτρολογήστε νέα σημείωση (Enter για αποθήκευση)...' });
+      addInput.placeholder = t('notesPlaceholder') || tr({ de: 'Neue Notiz tippen (Enter zum Speichern)...', en: 'Type new note (Enter to save)...', fr: 'Écrire une note (Entrée pour enregistrer)...', it: 'Scrivi nuova nota (Invio per salvare)...', es: 'Escribir nota (Enter para guardar)...', el: 'Πληκτρολόγησε μια νέα σημείωση (Enter για αποθήκευση)...' });
       addInput.className = 'w-full min-h-[44px] p-1.5 px-2.5 rounded-xl border border-amber-500/60 bg-[#0a0a0e] text-left text-xs placeholder:text-gray-500 focus:outline-none focus:border-amber-400 transition cursor-text font-medium text-amber-100 shadow-inner resize-none mt-1';
       addInput.onkeydown = (e) => {
         if (e.key === 'Enter' && !e.shiftKey && addInput.value.trim()) {
@@ -3542,8 +3542,8 @@ function executeTextImport() {
       de: 'Bitte Text eingeben oder Datei auswählen!',
       en: 'Please enter text or select a file!',
       es: '¡Introduce texto o selecciona un archivo!',
-      el: 'Εισάγετε κείμενο ή επιλέξτε αρχείο!',
-      fr: 'Veuillez saisir du texte ou choisir un fichier !',
+      el: 'Γράψε κείμενο ή διάλεξε αρχείο!',
+      fr: 'Saisis du texte ou choisis un fichier !',
       it: 'Inserisci testo o seleziona un file!'
     }));
     return;
@@ -4113,7 +4113,7 @@ function submitPostponeTermin() {
   
   if (!newDate) {
     if (typeof showToast === 'function') {
-      showToast(tr({ de: 'Bitte ein gültiges Datum wählen!', en: 'Please select a valid date!', fr: 'Veuillez sélectionner une date valide !', it: 'Seleziona una data valida!', es: '¡Seleccione una fecha válida!', el: 'Παρακαλούμε επιλέξτε έγκυρη ημερομηνία!' }));
+      showToast(tr({ de: 'Bitte ein gültiges Datum wählen!', en: 'Please select a valid date!', fr: 'Sélectionne une date valide !', it: 'Seleziona una data valida!', es: '¡Elige una fecha válida!', el: 'Διάλεξε μια έγκυρη ημερομηνία!' }));
     }
     return;
   }
