@@ -109,7 +109,6 @@ describe('Globaler Escape-Taste (PC) Test: ALLE Menüs und Fenster schließen au
       'sample-manager-modal',
       'supermarket-modal',
       'feierabend-celebration-modal',
-      'modal-app-install',
       'modal-undo-history',
       'modal-postpone-termin',
       'modal-template-builder',

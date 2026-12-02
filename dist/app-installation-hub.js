@@ -107,30 +107,11 @@
   }
 
   /**
-   * Öffnet das Installations- & Setup-Cockpit
+   * Es gibt kein Installationsmenü mehr: Jeder alte Einstieg installiert direkt
+   * (passendes Installationsprogramm bzw. Browser-Installation).
    */
-  function openInstallModal(platform) {
-    const modal = document.getElementById('modal-app-install');
-    if (!modal) return;
-
-    currentPlatform = platform || detectPlatform();
-    modal.classList.remove('hidden');
-    modal.style.display = 'flex';
-    modal.style.zIndex = '200050';
-
-    switchPlatformTab(currentPlatform);
-    refreshStatusBadges();
-
-    if (typeof window.bringToFront === 'function') {
-      window.bringToFront(modal);
-    }
-    if (window.NoodleInteractionMode && typeof window.NoodleInteractionMode.bringWindowToFront === 'function') {
-      window.NoodleInteractionMode.bringWindowToFront('app-install');
-    }
-    if (typeof triggerHapticFeedback === 'function') triggerHapticFeedback('light');
-    if (typeof lucide !== 'undefined' && lucide.createIcons) {
-      try { lucide.createIcons(); } catch (e) {}
-    }
+  function openInstallModal() {
+    return triggerDirectInstall();
   }
 
   /**

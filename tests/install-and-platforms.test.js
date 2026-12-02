@@ -89,19 +89,16 @@ describe('App Installation & Cross-Platform Hub', () => {
     });
   });
 
-  it('should open and close installation modal properly', () => {
-    const modal = document.getElementById('modal-app-install');
-    expect(modal.classList.contains('hidden')).toBe(true);
-
-    window.AppInstallationHub.openInstallModal('windows');
-    expect(modal.classList.contains('hidden')).toBe(false);
-
-    window.AppInstallationHub.closeInstallModal();
-    expect(modal.classList.contains('hidden')).toBe(true);
+  it('es gibt kein altes Installationsmenü mehr im Seitenquelltext', async () => {
+    const fs = await import('fs');
+    const html = fs.readFileSync('index.html', 'utf8');
+    expect(html).not.toContain('id="modal-app-install"');
+    expect(html).not.toContain('Install-Noodle-Studio.bat');
+    expect(html).toContain('triggerDirectInstall');
   });
 
   it('should switch between platform tabs and activate corresponding pane', () => {
-    window.AppInstallationHub.openInstallModal('windows');
+    window.AppInstallationHub.switchPlatformTab('windows');
     expect(document.getElementById('install-pane-windows').classList.contains('hidden')).toBe(false);
     expect(document.getElementById('install-pane-android').classList.contains('hidden')).toBe(true);
 

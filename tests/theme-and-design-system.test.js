@@ -199,10 +199,6 @@ describe('Design-System & Theme-Konsistenz (Schritt 2)', () => {
       expect(indexHtml).toContain('theme-surface-modal p-6 md:p-8 rounded-3xl max-w-md w-full shadow-2xl relative flex flex-col items-center text-center space-y-4');
       expect(indexHtml).toContain('data-action="startFeierabendChillMode" class="btn-primary w-full py-2.5 px-4 font-bold text-xs');
 
-      // 3. modal-app-install
-      expect(indexHtml).toContain('theme-surface-modal mobile-modal-card animate-spring-modal w-full max-w-2xl p-4 sm:p-6 rounded-3xl shadow-2xl backdrop-blur-2xl text-white relative transition-all duration-300');
-      expect(indexHtml).toContain('id="install-direct-pwa-btn" data-action="triggerDirectInstall" class="btn-primary');
-
       // 4. modal-mobile-quick-menu
       expect(indexHtml).toContain('theme-surface-modal w-full max-w-md p-5 rounded-t-3xl sm:rounded-3xl shadow-2xl backdrop-blur-xl text-white space-y-4 max-h-[85vh] overflow-y-auto');
 
