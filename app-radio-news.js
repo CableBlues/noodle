@@ -1831,6 +1831,27 @@
 
   function startFallbackRadioSignal(station) {
     stopFallbackRadioSignal();
+    // Kein künstliches Rauschen mehr: Ist ein Sender nicht erreichbar, sagen wir das klar, statt nur ein Geräusch zu spielen.
+    isRadioPlaying = false;
+    if (typeof window !== 'undefined') window.isRadioPlaying = false;
+    try { updateRadioUIState(false); } catch (e) { /* UI evtl. noch nicht da */ }
+    if (typeof showToast === 'function') {
+      const nm = station && station.name ? station.name : '';
+      const msg = (typeof tr === 'function') ? tr({
+        de: `📻 ${nm} ist gerade nicht erreichbar. Bitte einen anderen Sender wählen.`,
+        en: `📻 ${nm} is not reachable right now. Please pick another station.`,
+        fr: `📻 ${nm} est injoignable pour le moment. Choisis une autre station.`,
+        it: `📻 ${nm} non è raggiungibile al momento. Scegli un'altra stazione.`,
+        es: `📻 ${nm} no está disponible ahora. Elige otra emisora.`,
+        el: `📻 Ο σταθμός ${nm} δεν είναι διαθέσιμος αυτή τη στιγμή. Διάλεξε άλλον.`
+      }) : `📻 ${nm} ist gerade nicht erreichbar.`;
+      showToast(msg);
+    }
+    return;
+  }
+
+  function startFallbackRadioSignalLegacy(station) {
+    stopFallbackRadioSignal();
     const baseVol = typeof radioVolume !== 'undefined' ? radioVolume : 0.7;
     const targetVol = isRadioDucked ? (baseVol * 0.18) : baseVol;
 
