@@ -92,3 +92,22 @@ describe('Phase 3: Tastatur-Zugang und Meldungen (index.html, app-core.js)', () 
     expect(clicked).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('Phase 3: OCR-Skript und Assistent-Knopf', () => {
+  it('CSP erlaubt jedes per loadScript geladene Fremdskript (Host und WebAssembly für Tesseract)', () => {
+    const csp = read('index.html').match(/Content-Security-Policy" content="([^"]+)"/)[1];
+    const scriptSrc = csp.split(';').map(s => s.trim()).find(s => s.startsWith('script-src'));
+    const ocr = read('helper-ocr-scanner.js');
+    const hosts = [...ocr.matchAll(/loadScript\('(https:\/\/[^/']+)/g)].map(m => m[1]);
+    expect(hosts.length).toBeGreaterThan(0);
+    for (const h of hosts) expect(scriptSrc).toContain(h);
+    expect(scriptSrc).toContain("'wasm-unsafe-eval'");
+    expect(scriptSrc).not.toContain("'unsafe-eval'");
+  });
+
+  it('Assistent-Knopf ist klein (36 px), dezent und höher platziert', () => {
+    const css = read('app-guided-assistant.js');
+    expect(css).toMatch(/#guided-assistant-btn\{[^}]*bottom:40px[^}]*width:36px;height:36px[^}]*opacity:\.72/);
+    expect(css).toMatch(/@media \(max-width:768px\)\{#guided-assistant-btn\{bottom:150px;width:36px;height:36px\}\}/);
+  });
+});
