@@ -52,7 +52,14 @@ async function handleRestoreBackupFile(event) {
   reader.onload = async function(e) {
     try {
       const data = JSON.parse(e.target.result);
-      if (!data) {
+      // Nur echte Noodle-Backups zulassen: Objekt (kein Array) mit Kennung 'Noodle' oder mit items-Objekt.
+      // Verhindert, dass beliebiges JSON ({}, [], 42 ...) den kompletten Stand durch Standardwerte ersetzt.
+      const isPlainObject = data && typeof data === 'object' && !Array.isArray(data);
+      const looksLikeBackup = isPlainObject && (
+        data.app === 'Noodle' ||
+        (data.items && typeof data.items === 'object' && !Array.isArray(data.items))
+      );
+      if (!looksLikeBackup) {
         throw new Error('Ungültiges Noodle Backup-Format');
       }
 

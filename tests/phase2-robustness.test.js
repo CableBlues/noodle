@@ -8,7 +8,7 @@
  * - Mehr-Tab-Synchronisation (storage-Event)
  * - Verschlüsselung: Manipulation und Einmaligkeit von Salt/IV
  */
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 const item = (id, task, ts) => ({ id, task, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: ts });
 const side = (it, ts) => ({ items: { daily: [it] }, updatedAt: ts });
@@ -142,5 +142,43 @@ describe('Phase 2: Robustheit (Sync, Migration, Mehr-Tab, Krypto)', () => {
       expect(a.iv).not.toBe(b.iv);
       expect(a.cipher).not.toBe(b.cipher);
     });
+  });
+});
+
+describe('Punkt 21: Backup-Import lehnt Nicht-Backups ab', () => {
+  beforeEach(async () => {
+    localStorage.clear();
+    await import('../storage.js');
+    await import('../data-tasks.js');
+    await import('../state.js');
+    await import('../app-backup.js');
+    window.showToast = vi.fn();
+    window.renderApp = vi.fn();
+    window.showConfirmDialog = vi.fn().mockResolvedValue(true);
+  });
+
+  const restore = async (body) => {
+    await window.handleRestoreBackupFile({ target: { files: [new File([body], 'b.json')], value: '' } });
+    await new Promise(r => setTimeout(r, 60));
+  };
+
+  for (const body of ['[]', '42', '"x"', '{}', '{"foo":1}', 'null', '{"items":[1]}']) {
+    it(`behält die Daten bei ungültigem Inhalt ${body}`, async () => {
+      window.state = window.migrateState(null, 'de');
+      window.state.items.daily = [{ id: 'keep', task: 'MEINE AUFGABE' }];
+      const before = JSON.stringify(window.state.items.daily);
+      await restore(body);
+      expect(JSON.stringify(window.state.items.daily)).toBe(before);
+      expect(window.showToast).toHaveBeenCalledWith(expect.stringContaining('Fehler beim Wiederherstellen'));
+    });
+  }
+
+  it('echtes Backup (mit Kennung oder mit items) wird weiterhin wiederhergestellt', async () => {
+    window.state = window.migrateState(null, 'de');
+    await restore(JSON.stringify({ app: 'Noodle', items: { daily: [{ id: 'x', task: 'Aus Backup' }] } }));
+    expect(JSON.stringify(window.state.items.daily)).toContain('Aus Backup');
+    window.state = window.migrateState(null, 'de');
+    await restore(JSON.stringify({ items: { daily: [{ id: 'y', task: 'Alt ohne Kennung' }] } }));
+    expect(JSON.stringify(window.state.items.daily)).toContain('Alt ohne Kennung');
   });
 });
