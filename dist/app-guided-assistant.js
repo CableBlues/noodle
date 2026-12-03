@@ -534,7 +534,7 @@ const GuidedAssistant = {
     const card = this._el('div', { class: 'ga-card' });
     const head = this._el('div', { class: 'ga-head' });
     head.appendChild(this._el('img', { class: 'ga-logo', src: 'logo-noodle.png', alt: 'Noodle Studio' }));
-    head.appendChild(this._el('span', { class: 'ga-title' }, this._tr(L('Noodle Assistent', 'Noodle assistant', 'Assistant Noodle', 'Assistente Noodle', 'Asistente Noodle', 'Βοηθός Noodle'))));
+    head.appendChild(this._el('span', { class: 'ga-title' }, this._tr(L("Los geht's", "Let's go", "C'est parti", "Si parte", "¡Vamos!", "Πάμε"))));
     const closeBtn = this._el('button', { type: 'button', class: 'ga-icon', 'aria-label': this._tr(L('Schließen', 'Close', 'Fermer', 'Chiudi', 'Cerrar', 'Κλείσιμο')) }, '✕');
     closeBtn.addEventListener('click', () => this.close());
     head.appendChild(closeBtn);
@@ -865,8 +865,8 @@ const GuidedAssistant = {
     btn.id = 'guided-assistant-btn';
     btn.type = 'button';
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><rect x="9.5" y="7" width="5" height="7" rx="2.5"/><path d="M8 12.5a4 4 0 0 0 8 0M12 16.5V18"/></svg>';
-    btn.setAttribute('aria-label', this._tr(L('Noodle Assistent', 'Noodle assistant', 'Assistant Noodle', 'Assistente Noodle', 'Asistente Noodle', 'Βοηθός Noodle')));
-    btn.title = this._tr(L('Noodle Assistent: sprechen oder tippen, ich führe dich Schritt für Schritt (Strg+Umschalt+G)', 'Noodle assistant: speak or type, I guide you step by step (Ctrl+Shift+G)', 'Assistant Noodle : parle ou tape, je te guide pas à pas (Ctrl+Maj+G)', 'Assistente Noodle: parla o scrivi, ti guido passo dopo passo (Ctrl+Maiusc+G)', 'Asistente Noodle: habla o escribe, te guío paso a paso (Ctrl+Mayús+G)', 'Βοηθός Noodle: μίλα ή γράψε, σε καθοδηγώ βήμα βήμα (Ctrl+Shift+G)'));
+    btn.setAttribute('aria-label', this._tr(L("Los geht's", "Let's go", "C'est parti", "Si parte", "¡Vamos!", "Πάμε")));
+    btn.title = this._tr(L("Los geht's: sprechen oder tippen, ich führe dich Schritt für Schritt (Strg+Umschalt+G)", "Let's go: speak or type, I guide you step by step (Ctrl+Shift+G)", "C'est parti : parle ou tape, je te guide pas à pas (Ctrl+Maj+G)", "Si parte: parla o scrivi, ti guido passo dopo passo (Ctrl+Maiusc+G)", "¡Vamos!: habla o escribe, te guío paso a paso (Ctrl+Mayús+G)", "Πάμε: μίλα ή γράψε, σε καθοδηγώ βήμα βήμα (Ctrl+Shift+G)"));
     btn.addEventListener('click', () => GuidedAssistant.open());
     document.body.appendChild(btn);
     this._maybeAutoOpen();

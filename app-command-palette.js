@@ -17,7 +17,7 @@ function getCommandPaletteActions() {
   const baseActions = [
     {
       id: 'cmd-guided-assistant',
-      title: tr({ de: 'Noodle Assistent (sprechen oder tippen)', en: 'Noodle Assistant (speak or type)', fr: 'Assistant Noodle (parler ou taper)', it: 'Assistente Noodle (parla o scrivi)', es: 'Asistente Noodle (hablar o escribir)', el: 'Βοηθός Noodle (μίλα ή γράψε)' }),
+      title: tr({ de: "Los geht's (sprechen oder tippen)", en: "Let's go (speak or type)", fr: "C'est parti (parler ou taper)", it: 'Si parte (parla o scrivi)', es: '¡Vamos! (hablar o escribir)', el: 'Πάμε (μίλα ή γράψε)' }),
       category: tr({ de: 'Ansicht', en: 'View' }),
       icon: 'message-circle',
       color: 'text-indigo-400',
