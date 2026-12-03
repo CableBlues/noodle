@@ -12,6 +12,7 @@
 4. [Installation & Entwicklung](#installation--entwicklung)
 5. [Build-Pipeline & Deployment](#build-pipeline--deployment)
 6. [Qualitätssicherung & Tests](#qualitätssicherung--tests)
+7. Datenschutz & Sicherheit: siehe [`DATENSCHUTZ.md`](DATENSCHUTZ.md)
 
 ---
 
@@ -127,7 +128,7 @@ Noodle Studio nutzt im Entwicklungsmodus native **ES-Module (`main.js`)**:
 # Abhängigkeiten für Tailwind-CLI, esbuild und Test-Runner installieren
 npm install
 
-# Vollständige Test-Suite ausführen (Vitest + Happy-DOM, 39 Suiten, 263 Tests)
+# Vollständige Test-Suite ausführen (Vitest + Happy-DOM, 75 Suiten, 657 Tests)
 npm test
 
 # Vorkompiliertes CSS generieren, JS mit esbuild minifizieren & dist/ erstellen

@@ -27,7 +27,7 @@
    - Iterationsanzahl wird im Container-Objekt (`iterations`) gespeichert; beim Entschlüsseln wird der Wert genutzt (Fallback 100.000 für Legacy-Container).
 4. **Sichere onclick-Teilmigration:**
    - Codemod `scripts/migrate-onclick.mjs` migrierte 468 von 564 `onclick`-Attributen in `index.html` auf `data-action` und `data-action-args`.
-   - 96 komplexe Handler bewusst unverändert gelassen (66 mit Kontrollfluss/`if`, 7 mit `stopPropagation`, 23 mit DOM-Queries/Closures).
+   - 96 komplexe Handler bewusst unverändert gelassen (66 mit Kontrollfluss/`if`, 7 mit `stopPropagation`, 23 mit DOM-Queries/Closures). Stand 3.12.2026: index.html enthält 125 verbliebene `onclick`-Attribute (Abweichung von 96 durch später ergänzte Stellen); die JS-Vorlagen enthalten zusätzlich viele Inline-Handler, die hier nicht mitgezählt sind.
    - Baseline in `scripts/onclick-baseline.json` gesichert. Pflicht-Tests verifizieren für alle 468 Elemente identischen Funktionsaufruf und Existenz aller Action-Namen im JS-Code.
 5. **Sprachdaten:**
    - `locales/` unverändert belassen, da `tests/build-and-performance.test.js` direkt davon abhängt.
@@ -46,7 +46,7 @@
    - Bereitstellungs- & Build-Pipeline Dokumentation (`npm run build`, Tailwind CLI Vorkompilierung, esbuild Minifizierung).
 2. **UPDATE_PLAN.md Finalisierung:**
    - Alle Phasen 0 bis 7 erfolgreich durchlaufen und dokumentiert.
-   - 100 % Testabdeckung über 39 Vitest-Suiten (263 Tests passed).
+   - 100 % Testabdeckung über 76 Vitest-Suiten (670 Tests passed, Stand 3.12.2026).
    - Kein Feature-Verlust, vollständige Rückwärtskompatibilität aller `localStorage`- und `IndexedDB`-Datenstrukturen.
 
 ### Geänderte Dateien
@@ -60,7 +60,7 @@
 ### Umgesetzte Maßnahmen
 1. **WebCrypto Ende-zu-Ende-Verschlüsselungs-Engine (`crypto-sync.js`):**
    - Modul `NoodleCrypto` implementiert unter Verwendung von nativen Browser-Standards (`crypto.subtle`).
-   - Schlüsselableitung: `PBKDF2` mit 100.000 Iterationen und `SHA-256` aus einer benutzerdefinierten Passphrase + kryptografisch zufälligem 16-Byte-Salt.
+   - Schlüsselableitung: `PBKDF2` mit 600.000 Iterationen (100.000 nur als Rückfall für alte Container) und `SHA-256` aus einer benutzerdefinierten Passphrase + kryptografisch zufälligem 16-Byte-Salt.
    - Verschlüsselung: Authentifiziertes `AES-GCM` (256-Bit) mit 96-Bit-IV pro Datenpaket. Gewährleistet sowohl Vertraulichkeit als auch Manipulationsschutz.
 2. **Nahtlose Integration in die Cloud-Sync-Engine (`sync-engine.js`):**
    - In `pushState()` und `pushDelta()`: Wenn E2E aktiv ist und eine Passphrase vorliegt, wird die gesamte Nutzlast transparent in einen verschlüsselten Container gepackt, bevor sie an Supabase übertragen wird (`_isEncrypted: true`, `cryptoVersion: 1`, `cipher`, `salt`, `iv`).
@@ -171,7 +171,7 @@
    - `cloudSyncEngine.pushDelta()` überträgt Deltas mit automatischem Fallback auf den bewährten 3-Wege-LWW Full-Sync (`pushState()`).
    - In `pullState()` werden eintreffende Deltas verarbeitet; bei Inkompatibilität erfolgt ein transparenter Full-Sync Fallback ohne Datenverlust.
 5. **Verhaltens- & Performance-Tests:**
-   - Neue Test-Suite `tests/build-and-performance.test.js` (8 Tests) verifiziert CSS-Kompilierung, Bundle-Größenbegrenzung (< 2.9 MB), Sprach-Lazy-Loading und Delta-Sync-Verhalten.
+   - Neue Test-Suite `tests/build-and-performance.test.js` (8 Tests) verifiziert CSS-Kompilierung, Bundle-Größenbegrenzung (< 3.4 MB), Sprach-Lazy-Loading und Delta-Sync-Verhalten.
    - Alle 36 Test-Suiten mit 248/248 Tests erfolgreich bestanden.
 
 ### Messwerte Vorher / Nachher

@@ -4,7 +4,7 @@
  * @description
  * Zero-Knowledge Ende-zu-Ende-Verschlüsselung (E2E) für Noodle Studio.
  * Verwendet standardisierte WebCrypto APIs:
- * - PBKDF2 (SHA-256, 100.000 Iterationen) zur sicheren Schlüsselableitung aus Passphrase + Salt.
+ * - PBKDF2 (SHA-256, 600.000 Iterationen; 100.000 nur als Rückfall für alte Container ohne Iterationsangabe) zur sicheren Schlüsselableitung aus Passphrase + Salt.
  * - AES-GCM (256 Bit, 96-Bit IV) für authentifizierte, manipulationssichere Nutzdaten-Verschlüsselung.
  * - Völlig opt-in mit automatischer Migration und Versions-Kennzeichnung.
  */

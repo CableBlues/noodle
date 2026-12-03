@@ -108,3 +108,6 @@ Live-Radiostreams im Web unterliegen häufig URL-Wechseln, Server-Wartungen oder
 1. **XSS-Prävention**: Alle dynamisch in `innerHTML` eingefügten Benutzereingaben müssen durch `escapeHtml()` bzw. `escapeAttr()` aus `utils.js` maskiert werden; URLs werden über `sanitizeUrl()` gegen `javascript:`- und `data:`-Injektionen geprüft.
 2. **Kein Tracking im Lokalbetrieb**: Das optionale Umami-Skript in `index.html` prüft vor dem Laden strikt den Hostnamen und schließt `file:`, `localhost`, `127.0.0.1` sowie private IP-Bereiche (`192.168.x.x`, `10.x.x.x`, `172.16-31.x.x`) vollständig aus.
 3. **Konfigurations-Kapselung**: Externe API-Endpunkte sind ausschließlich in `config.js` definiert und können für Self-Hosting-Instanzen über `localStorage` (`noodle_custom_config`) oder globale Window-Variablen überschrieben werden.
+4. **Inline-Handler und CSP (Stand 3.12.2026)**: `index.html` enthält 564 `data-action`-Attribute und noch 125 `onclick`-Attribute; zusätzlich erzeugen die JS-Vorlagen viele Inline-Handler. Deshalb enthält die CSP bewusst `'unsafe-inline'` (siehe `DATENSCHUTZ.md`).
+5. **Prüfskript**: `node scripts/audit-innerhtml.cjs` listet `innerHTML`-Stellen mit `${…}` als Prüfkandidaten (Heuristik, nur lesend).
+6. **Datenschutzübersicht**: externe Dienste, Verschlüsselung und Umami-Opt-out sind in [`DATENSCHUTZ.md`](DATENSCHUTZ.md) zusammengefasst.

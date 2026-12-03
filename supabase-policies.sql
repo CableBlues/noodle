@@ -96,6 +96,7 @@ RETURNS BOOLEAN
 LANGUAGE plpgsql
 SECURITY DEFINER
 STABLE
+SET search_path = public
 AS $$
 DECLARE
   extracted_room_id TEXT;
