@@ -40,6 +40,26 @@
 
   <!-- Lokale Offline-Bibliotheken (100% autark, offline & DSGVO-konform ohne CDN-Abhängigkeit) -->
   <script src="vendor/lucide.min.js"></script>
+  <script>
+    /* Start-Beschleunigung: Waehrend der ersten ~2,5 s werden viele argumentlose createIcons()-Aufrufe
+       zu hoechstens einem Durchlauf je 120 ms zusammengefasst. Aufrufe mit Argumenten und alle Aufrufe
+       nach dem Start laufen unveraendert direkt durch. */
+    (function () {
+      try {
+        if (typeof lucide === 'undefined' || !lucide.createIcons || lucide.__noodleBatched) return;
+        var orig = lucide.createIcons.bind(lucide), bootEnd = Date.now() + 2500, timer = null;
+        lucide.__noodleBatched = true;
+        lucide.createIcons = function (opts) {
+          if (arguments.length > 0 || Date.now() > bootEnd) {
+            if (timer) { clearTimeout(timer); timer = null; }
+            return orig.apply(null, arguments);
+          }
+          if (!timer) timer = setTimeout(function () { timer = null; try { orig(); } catch (e) {} }, 120);
+        };
+        setTimeout(function () { if (timer) { clearTimeout(timer); timer = null; try { orig(); } catch (e) {} } }, 2600);
+      } catch (e) {}
+    })();
+  </script>
   <!-- Lazy Loading: supabase, qrcode und html2canvas werden erst bei Bedarf geladen.
        Supabase wird nur beim Start geladen, wenn schon eine Cloud-Anmeldung oder ein Login-Link vorliegt. -->
   <script>
