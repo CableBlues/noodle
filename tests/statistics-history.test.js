@@ -36,3 +36,40 @@ describe('Statistik: Historie bleibt nach Tages- und Wochenwechsel erhalten', ()
     expect(window.getCompletionHistory()).toHaveLength(1);
   });
 });
+
+describe('Neufüllen: Täglich und Wöchentlich neu, To-do/Termine/Gelegentlich bleiben', () => {
+  beforeEach(() => {
+    window.currentLang = 'de';
+    localStorage.removeItem('flow_custom_default_tasks');
+    localStorage.removeItem('flowPlannerCustomDefaults');
+    window.state = globalThis.state = {
+      done: [], workDone: [], studyDone: [], completionLog: [],
+      items: { daily: ['nur ein Rest'], weekly: ['alter Rest'], occasionally: ['Meine Gelegentlich-Aufgabe'], todo: ['Mein To-do'], termine: ['Mein Termin'] },
+      activeWorkspace: 'private'
+    };
+  });
+
+  it('Tageswechsel füllt Täglich neu und lässt To-do, Termine, Gelegentlich unberührt', () => {
+    window.reloadDailyTasks(true);
+    const it = window.state.items;
+    expect(it.daily.length).toBeGreaterThan(1);
+    expect(it.daily).not.toContain('nur ein Rest');
+    expect(it.todo).toEqual(['Mein To-do']);
+    expect(it.termine).toEqual(['Mein Termin']);
+    expect(it.occasionally).toContain('Meine Gelegentlich-Aufgabe');
+  });
+
+  it('Wochenwechsel füllt Wöchentlich neu, Statistik behält die Historie', () => {
+    window.logCompletion({ id: 'x1', task: 'Staubsaugen', origin: 'weekly', date: '2026-12-01', time: '10:00' });
+    window.state.done.push({ id: 'x1', task: 'Staubsaugen', origin: 'weekly', date: '2026-12-01', time: '10:00' });
+    window.reloadWeeklyHouseholdTasks(true);
+    const it = window.state.items;
+    expect(it.weekly).not.toContain('alter Rest');
+    expect(it.weekly.length).toBeGreaterThan(1);
+    expect(it.todo).toEqual(['Mein To-do']);
+    expect(it.termine).toEqual(['Mein Termin']);
+    expect(it.occasionally).toContain('Meine Gelegentlich-Aufgabe');
+    expect(window.state.done).toHaveLength(0);
+    expect(window.getCompletionHistory().map((x) => x.task)).toContain('Staubsaugen');
+  });
+});
