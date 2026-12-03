@@ -252,6 +252,19 @@ const handleGlobalEscape = (e) => {
 if (typeof window !== 'undefined') window.addEventListener('keydown', handleGlobalEscape, { capture: true });
 if (typeof document !== 'undefined') document.addEventListener('keydown', handleGlobalEscape, { capture: true });
 
+// Tastatur-Aktivierung (Enter/Leertaste) für Bereiche, die per Maus klickbar sind und mit
+// data-kbd-activate + role="button" + tabindex="0" markiert wurden. Löst nur das vorhandene Klick-Ereignis aus.
+if (typeof document !== 'undefined') {
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (!t || !t.hasAttribute || !t.hasAttribute('data-kbd-activate')) return;
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof t.click === 'function') t.click();
+  }, true);
+}
+
 // Globaler Tastatur- & Shortcut-Handler
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' || e.code === 'Escape' || e.key === 'Esc') {
