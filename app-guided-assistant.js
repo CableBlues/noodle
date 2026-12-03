@@ -203,10 +203,10 @@ class GuidedSession {
           { id: 'cancel', role: 'cancel', label: T(L('Zur normalen Ansicht', 'Go to the normal view', 'Vers la vue normale', 'Alla vista normale', 'A la vista normal', 'Στην κανονική προβολή')) }
         ];
         const ask = T(L('Was möchtest du tun?', 'What would you like to do?', 'Que veux-tu faire ?', 'Cosa vuoi fare?', '¿Qué quieres hacer?', 'Τι θέλεις να κάνεις;'));
-        const nextLead = next && next.task ? T(L(`Dein nächster Schritt: „${next.task}“.`, `Your next step: “${next.task}”.`, `Ta prochaine étape : « ${next.task} ».`, `Il tuo prossimo passo: «${next.task}».`, `Tu siguiente paso: «${next.task}».`, `Το επόμενο βήμα σου: «${next.task}».`)) + ' ' : '';
         return {
           id, type: 'choice', options,
-          question: nextLead + ask
+          nextTask: next && next.task ? String(next.task) : '',
+          question: ask
         };
       }
       case 'text': {
@@ -420,7 +420,7 @@ const GuidedAssistantLogic = {
 const GuidedAssistant = {
   session: null,
   root: null,
-  prefs: { speak: true, listen: false, startView: true },
+  prefs: { speak: false, listen: false, startView: true },
   recognition: null,
   listenTries: 0,
   voiceControlWasActive: false,
@@ -435,7 +435,7 @@ const GuidedAssistant = {
       const raw = window.localStorage.getItem('noodle_guided_prefs');
       if (raw) {
         const p = JSON.parse(raw);
-        this.prefs = { speak: p.speak !== false, listen: p.listen === true, startView: p.startView !== false };
+        this.prefs = { speak: false, listen: false, startView: p.startView !== false };
       }
     } catch (e) { /* Speicher nicht verfügbar */ }
   },
@@ -540,41 +540,34 @@ const GuidedAssistant = {
     head.appendChild(closeBtn);
     card.appendChild(head);
 
+    const bar = this._el('div', { class: 'ga-bar' });
+    const listenBtn = this._el('button', { type: 'button', id: 'ga-listen', class: 'ga-talk' });
+    listenBtn.addEventListener('click', () => {
+      if (!this._recognitionSupported()) {
+        this._setStatus(this._tr(L('Spracherkennung wird hier nicht unterstützt. Tippen geht immer.', 'Speech recognition is not supported here. Tapping always works.', 'Reconnaissance vocale non prise en charge. Taper fonctionne toujours.', 'Riconoscimento vocale non supportato. Toccare funziona sempre.', 'Reconocimiento de voz no compatible. Tocar siempre funciona.', 'Η αναγνώριση ομιλίας δεν υποστηρίζεται. Η αφή λειτουργεί πάντα.')));
+        return;
+      }
+      this._cancelSpeech();
+      this._setStatus(this._tr(L('Ich höre zu …', 'Listening …', 'J’écoute …', 'Ti ascolto …', 'Te escucho …', 'Ακούω …')), true);
+      this._listenOnce(true);
+    });
+    const speakBtn = this._el('button', { type: 'button', id: 'ga-speak', class: 'ga-talk ga-talk2' });
+    speakBtn.addEventListener('click', () => this._speakCurrent(true));
+    bar.appendChild(listenBtn);
+    bar.appendChild(speakBtn);
+    card.appendChild(bar);
+
     card.appendChild(this._el('p', { id: 'ga-question', class: 'ga-question', 'aria-live': 'polite' }));
     card.appendChild(this._el('div', { id: 'ga-body', class: 'ga-body' }));
     card.appendChild(this._el('p', { id: 'ga-status', class: 'ga-status', 'aria-live': 'polite' }));
 
     const foot = this._el('div', { class: 'ga-foot' });
-    const speakBtn = this._el('button', { type: 'button', id: 'ga-speak', class: 'ga-chip', 'aria-pressed': String(this.prefs.speak) });
-    speakBtn.addEventListener('click', () => {
-      this.prefs.speak = !this.prefs.speak;
-      this._savePrefs();
-      if (!this.prefs.speak) this._cancelSpeech();
-      this._updateFooter();
-      if (this.prefs.speak) this._speakCurrent();
-    });
     const startBtn = this._el('button', { type: 'button', id: 'ga-startview', class: 'ga-chip', 'aria-pressed': String(this.prefs.startView) });
     startBtn.addEventListener('click', () => {
       this.prefs.startView = !this.prefs.startView;
       this._savePrefs();
       this._updateFooter();
     });
-    const listenBtn = this._el('button', { type: 'button', id: 'ga-listen', class: 'ga-chip', 'aria-pressed': String(this.prefs.listen) });
-    listenBtn.addEventListener('click', () => {
-      if (!this._recognitionSupported()) {
-        this._setStatus(this._tr(L('Spracherkennung wird hier nicht unterstützt. Tippen geht immer.', 'Speech recognition is not supported here. Tapping always works.', 'Reconnaissance vocale non prise en charge. Taper fonctionne toujours.', 'Riconoscimento vocale non supportato. Toccare funziona sempre.', 'Reconocimiento de voz no compatible. Tocar siempre funciona.', 'Η αναγνώριση ομιλίας δεν υποστηρίζεται. Η αφή λειτουργεί πάντα.')));
-        return;
-      }
-      this.prefs.listen = !this.prefs.listen;
-      this._savePrefs();
-      this._updateFooter();
-      if (this.prefs.listen) this._listenSoon(); else this._stopListening();
-    });
-    const repeatBtn = this._el('button', { type: 'button', class: 'ga-chip' }, '↻ ' + this._tr(L('Wiederholen', 'Repeat', 'Répéter', 'Ripeti', 'Repetir', 'Επανάληψη')));
-    repeatBtn.addEventListener('click', () => this._speakCurrent(true));
-    foot.appendChild(speakBtn);
-    foot.appendChild(listenBtn);
-    foot.appendChild(repeatBtn);
     foot.appendChild(startBtn);
     card.appendChild(foot);
 
@@ -612,6 +605,17 @@ const GuidedAssistant = {
       '#guided-assistant .ga-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}',
       '#guided-assistant .ga-chip{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font-size:14px;cursor:pointer}',
       '#guided-assistant .ga-chip[aria-pressed="true"]{background:rgba(129,140,248,.28);border-color:#818cf8}',
+      '#guided-assistant .ga-bar{display:flex;gap:8px;margin:0 0 14px}',
+      '#guided-assistant .ga-talk{flex:1;min-height:48px;border-radius:14px;border:0;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;font-weight:700;font-size:16px;cursor:pointer}',
+      '#guided-assistant .ga-talk2{flex:none;padding:0 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-weight:500}',
+      '#guided-assistant .ga-hero{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(129,140,248,.5);background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(168,85,247,.2));color:inherit;cursor:pointer}',
+      '#guided-assistant .ga-hero small{display:block;font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}',
+      '#guided-assistant .ga-hero b{font-size:18px;line-height:1.3}',
+      '#guided-assistant .ga-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+      '#guided-assistant .ga-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:84px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;font-size:16px;font-weight:600;cursor:pointer;text-align:left}',
+      '#guided-assistant .ga-tile span:first-child{font-size:24px}',
+      '#guided-assistant .ga-tile:hover,#guided-assistant .ga-tile:focus-visible,#guided-assistant .ga-hero:hover,#guided-assistant .ga-hero:focus-visible{background:rgba(129,140,248,.24);border-color:#818cf8;outline:none}',
+      '#guided-assistant .ga-links{display:flex;justify-content:space-between;gap:8px}',
       '#guided-assistant .ga-listening{color:#fb7185;font-weight:600}',
       '#guided-assistant-btn{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:99990;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.72;box-shadow:0 3px 10px rgba(99,102,241,.3);transition:opacity .15s}',
       '#guided-assistant-btn:hover,#guided-assistant-btn:focus-visible{opacity:1;filter:brightness(1.1)}#guided-assistant-btn:active{transform:translateX(-50%) scale(.95)}',
@@ -628,15 +632,13 @@ const GuidedAssistant = {
     if (!this.root) return;
     const speakBtn = this.root.querySelector('#ga-speak');
     const listenBtn = this.root.querySelector('#ga-listen');
-    speakBtn.setAttribute('aria-pressed', String(this.prefs.speak));
-    speakBtn.textContent = (this.prefs.speak ? '🔊 ' : '🔇 ') + this._tr(L('Vorlesen', 'Read aloud', 'Lecture', 'Lettura', 'Leer en voz alta', 'Ανάγνωση'));
-    listenBtn.setAttribute('aria-pressed', String(this.prefs.listen));
+    speakBtn.textContent = '🔊 ' + this._tr(L('Vorlesen', 'Read aloud', 'Lecture', 'Lettura', 'Leer en voz alta', 'Ανάγνωση'));
     const startBtn = this.root.querySelector('#ga-startview');
     if (startBtn) {
       startBtn.setAttribute('aria-pressed', String(this.prefs.startView));
       startBtn.textContent = (this.prefs.startView ? '✅ ' : '⬜ ') + this._tr(L('Beim Start zeigen', 'Show at start', 'Afficher au démarrage', 'Mostra all’avvio', 'Mostrar al iniciar', 'Εμφάνιση στην εκκίνηση'));
     }
-    listenBtn.textContent = '🎙️ ' + this._tr(L('Per Sprache antworten', 'Answer by voice', 'Répondre à voix haute', 'Rispondi a voce', 'Responder por voz', 'Απάντηση με φωνή'));
+    listenBtn.textContent = '🎙️ ' + this._tr(L('Sprechen', 'Speak', 'Parler', 'Parla', 'Hablar', 'Μίλα'));
   },
 
   _setStatus(text, listening) {
@@ -673,13 +675,40 @@ const GuidedAssistant = {
       node.options.forEach((o) => body.appendChild(this._optionButton(o, null)));
       setTimeout(() => input.focus(), 30);
     } else {
-      node.options.forEach((o, i) => body.appendChild(this._optionButton(o, i + 1)));
+      if (node.id === 'root') this._renderRoot(body, node);
+      else node.options.forEach((o, i) => body.appendChild(this._optionButton(o, i + 1)));
       const first = body.querySelector('button');
       if (first) setTimeout(() => first.focus(), 30);
     }
     this._setStatus('');
     this._speakCurrent();
     if (this.prefs.listen) this._listenSoon();
+  },
+
+  _renderRoot(body, node) {
+    const by = {}; node.options.forEach((o) => { by[o.id] = o; });
+    const click = (id) => this._handleResult(this.session.choose(id));
+    if (node.nextTask && by.whatnow) {
+      const hero = this._el('button', { type: 'button', class: 'ga-hero', 'data-option': 'whatnow' });
+      hero.appendChild(this._el('small', null, this._tr(L('Dein nächster Schritt', 'Your next step', 'Ta prochaine étape', 'Il tuo prossimo passo', 'Tu siguiente paso', 'Το επόμενο βήμα σου'))));
+      hero.appendChild(this._el('b', null, node.nextTask));
+      hero.addEventListener('click', () => click('whatnow'));
+      body.appendChild(hero);
+    }
+    const grid = this._el('div', { class: 'ga-grid' });
+    [['add_task', '➕'], ['add_note', '📝'], ['complete', '✅'], ['timer', '⏱️']].forEach(([id, ic]) => {
+      if (!by[id]) return;
+      const t = this._el('button', { type: 'button', class: 'ga-tile', 'data-option': id });
+      t.appendChild(this._el('span', { 'aria-hidden': 'true' }, ic));
+      t.appendChild(this._el('span', null, by[id].label));
+      t.addEventListener('click', () => click(id));
+      grid.appendChild(t);
+    });
+    body.appendChild(grid);
+    const links = this._el('div', { class: 'ga-links' });
+    ['open', 'cancel'].forEach((id) => { if (by[id]) links.appendChild(this._optionButton(by[id], null)); });
+    if (!node.nextTask && by.whatnow) links.insertBefore(this._optionButton(by.whatnow, null), links.firstChild);
+    body.appendChild(links);
   },
 
   _optionButton(option, number) {

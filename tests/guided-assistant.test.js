@@ -219,7 +219,8 @@ describe('Geführter Assistent: Einbindung', () => {
     const root = document.getElementById('guided-assistant');
     expect(root).not.toBeNull();
     expect(root.getAttribute('role')).toBe('dialog');
-    expect(root.querySelectorAll('.ga-option').length).toBe(7);
+    expect(root.querySelectorAll('[data-option]').length).toBe(7);
+    expect(document.getElementById('ga-listen')).not.toBeNull();
     root.dispatchEvent(new KeyboardEvent('keydown', { key: '1', bubbles: true }));
     expect(document.getElementById('ga-input')).not.toBeNull();
     const input = document.getElementById('ga-input');
