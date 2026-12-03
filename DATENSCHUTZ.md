@@ -1,6 +1,6 @@
 # Datenschutz- und Sicherheitsübersicht (Noodle Studio)
 
-Stand: 3.12.2026. Diese Übersicht beschreibt, was im Quellcode belegt ist. Sie ist keine Rechtsberatung.
+Stand: 3.12.2026 (ergänzt am selben Tag um Feedback-Formular, weitere Standortdienste und OCR). Diese Übersicht beschreibt, was im Quellcode belegt ist. Sie ist keine Rechtsberatung.
 
 ## Grundprinzip
 Noodle Studio ist eine Local-first-App: Aufgaben, Notizen, Einstellungen und Statistik liegen im Browser des Geräts (localStorage/IndexedDB). Ohne Anmeldung verlassen diese Inhalte das Gerät nicht.
@@ -16,7 +16,9 @@ Noodle Studio ist eine Local-first-App: Aufgaben, Notizen, Einstellungen und Sta
 | Funktion | Dienst | Hinweis |
 | --- | --- | --- |
 | Wetter | api.open-meteo.com, geocoding-api.open-meteo.com | Ortsname/Koordinaten werden gesendet |
-| Standort-Name | nominatim.openstreetmap.org (Koordinaten), freeipapi.com (Rückfall über IP) | nur bei Standortermittlung |
+| Standort-Name | nominatim.openstreetmap.org und api-bdc.net (Koordinaten), ipwho.is und freeipapi.com (Rückfall über die IP-Adresse) | nur bei Standortermittlung |
+| Feedback-Formular | formsubmit.co | Nur was du selbst eintippst (Nachricht, Kontakt, Zeit) geht an den Entwickler per E-Mail. Keine App-Daten. |
+| Handschrift-Erkennung (OCR) | Skript von cdn.jsdelivr.net (Tesseract) | wird erst beim Start der Funktion geladen |
 | Nachrichten | RSS-Quellen verschiedener Medien, teils über api.rss2json.com | Abruf durch den Browser |
 | Radio | Stream-Server der Sender, Verzeichnis radio-browser.info | Abspielen verbindet dich mit dem Sender |
 | Musik/Video | Spotify, YouTube (eingebettete Frames) | nur bei Nutzung |

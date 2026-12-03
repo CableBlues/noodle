@@ -277,7 +277,7 @@ const CollabEngine = (function() {
               try {
                 const { error } = await supa.from('room_members').upsert(
                   { room_id: activeRoom, user_id: user.id },
-                  { onConflict: 'room_id,user_id' }
+                  { onConflict: 'room_id,user_id', ignoreDuplicates: true }
                 );
                 if (error) {
                   // Wenn Tabelle im Schema Cache nicht existiert (404/PGRST205/PGRST204), zukünftige Anfragen unterdrücken

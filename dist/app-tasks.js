@@ -4428,6 +4428,9 @@ if (typeof window !== 'undefined') {
     const hoverClass = isCurrentlyOpen ? 'group-hover/arrow:-translate-x-0.5' : 'group-hover/arrow:translate-x-0.5';
     btn.setAttribute('title', isCurrentlyOpen ? 'Tools-Menü schließen' : 'Tools-Menü öffnen');
     btn.setAttribute('aria-expanded', isCurrentlyOpen ? 'true' : 'false');
+    // Nur neu zeichnen, wenn sich das Icon wirklich ändert (lucide.createIcons durchsucht das ganze Dokument).
+    if (btn.getAttribute('data-arrow-icon') === iconName && btn.firstElementChild) return;
+    btn.setAttribute('data-arrow-icon', iconName);
     btn.innerHTML = `<i id="dashboard-arrow-icon" data-lucide="${iconName}" class="w-5 h-5 transition-transform duration-300 ${hoverClass}"></i>`;
     if (typeof lucide !== 'undefined' && lucide.createIcons) {
       try {

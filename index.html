@@ -1891,7 +1891,7 @@
             </button>
 
             <!-- Zeit-Anzeige (Klick = Start/Pause, Rechtsklick = Einstellungen) -->
-            <div data-action="toggleTimer" oncontextmenu="event.preventDefault(); toggleTimerPresetMenu(event);" class="flex flex-col items-center justify-center min-w-[46px] cursor-pointer group/timer-click" title="Klicken: Start/Pause [T] · Rechtsklick: Timer-Einstellungen" data-i18n-title="timer_click_toggle_tooltip">
+            <div data-action="toggleTimer" role="button" tabindex="0" data-kbd-activate oncontextmenu="event.preventDefault(); toggleTimerPresetMenu(event);" class="flex flex-col items-center justify-center min-w-[46px] cursor-pointer group/timer-click" title="Klicken: Start/Pause [T] · Rechtsklick: Timer-Einstellungen" data-i18n-title="timer_click_toggle_tooltip">
               <span id="timer-display" class="font-display font-black text-sm sm:text-base tracking-wider text-emerald-300 drop-shadow-[0_0_8px_rgba(52,211,153,0.55)] group-hover/timer-click:text-emerald-200 leading-none transition-all select-none">02:00</span>
               <div class="w-full h-1 bg-white/10 rounded-full mt-0.5 overflow-hidden">
                 <div id="timer-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 100%"></div>
@@ -1945,7 +1945,7 @@
         <div id="date-container" class="hidden sm:flex items-center justify-center h-[38px] px-2 sm:px-2.5 lg:px-3 rounded-xl shrink-0 transition-all duration-200 relative group select-none">
           <div class="flex items-center gap-1 sm:gap-1.5 px-0.5">
             <!-- Wetter & Temperatur Pill (Sky) -->
-            <div id="date-weather-badge" data-action="toggleWeatherDropdown" data-action-args='["$event"]' class="flex items-center gap-1 h-[24px] px-1.5 rounded-lg bg-sky-500/20 border border-sky-400/45 hover:bg-sky-500/30 hover:border-sky-300 text-[9.5px] font-bold text-sky-300 transition cursor-pointer relative select-none shadow-sm group/weather" title="Local Weather" data-i18n-title="weather_title">
+            <div id="date-weather-badge" role="button" tabindex="0" data-kbd-activate data-action="toggleWeatherDropdown" data-action-args='["$event"]' class="flex items-center gap-1 h-[24px] px-1.5 rounded-lg bg-sky-500/20 border border-sky-400/45 hover:bg-sky-500/30 hover:border-sky-300 text-[9.5px] font-bold text-sky-300 transition cursor-pointer relative select-none shadow-sm group/weather" title="Local Weather" data-i18n-title="weather_title">
               <img id="date-weather-icon-img" src="https://cdn.jsdelivr.net/gh/basmilius/weather-icons@dev/production/fill/svg/clear-day.svg" alt="Weather condition" width="16" height="16" fetchpriority="high" decoding="async" class="w-4 h-4 object-contain shrink-0 group-hover/weather:scale-110 transition-transform" />
               <span id="date-weather-temp" class="font-mono font-bold text-sky-200 text-[10.5px]">20°</span>
 
@@ -2004,7 +2004,7 @@
               </div>
             </div>
 
-            <div id="date-hover-wrapper" data-action="toggleCalendarDropdown" data-action-args='["$event"]' class="relative flex items-center cursor-pointer select-none group/date" title="Kalender & Monatsübersicht" data-i18n-title="cal_tooltip">
+            <div id="date-hover-wrapper" role="button" tabindex="0" data-kbd-activate data-action="toggleCalendarDropdown" data-action-args='["$event"]' class="relative flex items-center cursor-pointer select-none group/date" title="Kalender & Monatsübersicht" data-i18n-title="cal_tooltip">
               <span id="date-display" class="whitespace-nowrap flex items-center gap-1.5 tracking-wide text-xs md:text-sm"></span>
 
               <!-- MINIMAL MONTH CALENDAR PANEL (Exakt am Anfang des Datums ausgerichtet) -->
@@ -2362,7 +2362,7 @@
           </div>
 
         <!-- Sound Master Mute / Unmute Toggle (Rose/Pink - unterscheidet sich von Purple Options links) -->
-        <div id="header-btn-sound-container" class="desktop-only-header relative shrink-0" onclick="toggleSoundVolumePopover(event)" onmouseenter="showSoundHoverSlider()" onmouseleave="hideSoundHoverSlider()">
+        <div id="header-btn-sound-container" role="button" tabindex="0" data-kbd-activate class="desktop-only-header relative shrink-0" onclick="toggleSoundVolumePopover(event)" onmouseenter="showSoundHoverSlider()" onmouseleave="hideSoundHoverSlider()">
           <button id="header-btn-sound-toggle" onclick="event.stopPropagation(); toggleMasterSound();" class="h-[38px] w-[38px] border border-rose-400/45 hover:border-rose-300 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 hover:text-rose-100 flex items-center justify-center cursor-pointer transition shrink-0 shadow-[0_0_12px_rgba(244,63,94,0.2)] group/sound-btn" title="Sound aktiv (Klicken zum Stummschalten) [M]" aria-label="Sound ein-/ausschalten" data-i18n-aria-label="ui_49b12fbf" data-i18n-title="ui_19d90472">
             <span id="header-sound-icon-wrapper" class="flex items-center justify-center">
               <i data-lucide="volume-2" class="w-[18px] h-[18px] text-rose-300 group-hover/sound-btn:scale-105 transition-transform"></i>
@@ -2481,7 +2481,7 @@
 
         <!-- 1.4 ANLEITUNGEN TICKER (Sky) -->
         <div id="board-instruction-ticker-bar" class="hidden sm:flex items-center min-w-0 max-w-full flex-1 relative select-none transition-opacity duration-300 opacity-0 pointer-events-none" onmouseenter="RadioNewsEngine.pauseInstructionHover()" onmouseleave="RadioNewsEngine.resumeInstructionHover()">
-          <div id="board-instruction-ticker-track" class="inline-flex items-center gap-1.5 max-w-full min-w-0 cursor-pointer overflow-visible px-1" data-action="RadioNewsEngine.handleInstructionClick" data-action-args='["$event"]'>
+          <div id="board-instruction-ticker-track" role="button" tabindex="0" data-kbd-activate class="inline-flex items-center gap-1.5 max-w-full min-w-0 cursor-pointer overflow-visible px-1" data-action="RadioNewsEngine.handleInstructionClick" data-action-args='["$event"]'>
             <span id="board-instruction-ticker-text" class="font-bold tracking-wide font-display text-[11px] sm:text-[12px] whitespace-normal sm:whitespace-nowrap hover:underline py-0.5 inline-block" style="color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);">
             </span>
           </div>
@@ -3519,7 +3519,7 @@
 
   <!-- TOAST ALERTS OVERLAY -->
   <div id="toast-overlay" class="hidden fixed inset-0 z-[100000] flex items-start justify-center pt-[10vh] pointer-events-none">
-    <div id="toast-card" class="px-8 py-4 rounded-xl bg-[#111116]/95 border border-[var(--accent)] text-white text-base font-bold font-display text-center backdrop-blur-md shadow-2xl"></div>
+    <div id="toast-card" role="status" aria-live="polite" aria-atomic="true" class="px-8 py-4 rounded-xl bg-[#111116]/95 border border-[var(--accent)] text-white text-base font-bold font-display text-center backdrop-blur-md shadow-2xl"></div>
   </div>
 
   <!-- MODAL: MOBILE QUICK ADD MODAL -->

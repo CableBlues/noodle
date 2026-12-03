@@ -128,7 +128,7 @@ Noodle Studio nutzt im Entwicklungsmodus native **ES-Module (`main.js`)**:
 # Abhängigkeiten für Tailwind-CLI, esbuild und Test-Runner installieren
 npm install
 
-# Vollständige Test-Suite ausführen (Vitest + Happy-DOM, 76 Suiten, 678 Tests)
+# Vollständige Test-Suite ausführen (Vitest + Happy-DOM, 77 Suiten, 685 Tests)
 npm test
 
 # Vorkompiliertes CSS generieren, JS mit esbuild minifizieren & dist/ erstellen
