@@ -19,6 +19,7 @@ import './data-extras.js';
 
 // 2. Storage & State Core
 import './config.js';
+import './app-consent.js';
 import './auth-engine.js';
 import './storage.js';
 import './state.js';

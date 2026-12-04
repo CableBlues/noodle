@@ -104,6 +104,8 @@
         var optOut = false;
         try {
           optOut = localStorage.getItem('umami.disabled') === '1' || localStorage.getItem('noodle_analytics_optout') === 'true';
+          // Statistik nur mit ausdrücklicher Einwilligung (app-consent.js)
+          if (!optOut) { var cs = JSON.parse(localStorage.getItem('noodle_consent_v1') || 'null'); optOut = !(cs && cs.c && cs.c.stats === true); }
         } catch (e) {}
 
         // Strikte Domainprüfung gegen Teilstring-Spoofing (z. B. evilgithub.io oder github.io.attacker.com)
@@ -1966,7 +1968,7 @@
           <div class="flex items-center gap-1 sm:gap-1.5 px-0.5">
             <!-- Wetter & Temperatur Pill (Sky) -->
             <div id="date-weather-badge" role="button" tabindex="0" data-kbd-activate data-action="toggleWeatherDropdown" data-action-args='["$event"]' class="flex items-center gap-1 h-[24px] px-1.5 rounded-lg bg-sky-500/20 border border-sky-400/45 hover:bg-sky-500/30 hover:border-sky-300 text-[9.5px] font-bold text-sky-300 transition cursor-pointer relative select-none shadow-sm group/weather" title="Local Weather" data-i18n-title="weather_title">
-              <img id="date-weather-icon-img" src="https://cdn.jsdelivr.net/gh/basmilius/weather-icons@dev/production/fill/svg/clear-day.svg" alt="Weather condition" width="16" height="16" fetchpriority="high" decoding="async" class="w-4 h-4 object-contain shrink-0 group-hover/weather:scale-110 transition-transform" />
+              <img id="date-weather-icon-img" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22/%3E" alt="Weather condition" width="16" height="16" fetchpriority="high" decoding="async" class="w-4 h-4 object-contain shrink-0 group-hover/weather:scale-110 transition-transform" />
               <span id="date-weather-temp" class="font-mono font-bold text-sky-200 text-[10.5px]">20°</span>
 
               <!-- VOLLER WETTER- & NEWS-BRIEFING POPOVER (Links-bündig am Button-Anfang) -->
