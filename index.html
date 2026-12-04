@@ -130,6 +130,7 @@
   <!-- Externe Stylesheet-Verknüpfung mit Cache-Buster -->
   <link rel="stylesheet" href="styles-base-1.css?v=2">
   <link rel="stylesheet" href="styles-base-2.css?v=2">
+  <link rel="stylesheet" href="styles-themes.css?v=1">
   <link rel="stylesheet" href="styles-animations.css?v=2">
   <link rel="stylesheet" href="styles-dock.css?v=2">
   <link rel="stylesheet" href="styles-hover.css?v=2">
@@ -2330,7 +2331,7 @@
                 <div class="text-[9px] font-bold uppercase tracking-wider text-amber-300 font-mono flex items-center justify-between">
                   <span data-i18n="settings_section_theme">Farbschema</span>
                 </div>
-                <div class="grid grid-cols-5 gap-1.5 p-1.5 bg-black/40 border border-white/10 rounded-xl shadow-inner items-center justify-items-center">
+                <div class="grid grid-cols-8 gap-1.5 p-1.5 bg-black/40 border border-white/10 rounded-xl shadow-inner items-center justify-items-center">
                   <!-- 1. Botanical -->
                   <button data-action="setTheme" data-action-args='["botanical"]' data-theme-swatch="botanical" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-emerald-700 via-green-500 to-lime-300 border border-emerald-400/60 hover:scale-110 active:scale-90 transition-all cursor-pointer shadow-xs relative" title="Botanical Journal"></button>
                   <!-- 2. Aurora -->
@@ -2351,6 +2352,11 @@
                   <button data-action="setTheme" data-action-args='["fruity-classic"]' data-theme-swatch="fruity-classic" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-zinc-800 via-lime-600 to-orange-500 border border-lime-400/70 hover:scale-110 active:scale-90 transition-all cursor-pointer shadow-xs relative" title="Fruity Classic"></button>
                   <!-- 10. Fruity Studio -->
                   <button data-action="setTheme" data-action-args='["fruity-studio"]' data-theme-swatch="fruity-studio" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-slate-900 via-cyan-600 to-amber-400 border border-cyan-400/70 hover:scale-110 active:scale-90 transition-all cursor-pointer shadow-xs relative" title="Fruity Studio"></button>
+                                  <button data-action="setTheme" data-action-args='["daylight"]' data-theme-swatch="daylight" title="Hell" aria-label="Hell" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-white via-sky-100 to-blue-400 border border-slate-300 hover:scale-110 active:scale-95 transition cursor-pointer shadow-sm shrink-0"></button>
+                  <button data-action="setTheme" data-action-args='["pastel"]' data-theme-swatch="pastel" title="Pastell" aria-label="Pastell" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-pink-200 via-rose-200 to-emerald-200 border border-pink-200 hover:scale-110 active:scale-95 transition cursor-pointer shadow-sm shrink-0"></button>
+                  <button data-action="setTheme" data-action-args='["vintage"]' data-theme-swatch="vintage" title="Vintage" aria-label="Vintage" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-amber-200 via-amber-700 to-red-900 border border-amber-700 hover:scale-110 active:scale-95 transition cursor-pointer shadow-sm shrink-0"></button>
+                  <button data-action="setTheme" data-action-args='["soft3d"]' data-theme-swatch="soft3d" title="Weich 3D" aria-label="Weich 3D" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-slate-100 via-slate-300 to-violet-400 border border-white hover:scale-110 active:scale-95 transition cursor-pointer shadow-sm shrink-0"></button>
+                  <button data-action="setTheme" data-action-args='["future"]' data-theme-swatch="future" title="Futuristisch" aria-label="Futuristisch" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-slate-950 via-cyan-700 to-cyan-300 border border-cyan-300 hover:scale-110 active:scale-95 transition cursor-pointer shadow-sm shrink-0"></button>
                 </div>
               </div>
 

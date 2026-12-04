@@ -22,7 +22,7 @@ if (typeof globalThis !== 'undefined') {
   globalThis.HISTORY_KEY = HISTORY_KEY;
 }
 
-var ALL_VALID_THEMES = (typeof window !== 'undefined' && window.ALL_VALID_THEMES) || ['aurora', 'obsidian', 'botanical', 'latte', 'peach', 'ocean', 'code-night', 'matrix', 'ruby', 'cobalt', 'fruity-classic', 'fruity-studio'];
+var ALL_VALID_THEMES = (typeof window !== 'undefined' && window.ALL_VALID_THEMES) || ['aurora', 'obsidian', 'botanical', 'latte', 'peach', 'ocean', 'code-night', 'matrix', 'ruby', 'cobalt', 'fruity-classic', 'fruity-studio', 'daylight', 'pastel', 'vintage', 'cyberpunk', 'future', 'soft3d'];
 if (typeof window !== 'undefined') window.ALL_VALID_THEMES = ALL_VALID_THEMES;
 var currentLang = (typeof window !== 'undefined' && window.currentLang) || (typeof localStorage !== 'undefined' && localStorage.getItem('flowPlannerLanguage')) || 'de';
 var rawTheme = (typeof window !== 'undefined' && window.currentTheme) || (typeof localStorage !== 'undefined' && localStorage.getItem('flowPlannerTheme')) || 'aurora';
