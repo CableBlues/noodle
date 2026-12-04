@@ -2584,13 +2584,6 @@
 
         </div>
 
-      </div>
-
-      <!-- 2. MITTE (Flex-Spacer) -->
-      <div class="min-w-[4px] sm:min-w-[8px] shrink"></div>
-
-      <!-- 3. RECHTS: [LIVE NEWS TICKER (Emerald/Cyan)] [OPTIONEN-ICON (Purple)] [Undo (Sky-Cyan)] -->
-      <div class="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1 justify-end flex-nowrap shrink">
         <!-- 3.0 LIVE NACHRICHTEN TICKER (RECHTS VOR OPTIONEN-ICON) -->
         <div id="board-news-ticker-bar" class="flex items-center justify-start gap-1.5 sm:gap-2 min-w-0 flex-1 max-w-[400px] sm:max-w-[560px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1200px] relative group select-none transition-opacity duration-300 shrink" onmouseenter="RadioNewsEngine.pauseTickerOnHover()" onmouseleave="RadioNewsEngine.resumeTickerOnHover()">
           
@@ -2603,8 +2596,15 @@
 
         </div>
 
+      </div>
+
+      <!-- 2. MITTE (Flex-Spacer) -->
+      <div class="min-w-[4px] sm:min-w-[8px] shrink"></div>
+
+      <!-- 3. RECHTS: [LIVE NEWS TICKER (Emerald/Cyan)] [OPTIONEN-ICON (Purple)] [Undo (Sky-Cyan)] -->
+      <div class="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1 justify-end flex-nowrap shrink">
         <!-- 1.4 ANLEITUNGEN TICKER (Sky) -->
-        <div id="board-instruction-ticker-bar" class="hidden sm:flex items-center min-w-0 max-w-full flex-1 relative select-none transition-opacity duration-300 opacity-0 pointer-events-none" onmouseenter="RadioNewsEngine.pauseInstructionHover()" onmouseleave="RadioNewsEngine.resumeInstructionHover()">
+        <div id="board-instruction-ticker-bar" class="hidden sm:flex items-center justify-end text-right min-w-0 max-w-full flex-1 relative select-none transition-opacity duration-300 opacity-0 pointer-events-none" onmouseenter="RadioNewsEngine.pauseInstructionHover()" onmouseleave="RadioNewsEngine.resumeInstructionHover()">
           <div id="board-instruction-ticker-track" role="button" tabindex="0" data-kbd-activate class="inline-flex items-center gap-1.5 max-w-full min-w-0 cursor-pointer overflow-visible px-1" data-action="RadioNewsEngine.handleInstructionClick" data-action-args='["$event"]'>
             <span id="board-instruction-ticker-text" class="font-bold tracking-wide font-display text-[11px] sm:text-[12px] whitespace-normal sm:whitespace-nowrap hover:underline py-0.5 inline-block" style="color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);">
             </span>
