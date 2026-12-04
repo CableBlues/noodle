@@ -595,10 +595,12 @@ if (typeof window !== 'undefined') {
   window.refreshWhatNowStepsList = refreshWhatNowStepsList;
 }
 
-function pickRandomTask() {
-  const box = document.getElementById('helper-pick-box');
-  if (!box) return;
-
+/**
+ * Reine Berechnung des „Was nun?"-Vorschlags (ohne DOM, ohne Zustandsänderung).
+ * Wird vom Vorschlags-Modal und vom „Los geht's"-Assistenten gemeinsam genutzt.
+ */
+function computeWhatNowChoice(energyLevel, excludedNames) {
+  excludedNames = excludedNames || [];
   const curItems = (typeof getCurrentWorkspaceItems === 'function') ? getCurrentWorkspaceItems() : (state?.items || {});
   const todayISO = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
 
@@ -682,13 +684,14 @@ function pickRandomTask() {
   });
 
   // Filter nach aktuellem Energie-Level
-  let filteredCandidates = candidatePool.filter(c => !suggestedTaskNamesInCurrentRun.includes(c.task));
+  let filteredCandidates = candidatePool.filter(c => !excludedNames.includes(c.task));
+  let resetExcluded = false;
   if (filteredCandidates.length === 0 && candidatePool.length > 0) {
-    suggestedTaskNamesInCurrentRun = [];
+    resetExcluded = true;
     filteredCandidates = [...candidatePool];
   }
 
-  if (currentWhatNowEnergyLevel === 'low') {
+  if (energyLevel === 'low') {
     // ⚡ QUICK WIN: Dauer <= 12 Min. (Dailies, Haushalt, Teilschritte, kurze To-Dos)
     const quickPool = filteredCandidates.filter(c => c.estMinutes <= 12 || c.cat === 'daily' || c.isHousework);
     const poolToUse = quickPool.length > 0 ? quickPool : filteredCandidates;
@@ -697,7 +700,7 @@ function pickRandomTask() {
       return b.score - a.score;
     });
     filteredCandidates = poolToUse;
-  } else if (currentWhatNowEnergyLevel === 'high') {
+  } else if (energyLevel === 'high') {
     // 🧠 DEEP WORK: Dauer >= 35 Min. (Projekte, Backlog, viele Teilschritte, lange Tasks)
     const deepPool = filteredCandidates.filter(c => c.estMinutes >= 35 || c.cat === 'work_backlog' || c.cat === 'study_modules' || c.totalSteps >= 4);
     const poolToUse = deepPool.length > 0 ? deepPool : filteredCandidates;
@@ -706,7 +709,7 @@ function pickRandomTask() {
       return b.score - a.score;
     });
     filteredCandidates = poolToUse;
-  } else if (currentWhatNowEnergyLevel === 'random') {
+  } else if (energyLevel === 'random') {
     // 🎲 ZUFALL: Zufällig gemischt
     filteredCandidates.sort(() => Math.random() - 0.5);
   } else {
@@ -717,7 +720,24 @@ function pickRandomTask() {
     filteredCandidates = poolToUse;
   }
 
-  const chosen = filteredCandidates[0] || null;
+  return { chosen: filteredCandidates[0] || null, resetExcluded };
+}
+
+/** Vorschau des Vorschlags, den „Was nun?" jetzt machen würde (Tageszeit-abhängige Energie). */
+function peekWhatNowPick() {
+  try {
+    return computeWhatNowChoice(getSmartWhatNowEnergy(new Date().getHours()), []).chosen;
+  } catch (e) { return null; }
+}
+if (typeof window !== 'undefined') window.peekWhatNowPick = peekWhatNowPick;
+
+function pickRandomTask() {
+  const box = document.getElementById('helper-pick-box');
+  if (!box) return;
+
+  const __r = computeWhatNowChoice(currentWhatNowEnergyLevel, suggestedTaskNamesInCurrentRun);
+  if (__r.resetExcluded) suggestedTaskNamesInCurrentRun = [];
+  const chosen = __r.chosen;
   currentWhatNowChosen = chosen;
 
   if (!chosen) {

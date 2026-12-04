@@ -192,7 +192,8 @@ class GuidedSession {
 
     switch (id) {
       case 'root': {
-        const next = this._openTasks()[0];
+        const smart = this.env.peekNext ? this.env.peekNext() : null;
+        const next = (smart && smart.task) ? smart : this._openTasks()[0];
         const options = [
           { id: 'add_task', label: T(L('Aufgabe hinzufügen', 'Add a task', 'Ajouter une tâche', 'Aggiungi un compito', 'Añadir una tarea', 'Προσθήκη εργασίας')), aliases: ['neue aufgabe', 'aufgabe', 'task', 'to do', 'todo'] },
           { id: 'add_note', label: T(L('Notiz festhalten', 'Write a note', 'Écrire une note', 'Scrivi una nota', 'Escribir una nota', 'Γράψε σημείωση')), aliases: ['notiz', 'note', 'merken', 'aufschreiben'] },
@@ -206,6 +207,7 @@ class GuidedSession {
         return {
           id, type: 'choice', options,
           nextTask: next && next.task ? String(next.task) : '',
+          nextMeta: smart && smart.task ? { minutes: Math.round(smart.estMinutes || 0), reason: String(smart.reasonLabel || '').trim().slice(0, 2) } : null,
           question: ask
         };
       }
@@ -455,6 +457,7 @@ const GuidedAssistant = {
         if (!a) return false;
         try { a.action(); return true; } catch (e) { return false; }
       },
+      peekNext: () => (typeof window.peekWhatNowPick === 'function' ? window.peekWhatNowPick() : null),
       openWhatNow: () => {
         if (typeof window.openWhatNowModal === 'function') setTimeout(() => window.openWhatNowModal(), 150);
       },
@@ -611,6 +614,7 @@ const GuidedAssistant = {
       '#guided-assistant .ga-hero{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(129,140,248,.5);background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(168,85,247,.2));color:inherit;cursor:pointer}',
       '#guided-assistant .ga-hero small{display:block;font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}',
       '#guided-assistant .ga-hero b{font-size:18px;line-height:1.3}',
+      '#guided-assistant .ga-why{display:block;margin-top:6px;font-size:13px;opacity:.8}',
       '#guided-assistant .ga-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
       '#guided-assistant .ga-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:84px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;font-size:16px;font-weight:600;cursor:pointer;text-align:left}',
       '#guided-assistant .ga-tile span:first-child{font-size:24px}',
@@ -692,6 +696,14 @@ const GuidedAssistant = {
       const hero = this._el('button', { type: 'button', class: 'ga-hero', 'data-option': 'whatnow' });
       hero.appendChild(this._el('small', null, this._tr(L('Dein nächster Schritt', 'Your next step', 'Ta prochaine étape', 'Il tuo prossimo passo', 'Tu siguiente paso', 'Το επόμενο βήμα σου'))));
       hero.appendChild(this._el('b', null, node.nextTask));
+      const m = node.nextMeta;
+      if (m) {
+        const why = ({ '📌': L('heute fällig', 'due today', 'dû aujourd’hui', 'scade oggi', 'vence hoy', 'λήγει σήμερα'), '🔥': L('hohe Priorität', 'high priority', 'haute priorité', 'alta priorità', 'alta prioridad', 'υψηλή προτεραιότητα'), '🪜': L('schon angefangen', 'already started', 'déjà commencé', 'già iniziato', 'ya empezado', 'ήδη ξεκίνησε'), '💡': L('passt gerade gut', 'fits right now', 'convient maintenant', 'va bene ora', 'encaja ahora', 'ταιριάζει τώρα') })[m.reason];
+        const parts = [];
+        if (why) parts.push(this._tr(why));
+        if (m.minutes > 0) parts.push('~' + m.minutes + ' min');
+        if (parts.length) hero.appendChild(this._el('span', { class: 'ga-why' }, parts.join(' · ')));
+      }
       hero.addEventListener('click', () => click('whatnow'));
       body.appendChild(hero);
     }
