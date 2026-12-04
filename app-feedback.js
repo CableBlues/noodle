@@ -7,7 +7,7 @@
  * oder Rückmeldungen sowie den jederzeitigen Neustart der Einführungstour.
  */
 
-let currentFeedbackCategories = new Set(['idea']);
+let currentFeedbackCategories = new Set();
 let isSubmittingFeedback = false;
 let currentFeedbackModalTab = 'feedback';
 
@@ -15,10 +15,12 @@ function getFeedbackTranslations() {
   const lang = (typeof currentLang !== 'undefined') ? currentLang : 'de';
   const dict = {
     de: {
+      hint: 'Schreib einfach, was du magst: ein kurzes Hallo, eine Idee, Lob oder ein Problem. Alles ist willkommen.',
+      back_btn: 'Zurück',
       tab_tour: 'Einführung & Tour',
       tab_feedback: 'Feedback & Wünsche',
       title: 'Feedback & Wünsche',
-      subtitle: 'Deine Gedanken & Ideen direkt an den Entwickler',
+      subtitle: 'Schön, dass du da bist',
       tour_welcome_title: 'Willkommen bei Noodle Studio',
       tour_welcome_desc: 'Dein ruhiger Begleiter für Fokus, Alltag & Klarheit — 100% offline, privat & ohne Reizüberflutung.',
       tour_btn_start: 'Interaktive 4-Schritte Tour starten',
@@ -27,22 +29,24 @@ function getFeedbackTranslations() {
       cat_bug: '🐛 Problem melden',
       cat_other: 'Sonstiges',
       categories_label: 'Thema wählen:',
-      msg_placeholder_default: 'Teile deine Gedanken, neue Feature-Wünsche oder was dir besonders gut gefällt...',
+      msg_placeholder_default: 'Hallo! … oder was du sonst sagen möchtest',
       msg_placeholder_idea: 'Welche Funktion oder Verbesserung würde deinen Alltag mit Noodle bereichern?',
       msg_placeholder_praise: 'Was gefällt dir am besten an Noodle? Wie hilft es dir im Alltag?',
       msg_placeholder_bug: 'Was ist passiert? Welche Schritte führen zu dem Problem?',
       msg_placeholder_other: 'Schreib mir einfach eine kurze Nachricht, Frage oder Anmerkung...',
-      contact_label: 'Deine E-Mail oder Name (für direkte Antwort)',
-      contact_placeholder: 'z.B. deine-email@beispiel.de (optional)',
-      send_btn: 'Feedback jetzt absenden 🚀',
+      contact_label: 'Name oder E-Mail, falls du eine Antwort möchtest',
+      contact_placeholder: 'freiwillig',
+      send_btn: 'Abschicken 💌',
       sending_btn: 'Wird übertragen...',
       success_title: 'Vielen Dank für dein Feedback! ❤️',
       success_desc: 'Deine Nachricht wurde direkt an jmonke@gmail.com übermittelt und hilft, Noodle noch besser zu machen.',
       direct_email_hint: 'Direktkontakt per E-Mail:',
       close_btn: 'Schließen',
-      err_empty: 'Bitte schreibe eine kurze Nachricht oder wähle ein Thema.'
+      err_empty: 'Schreib bitte ein paar Worte, ein Hallo reicht.'
     },
     en: {
+      hint: 'Just write whatever you like: a quick hello, an idea, some praise or a problem. Everything is welcome.',
+      back_btn: 'Back',
       tab_tour: 'Guide & Tour',
       tab_feedback: 'Feedback & Ideas',
       title: 'Feedback & Ideas',
@@ -71,6 +75,8 @@ function getFeedbackTranslations() {
       err_empty: 'Please enter a brief message or select a topic.'
     },
     fr: {
+      hint: 'Écris ce que tu veux : un petit bonjour, une idée, un compliment ou un problème. Tout est le bienvenu.',
+      back_btn: 'Retour',
       tab_tour: 'Guide & Visite',
       tab_feedback: 'Avis & Idées',
       title: 'Avis & Idées',
@@ -99,6 +105,8 @@ function getFeedbackTranslations() {
       err_empty: 'Veuillez écrire un court message.'
     },
     es: {
+      hint: 'Escribe lo que quieras: un saludo, una idea, un elogio o un problema. Todo es bienvenido.',
+      back_btn: 'Atrás',
       tab_tour: 'Guía y Tour',
       tab_feedback: 'Comentarios e Ideas',
       title: 'Comentarios e Ideas',
@@ -127,6 +135,8 @@ function getFeedbackTranslations() {
       err_empty: 'Por favor escribe un mensaje.'
     },
     it: {
+      hint: 'Scrivi quello che vuoi: un saluto, un\'idea, un complimento o un problema. Tutto è benvenuto.',
+      back_btn: 'Indietro',
       tab_tour: 'Tour & Guida',
       tab_feedback: 'Feedback & Idee',
       title: 'Feedback & Idee',
@@ -155,6 +165,8 @@ function getFeedbackTranslations() {
       err_empty: 'Scrivi un messaggio.'
     },
     el: {
+      hint: 'Γράψε ό,τι θέλεις: ένα γεια, μια ιδέα, ένα καλό λόγο ή ένα πρόβλημα. Όλα είναι ευπρόσδεκτα.',
+      back_btn: 'Πίσω',
       tab_tour: 'Περιήγηση',
       tab_feedback: 'Σχόλια & Ιδέες',
       title: 'Σχόλια & Ιδέες',
@@ -258,17 +270,7 @@ function renderFeedbackModalContent(isSuccess = false) {
     return;
   }
 
-  // Determine dynamic placeholder
-  let placeholder = T.msg_placeholder_default;
-  if (currentFeedbackCategories.has('bug') && !currentFeedbackCategories.has('idea')) {
-    placeholder = T.msg_placeholder_bug;
-  } else if (currentFeedbackCategories.has('idea') && !currentFeedbackCategories.has('bug')) {
-    placeholder = T.msg_placeholder_idea;
-  } else if (currentFeedbackCategories.has('praise') && currentFeedbackCategories.size === 1) {
-    placeholder = T.msg_placeholder_praise;
-  } else if (currentFeedbackCategories.has('other') && currentFeedbackCategories.size === 1) {
-    placeholder = T.msg_placeholder_other;
-  }
+  const placeholder = T.msg_placeholder_default;
 
   const prevText = document.getElementById('feedback-modal-msg')?.value || '';
   const prevContact = document.getElementById('feedback-modal-contact')?.value || '';
@@ -292,18 +294,6 @@ function renderFeedbackModalContent(isSuccess = false) {
           </div>
         </div>
         <button onclick="closeFeedbackModal()" aria-label="Schließen" class="text-slate-400 hover:text-white p-1.5 rounded-xl hover:bg-white/10 transition cursor-pointer font-bold text-sm">✕</button>
-      </div>
-
-      <!-- Freundlicher 2-Tab Switcher mit runderen Ecken & weichen Farbverläufen -->
-      <div class="flex bg-black/30 p-1.5 rounded-2xl border border-white/10 text-xs font-bold gap-1 mt-3 mb-1 shrink-0 relative z-10">
-        <button onclick="setFeedbackModalTab('feedback')" class="flex-1 py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer text-xs ${currentFeedbackModalTab === 'feedback' ? 'bg-gradient-to-r from-rose-500/30 to-pink-500/30 border border-rose-400/50 text-white shadow-md font-bold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'}">
-          <i data-lucide="heart" class="w-3.5 h-3.5 ${currentFeedbackModalTab === 'feedback' ? 'text-rose-300 fill-rose-400/30' : ''}"></i>
-          <span>${T.tab_feedback}</span>
-        </button>
-        <button onclick="setFeedbackModalTab('tour')" class="flex-1 py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer text-xs ${currentFeedbackModalTab === 'tour' ? 'bg-gradient-to-r from-amber-500/30 to-purple-500/30 border border-amber-400/50 text-white shadow-md font-bold' : 'text-slate-400 hover:text-white hover:bg-white/5 font-medium'}">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5 ${currentFeedbackModalTab === 'tour' ? 'text-amber-300' : ''}"></i>
-          <span>${T.tab_tour}</span>
-        </button>
       </div>
 
       ${currentFeedbackModalTab === 'tour' ? `
@@ -357,6 +347,7 @@ function renderFeedbackModalContent(isSuccess = false) {
 
         <!-- Tour Footer Button -->
         <div class="pt-3 border-t border-white/10 shrink-0 flex flex-col gap-2 relative z-10">
+          <button onclick="setFeedbackModalTab('feedback')" class="w-full py-2 text-xs text-slate-300 hover:text-white cursor-pointer">${T.back_btn}</button>
           <button onclick="closeFeedbackModal(); startOnboardingTour();" class="w-full py-2.5 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-600 hover:from-purple-500 hover:to-amber-500 text-white rounded-xl text-xs font-bold shadow-lg border border-pink-400/40 active:scale-95 transition cursor-pointer flex items-center justify-center gap-2">
             <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i>
             <span>${T.tour_btn_start}</span>
@@ -366,24 +357,7 @@ function renderFeedbackModalContent(isSuccess = false) {
         <!-- TAB: FEEDBACK & WÜNSCHE -->
         <div class="overflow-y-auto py-2.5 space-y-3.5 custom-scrollbar pr-0.5 relative z-10">
           
-          <!-- Category Chips mit lebendigen, freundlichen Farben -->
-          <div>
-            <label class="text-[11px] font-semibold text-rose-200/90 block mb-1.5">${T.categories_label}</label>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button type="button" onclick="toggleFeedbackCategory('idea')" class="px-2.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center justify-center gap-1.5 ${currentFeedbackCategories.has('idea') ? 'bg-amber-500/25 border-amber-400/70 text-amber-200 font-bold shadow-sm' : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white hover:bg-white/[0.08]'}">
-                <span>${T.cat_idea}</span>
-              </button>
-              <button type="button" onclick="toggleFeedbackCategory('praise')" class="px-2.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center justify-center gap-1.5 ${currentFeedbackCategories.has('praise') ? 'bg-rose-500/25 border-rose-400/70 text-rose-200 font-bold shadow-sm' : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white hover:bg-white/[0.08]'}">
-                <span>${T.cat_praise}</span>
-              </button>
-              <button type="button" onclick="toggleFeedbackCategory('bug')" class="px-2.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center justify-center gap-1.5 ${currentFeedbackCategories.has('bug') ? 'bg-orange-500/25 border-orange-400/70 text-orange-200 font-bold shadow-sm' : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white hover:bg-white/[0.08]'}">
-                <span>${T.cat_bug}</span>
-              </button>
-              <button type="button" onclick="toggleFeedbackCategory('other')" class="px-2.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer flex items-center justify-center gap-1.5 ${currentFeedbackCategories.has('other') ? 'bg-purple-500/25 border-purple-400/70 text-purple-200 font-bold shadow-sm' : 'bg-white/[0.04] border-white/10 text-slate-300 hover:text-white hover:bg-white/[0.08]'}">
-                <span>${T.cat_other}</span>
-              </button>
-            </div>
-          </div>
+          <p class="text-[13px] text-rose-100/90 leading-relaxed">${T.hint}</p>
 
           <!-- Message Textarea mit freundlichem Glow-Fokus -->
           <div>
@@ -404,6 +378,7 @@ function renderFeedbackModalContent(isSuccess = false) {
             <span>${T.send_btn}</span>
           </button>
 
+          <button type="button" onclick="setFeedbackModalTab('tour')" class="text-[11px] text-slate-400 hover:text-white underline cursor-pointer text-center">${T.tab_tour}</button>
           <!-- Subtle Direct Mail Notice mit klarer jmonke@gmail.com Adresse -->
           <p class="text-[11px] text-slate-300 text-center leading-normal">
             ${T.direct_email_hint} <a href="mailto:jmonke@gmail.com" class="text-rose-300 hover:text-white underline font-semibold transition">jmonke@gmail.com</a>
@@ -428,7 +403,7 @@ async function submitAppFeedback() {
   const contact = contactEl ? contactEl.value.trim() : 'Anonym';
   const categories = Array.from(currentFeedbackCategories);
 
-  if (!message && categories.length === 0) {
+  if (!message) {
     if (typeof showToast === 'function') showToast(T.err_empty);
     return;
   }

@@ -493,6 +493,7 @@ const GuidedAssistant = {
   open() {
     if (this.root) return;
     this._loadPrefs();
+    this._setFab(false);
     this.previousFocus = document.activeElement;
     if (window.VoiceControl && window.VoiceControl.active) {
       this.voiceControlWasActive = true;
@@ -503,7 +504,13 @@ const GuidedAssistant = {
     this.render();
   },
 
+  _setFab(show) {
+    const b = document.getElementById('guided-assistant-btn');
+    if (b) b.style.display = show ? '' : 'none';
+  },
+
   close(handedOver) {
+    this._setFab(true);
     this._stopListening();
     this._cancelSpeech();
     if (this.root) {
