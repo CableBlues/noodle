@@ -144,3 +144,15 @@ html body[class*="theme-"] #app header button:not(.mac-dock-btn):not(.mac-tools-
 :is(body.theme-daylight,body.theme-pastel,body.theme-vintage,body.theme-soft3d) #app header #timer-display{filter:none}
 :is(body.theme-daylight,body.theme-pastel,body.theme-vintage,body.theme-soft3d) #app :is(button,span,a)[class*="text-"]:not(header *):not(main *):not(.fixed *){filter:brightness(.55) saturate(1.5)}
 :is(body.theme-daylight,body.theme-pastel,body.theme-vintage,body.theme-soft3d) #timer-container{background:rgb(var(--ov) / 10%) !important}
+
+/* Größere Tippflächen auf Touch-Geräten (Optik bleibt gleich, nur der Treffbereich wächst) */
+@media (pointer:coarse){
+  main article button[title^="Klicke zum Erledigt"],
+  main article button[aria-label="Aufgabenoptionen öffnen"],
+  main article button[aria-label^="Karten-Aktionen"],
+  main article button[aria-label^="Glückswürfel"]{position:relative}
+  main article button[title^="Klicke zum Erledigt"]::after,
+  main article button[aria-label="Aufgabenoptionen öffnen"]::after,
+  main article button[aria-label^="Karten-Aktionen"]::after,
+  main article button[aria-label^="Glückswürfel"]::after{content:"";position:absolute;inset:-12px}
+}
