@@ -617,10 +617,10 @@ const GuidedAssistant = {
       '#guided-assistant .ga-tile:hover,#guided-assistant .ga-tile:focus-visible,#guided-assistant .ga-hero:hover,#guided-assistant .ga-hero:focus-visible{background:rgba(129,140,248,.24);border-color:#818cf8;outline:none}',
       '#guided-assistant .ga-links{display:flex;justify-content:space-between;gap:8px}',
       '#guided-assistant .ga-listening{color:#fb7185;font-weight:600}',
-      '#guided-assistant-btn{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:99990;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.72;box-shadow:0 3px 10px rgba(99,102,241,.3);transition:opacity .15s}',
+      '#guided-assistant-btn{position:fixed;left:50%;top:77px;transform:translateX(-50%);z-index:99990;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.72;box-shadow:0 3px 10px rgba(99,102,241,.3);transition:opacity .15s}',
       '#guided-assistant-btn:hover,#guided-assistant-btn:focus-visible{opacity:1;filter:brightness(1.1)}#guided-assistant-btn:active{transform:translateX(-50%) scale(.95)}',
       '#guided-assistant-btn svg{width:18px;height:18px}',
-      '@media (max-width:768px){#guided-assistant-btn{bottom:150px;width:36px;height:36px}}',
+      '@media (max-width:768px){#guided-assistant-btn{top:22px;z-index:2147483000;left:auto;right:18px;transform:none;width:36px;height:36px}}',
       '#voice-control-btn{display:none!important}',
       '@media (max-width:768px){#guided-assistant{padding-bottom:88px;align-items:flex-start;padding-top:12px}#guided-assistant .ga-card{max-height:calc(100vh - 100px)}}',
       '@media (prefers-reduced-motion:no-preference){#guided-assistant .ga-card{animation:gaIn .18s ease-out}@keyframes gaIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}'
