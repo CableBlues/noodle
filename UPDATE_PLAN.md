@@ -46,7 +46,7 @@
    - Bereitstellungs- & Build-Pipeline Dokumentation (`npm run build`, Tailwind CLI Vorkompilierung, esbuild Minifizierung).
 2. **UPDATE_PLAN.md Finalisierung:**
    - Alle Phasen 0 bis 7 erfolgreich durchlaufen und dokumentiert.
-   - 100 % Testabdeckung über 77 Vitest-Suiten (687 Tests passed, Stand 3.12.2026).
+   - 100 % Testabdeckung über 78 Vitest-Suiten (694 Tests passed, Stand 3.12.2026).
    - Kein Feature-Verlust, vollständige Rückwärtskompatibilität aller `localStorage`- und `IndexedDB`-Datenstrukturen.
 
 ### Geänderte Dateien
