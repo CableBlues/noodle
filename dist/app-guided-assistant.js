@@ -626,11 +626,13 @@ const GuidedAssistant = {
       '#guided-assistant .ga-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:84px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;font-size:16px;font-weight:600;cursor:pointer;text-align:left}',
       '#guided-assistant .ga-tile span:first-child{font-size:24px}',
       '#guided-assistant .ga-tile:hover,#guided-assistant .ga-tile:focus-visible,#guided-assistant .ga-hero:hover,#guided-assistant .ga-hero:focus-visible{background:rgba(129,140,248,.24);border-color:#818cf8;outline:none}',
+      '#guided-assistant .ga-search{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 8px;padding:11px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;text-align:left}#guided-assistant .ga-search:hover{background:rgba(255,255,255,.09)}#guided-assistant .ga-search kbd{margin-left:auto;font-size:11px;opacity:.55;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:1px 6px}',
       '#guided-assistant .ga-links{display:flex;justify-content:space-between;gap:8px}',
       '#guided-assistant .ga-listening{color:#fb7185;font-weight:600}',
       '#guided-assistant-btn{position:fixed;left:50%;top:77px;transform:translateX(-50%);z-index:99990;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.72;box-shadow:0 3px 10px rgba(99,102,241,.3);transition:opacity .15s}',
       '#guided-assistant-btn:hover,#guided-assistant-btn:focus-visible{opacity:1;filter:brightness(1.1)}#guided-assistant-btn:active{transform:translateX(-50%) scale(.95)}',
       '#guided-assistant-btn svg{width:18px;height:18px}',
+      '@media (min-width:769px){#guided-assistant-btn.ga-inline{position:static;transform:none;left:auto;top:auto;width:38px;height:38px;border-radius:12px;background:rgba(99,102,241,.10);border:1px solid rgba(165,180,252,.28);box-shadow:none;opacity:.8;z-index:auto;flex-shrink:0;color:#c7d2fe}#guided-assistant-btn.ga-inline:hover,#guided-assistant-btn.ga-inline:focus-visible{background:rgba(99,102,241,.22);opacity:1;filter:none}#guided-assistant-btn.ga-inline:active{transform:scale(.95)}#header-search-btn{display:none!important}}',
       '@media (max-width:768px){#guided-assistant-btn{top:22px;z-index:2147483000;left:50%;right:auto;transform:translateX(-50%);width:36px;height:36px}}',
       '#voice-control-btn{display:none!important}',
       '@media (max-width:768px){#guided-assistant{padding-bottom:88px;align-items:flex-start;padding-top:12px}#guided-assistant .ga-card{max-height:calc(100vh - 100px)}}',
@@ -724,6 +726,15 @@ const GuidedAssistant = {
       grid.appendChild(t);
     });
     body.appendChild(grid);
+    const sbtn = this._el('button', { type: 'button', class: 'ga-search', 'data-ga-search': '1' });
+    sbtn.appendChild(this._el('span', { 'aria-hidden': 'true' }, '🔍'));
+    sbtn.appendChild(this._el('span', null, this._tr(L('Suchen und Schnellbefehle', 'Search and quick commands', 'Rechercher et commandes rapides', 'Cerca e comandi rapidi', 'Buscar y comandos rápidos', 'Αναζήτηση και γρήγορες εντολές'))));
+    sbtn.appendChild(this._el('kbd', null, 'Strg K'));
+    sbtn.addEventListener('click', () => {
+      this.close(false);
+      if (typeof window.openCommandPalette === 'function') setTimeout(() => window.openCommandPalette(), 60);
+    });
+    body.appendChild(sbtn);
     const links = this._el('div', { class: 'ga-links' });
     ['open', 'cancel'].forEach((id) => { if (by[id]) links.appendChild(this._optionButton(by[id], null)); });
     if (!node.nextTask && by.whatnow) links.insertBefore(this._optionButton(by.whatnow, null), links.firstChild);
@@ -906,6 +917,20 @@ const GuidedAssistant = {
     this._handleResult({ notUnderstood: true });
   },
 
+  /** Desktop: der Knopf sitzt in der Kopfzeile dort, wo früher die Suche war. Sonst schwebt er oben mittig. */
+  _placeFab(btn) {
+    const search = document.getElementById('header-search-btn');
+    let wide = false;
+    try { wide = !!(window.matchMedia && window.matchMedia('(min-width:769px)').matches); } catch (e) { wide = false; }
+    if (wide && search && search.parentNode) {
+      if (btn.parentNode !== search.parentNode) search.parentNode.insertBefore(btn, search);
+      btn.classList.add('ga-inline');
+    } else {
+      btn.classList.remove('ga-inline');
+      if (btn.parentNode !== document.body) document.body.appendChild(btn);
+    }
+  },
+
   mountButton() {
     if (typeof document === 'undefined' || document.getElementById('guided-assistant-btn')) return;
     this._ensureStyle();
@@ -916,7 +941,12 @@ const GuidedAssistant = {
     btn.setAttribute('aria-label', this._tr(L("Los geht's", "Let's go", "C'est parti", "Si parte", "¡Vamos!", "Πάμε")));
     btn.title = this._tr(L("Los geht's: sprechen oder tippen, ich führe dich Schritt für Schritt (Strg+Umschalt+G)", "Let's go: speak or type, I guide you step by step (Ctrl+Shift+G)", "C'est parti : parle ou tape, je te guide pas à pas (Ctrl+Maj+G)", "Si parte: parla o scrivi, ti guido passo dopo passo (Ctrl+Maiusc+G)", "¡Vamos!: habla o escribe, te guío paso a paso (Ctrl+Mayús+G)", "Πάμε: μίλα ή γράψε, σε καθοδηγώ βήμα βήμα (Ctrl+Shift+G)"));
     btn.addEventListener('click', () => GuidedAssistant.open());
-    document.body.appendChild(btn);
+    this._placeFab(btn);
+    try {
+      const mq = window.matchMedia('(min-width:769px)');
+      const re = () => this._placeFab(btn);
+      if (mq.addEventListener) mq.addEventListener('change', re); else if (mq.addListener) mq.addListener(re);
+    } catch (e) { /* ignorieren */ }
     this._maybeAutoOpen();
   },
 

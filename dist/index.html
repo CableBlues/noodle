@@ -2501,26 +2501,12 @@
 
         
 
-        <!-- 1.4 ANLEITUNGEN TICKER (Sky) -->
-        <div id="board-instruction-ticker-bar" class="hidden sm:flex items-center min-w-0 max-w-full flex-1 relative select-none transition-opacity duration-300 opacity-0 pointer-events-none" onmouseenter="RadioNewsEngine.pauseInstructionHover()" onmouseleave="RadioNewsEngine.resumeInstructionHover()">
-          <div id="board-instruction-ticker-track" role="button" tabindex="0" data-kbd-activate class="inline-flex items-center gap-1.5 max-w-full min-w-0 cursor-pointer overflow-visible px-1" data-action="RadioNewsEngine.handleInstructionClick" data-action-args='["$event"]'>
-            <span id="board-instruction-ticker-text" class="font-bold tracking-wide font-display text-[11px] sm:text-[12px] whitespace-normal sm:whitespace-nowrap hover:underline py-0.5 inline-block" style="color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);">
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. MITTE (Flex-Spacer) -->
-      <div class="min-w-[4px] sm:min-w-[8px] shrink"></div>
-
-      <!-- 3. RECHTS: [LIVE NEWS TICKER (Emerald/Cyan)] [OPTIONEN-ICON (Purple)] [Undo (Sky-Cyan)] -->
-      <div class="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1 justify-end flex-nowrap shrink">
         <!-- 3.0 LIVE NACHRICHTEN TICKER (RECHTS VOR OPTIONEN-ICON) -->
-        <div id="board-news-ticker-bar" class="flex items-center justify-end gap-1.5 sm:gap-2 min-w-0 flex-1 max-w-[400px] sm:max-w-[560px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1200px] relative group select-none transition-opacity duration-300 shrink" onmouseenter="RadioNewsEngine.pauseTickerOnHover()" onmouseleave="RadioNewsEngine.resumeTickerOnHover()">
+        <div id="board-news-ticker-bar" class="flex items-center justify-start gap-1.5 sm:gap-2 min-w-0 flex-1 max-w-[400px] sm:max-w-[560px] md:max-w-[760px] lg:max-w-[960px] xl:max-w-[1200px] relative group select-none transition-opacity duration-300 shrink" onmouseenter="RadioNewsEngine.pauseTickerOnHover()" onmouseleave="RadioNewsEngine.resumeTickerOnHover()">
           
           <!-- 1. Headline Text Viewport (Nimmt flexiblen Platz ein) -->
-          <div id="board-ticker-viewport" class="min-w-0 overflow-hidden relative flex items-center justify-end cursor-pointer flex-1 px-1.5" data-action="RadioNewsEngine.toggleTickerSettingsDropdown" data-action-args='["$event"]' title="Klicken für Nachrichten-Optionen" data-i18n-title="ui_fe0e7cbd">
-            <div id="board-ticker-track" class="flex items-center justify-end whitespace-nowrap will-change-transform text-right w-full min-w-0 overflow-hidden">
+          <div id="board-ticker-viewport" class="min-w-0 overflow-hidden relative flex items-center justify-start cursor-pointer flex-1 px-1.5" data-action="RadioNewsEngine.toggleTickerSettingsDropdown" data-action-args='["$event"]' title="Klicken für Nachrichten-Optionen" data-i18n-title="ui_fe0e7cbd">
+            <div id="board-ticker-track" class="flex items-center justify-end whitespace-nowrap will-change-transform text-left w-full min-w-0 overflow-hidden">
               <span class="text-emerald-300 font-bold tracking-wide font-display drop-shadow-sm whitespace-nowrap hover:underline" data-i18n="news_loading_live">Lädt Live-Nachrichten...</span>
             </div>
           </div>
@@ -2534,7 +2520,7 @@
           </button>
 
           <!-- 3. ÜBERSICHTLICHES & INTUITIVES NACHRICHTEN-OPTIONEN-MENÜ -->
-          <div id="ticker-settings-popover" class="hidden absolute top-[calc(100%+8px)] right-0 left-auto z-[300] w-[320px] sm:w-[370px] md:w-[400px] max-w-[95vw] max-h-[min(88vh,720px)] overflow-y-auto p-3.5 bg-[#0c0d16]/98 border border-purple-500/50 rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.98),0_0_35px_rgba(168,85,247,0.35)] backdrop-blur-2xl text-purple-100 space-y-3 animate-fade-in cursor-default custom-scrollbar" data-action="stopPropagation" data-stop-propagation="true">
+          <div id="ticker-settings-popover" class="hidden absolute top-[calc(100%+8px)] left-0 right-auto z-[300] w-[320px] sm:w-[370px] md:w-[400px] max-w-[95vw] max-h-[min(88vh,720px)] overflow-y-auto p-3.5 bg-[#0c0d16]/98 border border-purple-500/50 rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.98),0_0_35px_rgba(168,85,247,0.35)] backdrop-blur-2xl text-purple-100 space-y-3 animate-fade-in cursor-default custom-scrollbar" data-action="stopPropagation" data-stop-propagation="true">
             
             <!-- KOPFZEILE: Titel (Purple) + Leichtes Ein- und Ausschalten der Nachrichten + Schließen -->
             <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
@@ -2604,6 +2590,20 @@
 
         </div>
 
+      </div>
+
+      <!-- 2. MITTE (Flex-Spacer) -->
+      <div class="min-w-[4px] sm:min-w-[8px] shrink"></div>
+
+      <!-- 3. RECHTS: [LIVE NEWS TICKER (Emerald/Cyan)] [OPTIONEN-ICON (Purple)] [Undo (Sky-Cyan)] -->
+      <div class="flex items-center gap-1 sm:gap-1.5 min-w-0 flex-1 justify-end flex-nowrap shrink">
+        <!-- 1.4 ANLEITUNGEN TICKER (Sky) -->
+        <div id="board-instruction-ticker-bar" class="hidden sm:flex items-center min-w-0 max-w-full flex-1 relative select-none transition-opacity duration-300 opacity-0 pointer-events-none" onmouseenter="RadioNewsEngine.pauseInstructionHover()" onmouseleave="RadioNewsEngine.resumeInstructionHover()">
+          <div id="board-instruction-ticker-track" role="button" tabindex="0" data-kbd-activate class="inline-flex items-center gap-1.5 max-w-full min-w-0 cursor-pointer overflow-visible px-1" data-action="RadioNewsEngine.handleInstructionClick" data-action-args='["$event"]'>
+            <span id="board-instruction-ticker-text" class="font-bold tracking-wide font-display text-[11px] sm:text-[12px] whitespace-normal sm:whitespace-nowrap hover:underline py-0.5 inline-block" style="color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);">
+            </span>
+          </div>
+        </div>
         <!-- UNDO BUTTON (GANZ RECHTS IN DER ZWEITEN ZEILE) -->
         <button id="btn-board-undo" onclick="handleUndo()" oncontextmenu="event.preventDefault(); openUndoHistoryModal();" class="h-6.5 w-6.5 sm:h-7 sm:w-7 rounded-lg bg-sky-500/25 hover:bg-sky-500/40 border border-sky-400/50 hover:border-sky-400/80 text-sky-100 hover:text-white transition-all duration-200 flex items-center justify-center cursor-pointer shadow-[0_0_10px_rgba(56,189,248,0.25)] group/undo shrink-0 relative active:scale-95" title="Letzte Aktion rückgängig machen (Strg+Z / Rechtsklick für genauen Verlauf)" data-i18n-title="undo_action_title" aria-label="Rückgängig" data-i18n-aria-label="board_undo">
           <i data-lucide="undo-2" class="w-3.5 h-3.5 text-sky-300 group-hover/undo:text-white group-hover/undo:-translate-x-0.5 transition-transform"></i>
