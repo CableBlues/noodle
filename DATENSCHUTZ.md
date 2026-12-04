@@ -34,3 +34,15 @@ Die CSP erlaubt `unsafe-inline` für Skripte und Stile und `connect-src https: w
 
 ## Prüfskript
 `node scripts/audit-innerhtml.cjs` listet Stellen, an denen `innerHTML` mit `${…}` aufgebaut wird, als **Prüfkandidaten** (Heuristik, keine bewiesenen Lücken). Nutzereingaben werden über `escapeHtml` abgesichert.
+
+
+## Einwilligung beim ersten Start (neu)
+
+Beim ersten Öffnen zeigt Noodle ein Fenster mit **Wetter & Standort**, **Nachrichten** und **Anonymer Statistik**
+(alle vorausgewählt; Knöpfe „Alles erlauben“, „Auswahl speichern“, „Nichts erlauben“). Bis zur Antwort werden
+keine dieser Dienste kontaktiert. **Radio/Musik-Streams, Cloud-Sync, Texterkennung (jsDelivr) und Feedback (formsubmit.co)**
+werden einmalig beim ersten Gebrauch gefragt. Die Auswahl liegt lokal (`noodle_consent_v1`) und ist in den Optionen unter
+„Datenschutz-Auswahl ändern“ wieder änderbar. Die Durchsetzung erfolgt zentral in `app-consent.js` (fetch-Wächter).
+Bestandsnutzer mit Cloud-Anmeldung gelten für Sync als bereits einverstanden. Nicht erfasst vom Wächter sind
+WebSocket-Verbindungen (Sync-Echtzeit) und eingebettete Spotify/YouTube-Player; diese werden über die Fragen „Cloud-Sync“
+bzw. „Radio & Musik“ abgesichert.

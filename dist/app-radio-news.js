@@ -2044,6 +2044,10 @@
   function playRadioStation(stationId) {
     const station = RADIO_STATIONS.find(s => s.id === stationId);
     if (!station) return;
+    if (window.Consent && window.Consent.get('media') !== true) {
+      window.Consent.ensure('media').then((ok) => { if (ok) playRadioStation(stationId); });
+      return;
+    }
 
     if (currentStationId === stationId && isRadioPlaying && (radioAudioEl || radioFallbackNodes)) {
       stopRadioPlayback();

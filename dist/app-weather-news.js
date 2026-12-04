@@ -168,56 +168,62 @@ const WEATHER_CODES = {
   95: { label: { de: 'Gewitter', en: 'Thunderstorm', fr: 'Orage', it: 'Temporale', es: 'Tormenta', el: 'Καταιγίδα' }, icon: 'cloud-lightning', emoji: '⚡' }
 };
 
-const WEATHER_ICON_BASE = 'https://cdn.jsdelivr.net/gh/basmilius/weather-icons@dev/production/fill/svg/';
+const WEATHER_ICON_REMOTE = 'https://cdn.jsdelivr.net/gh/basmilius/weather-icons@dev/production/fill/svg/';
+// Ohne Erlaubnis (Wetter & Standort) werden keine Symbole von jsDelivr geladen: leeres Bild statt Anfrage.
+function weatherIconBase() {
+  return (typeof window !== 'undefined' && window.Consent && window.Consent.get('weather') === true)
+    ? WEATHER_ICON_REMOTE
+    : 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22/%3E#';
+}
 
 function getWeatherIconUrl(wmoCode, isDay = 1) {
   const isNight = isDay === 0;
   const code = typeof wmoCode === 'number' ? wmoCode : 1;
   switch (code) {
     case 0: // Clear sky
-      return `${WEATHER_ICON_BASE}${isNight ? 'clear-night' : 'clear-day'}.svg`;
+      return `${weatherIconBase()}${isNight ? 'clear-night' : 'clear-day'}.svg`;
     case 1: // Mainly clear
-      return `${WEATHER_ICON_BASE}${isNight ? 'clear-night' : 'clear-day'}.svg`;
+      return `${weatherIconBase()}${isNight ? 'clear-night' : 'clear-day'}.svg`;
     case 2: // Partly cloudy
-      return `${WEATHER_ICON_BASE}${isNight ? 'partly-cloudy-night' : 'partly-cloudy-day'}.svg`;
+      return `${weatherIconBase()}${isNight ? 'partly-cloudy-night' : 'partly-cloudy-day'}.svg`;
     case 3: // Overcast
-      return `${WEATHER_ICON_BASE}${isNight ? 'overcast-night' : 'overcast-day'}.svg`;
+      return `${weatherIconBase()}${isNight ? 'overcast-night' : 'overcast-day'}.svg`;
     case 45: // Fog
     case 48: // Depositing rime fog
-      return `${WEATHER_ICON_BASE}${isNight ? 'fog-night' : 'fog-day'}.svg`;
+      return `${weatherIconBase()}${isNight ? 'fog-night' : 'fog-day'}.svg`;
     case 51: // Light drizzle
     case 53: // Moderate drizzle
     case 55: // Dense drizzle
-      return `${WEATHER_ICON_BASE}drizzle.svg`;
+      return `${weatherIconBase()}drizzle.svg`;
     case 56: // Light freezing drizzle
     case 57: // Dense freezing drizzle
     case 66: // Light freezing rain
     case 67: // Heavy freezing rain
-      return `${WEATHER_ICON_BASE}sleet.svg`;
+      return `${weatherIconBase()}sleet.svg`;
     case 61: // Slight rain
     case 63: // Moderate rain
-      return `${WEATHER_ICON_BASE}rain.svg`;
+      return `${weatherIconBase()}rain.svg`;
     case 65: // Heavy rain
-      return `${WEATHER_ICON_BASE}extreme-rain.svg`;
+      return `${weatherIconBase()}extreme-rain.svg`;
     case 71: // Slight snow
     case 73: // Moderate snow
     case 75: // Heavy snow
     case 77: // Snow grains
     case 85: // Slight snow showers
     case 86: // Heavy snow showers
-      return `${WEATHER_ICON_BASE}snow.svg`;
+      return `${weatherIconBase()}snow.svg`;
     case 80: // Slight rain showers
     case 81: // Moderate rain showers
-      return `${WEATHER_ICON_BASE}${isNight ? 'partly-cloudy-night-rain' : 'partly-cloudy-day-rain'}.svg`;
+      return `${weatherIconBase()}${isNight ? 'partly-cloudy-night-rain' : 'partly-cloudy-day-rain'}.svg`;
     case 82: // Violent rain showers
-      return `${WEATHER_ICON_BASE}extreme-rain.svg`;
+      return `${weatherIconBase()}extreme-rain.svg`;
     case 95: // Thunderstorm
-      return `${WEATHER_ICON_BASE}thunderstorms.svg`;
+      return `${weatherIconBase()}thunderstorms.svg`;
     case 96: // Thunderstorm with slight hail
     case 99: // Thunderstorm with heavy hail
-      return `${WEATHER_ICON_BASE}thunderstorms-rain.svg`;
+      return `${weatherIconBase()}thunderstorms-rain.svg`;
     default:
-      return `${WEATHER_ICON_BASE}${isNight ? 'clear-night' : 'clear-day'}.svg`;
+      return `${weatherIconBase()}${isNight ? 'clear-night' : 'clear-day'}.svg`;
   }
 }
 window.getWeatherIconUrl = getWeatherIconUrl;

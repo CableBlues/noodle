@@ -160,6 +160,7 @@ try {
     'data-translations.js',
     'data-extras.js',
     'config.js',
+    'app-consent.js',
     'auth-engine.js',
     'storage.js',
     'state.js',

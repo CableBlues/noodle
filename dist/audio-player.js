@@ -1307,6 +1307,10 @@ function formatSpotifyEmbedUrl(input) {
 }
 
 function loadSpotifyEmbed(urlOrId) {
+  if (window.Consent && window.Consent.get('media') !== true) {
+    window.Consent.ensure('media').then((ok) => { if (ok) loadSpotifyEmbed(urlOrId); });
+    return;
+  }
   let val = urlOrId;
   if (!val) {
     const input = document.getElementById('spotify-url-input');
@@ -1386,6 +1390,10 @@ function formatYoutubeEmbedData(input) {
 }
 
 function loadYoutubeEmbed(urlOrId) {
+  if (window.Consent && window.Consent.get('media') !== true) {
+    window.Consent.ensure('media').then((ok) => { if (ok) loadYoutubeEmbed(urlOrId); });
+    return;
+  }
   let val = urlOrId;
   if (!val) {
     const input = document.getElementById('youtube-url-input');

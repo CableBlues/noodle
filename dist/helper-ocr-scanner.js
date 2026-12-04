@@ -389,6 +389,7 @@ async function runOcrOnScannedImage() {
     // 1. Tesseract.js dynamisch laden, falls noch nicht im Scope
     if (typeof Tesseract === 'undefined') {
       if (progressText) progressText.innerText = 'Initialisiere OCR-Engine...';
+      if (window.Consent && !(await window.Consent.ensure('ocr'))) throw new Error('Texterkennung nicht erlaubt');
       await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
     }
 
