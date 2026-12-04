@@ -107,7 +107,7 @@ describe('Phase 3: OCR-Skript und Assistent-Knopf', () => {
 
   it('Assistent-Knopf ist klein (36 px), dezent und höher platziert', () => {
     const css = read('app-guided-assistant.js');
-    expect(css).toMatch(/#guided-assistant-btn\{[^}]*bottom:40px[^}]*width:36px;height:36px[^}]*opacity:\.72/);
-    expect(css).toMatch(/@media \(max-width:768px\)\{#guided-assistant-btn\{bottom:150px;width:36px;height:36px\}\}/);
+    expect(css).toMatch(/#guided-assistant-btn\{[^}]*top:77px[^}]*width:36px;height:36px[^}]*opacity:\.72/);
+    expect(css).toMatch(/@media \(max-width:768px\)\{#guided-assistant-btn\{top:22px;z-index:2147483000;left:auto;right:18px;transform:none;width:36px;height:36px\}\}/);
   });
 });
