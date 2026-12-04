@@ -109,8 +109,7 @@ body.theme-candlelight {
 /* THEME 5: 🌸 PEACH (Pastell-Pfirsich & Sakura / Blush Rose PAL) */
 body.theme-peach,
 body.theme-sakura,
-body.theme-ruby,
-body.theme-cyberpunk {
+body.theme-ruby {
   --accent: #f4acb7;
   --accent-light: #ffcad4;
   --accent-border: rgba(244, 172, 183, 0.35);
@@ -200,6 +199,23 @@ body.theme-fruity-studio {
   --border-main: rgba(0, 229, 255, 0.35);
   --fruity-step-active: #00e5ff;
   --fruity-beat-accent: #ffaa00;
+}
+
+/* CYBERPUNK: eigenes Schema (Ausgestaltung in styles-themes.css) */
+body.theme-cyberpunk {
+  --accent: #ff2bd6;
+  --accent-light: #00f0ff;
+  --accent-border: rgba(255, 43, 214, 0.55);
+  --accent-glow: rgba(0, 240, 255, 0.45);
+  --bg-app: #06030f;
+  --bg-header: rgba(16, 8, 34, 0.96);
+  --bg-card: rgba(14, 7, 30, 0.94);
+  --bg-card-hover: rgba(30, 10, 52, 0.98);
+  --bg-panel: #0e071e;
+  --bg-modal: #0e071e;
+  --text-main: #f6ecff;
+  --text-muted: #8ef5ff;
+  --border-main: rgba(255, 43, 214, 0.45);
 }
 
 body, html {

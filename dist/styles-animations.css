@@ -171,7 +171,7 @@ body::before {
 
 /* --- MODERNER, SAMTIGER GLAS-HEADER (AIRY & HARMONIOUS) --- */
 html body #app header {
-  background: rgba(18, 18, 26, 0.82) !important;
+  background: var(--bg-header, rgba(18, 18, 26, 0.82)) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   color: var(--text-header) !important;
@@ -334,7 +334,7 @@ html body #app select:focus, html body #app input[type="text"]:focus, html body 
 #helper-compass-card, 
 #helper-scripting-card, 
 #helper-steps-modal > div {
-  background: rgba(18, 18, 26, 0.92) !important;
+  background: var(--bg-modal, rgba(18, 18, 26, 0.92)) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   border-top: 1.8px solid rgba(255, 255, 255, 0.22) !important;
@@ -526,7 +526,7 @@ html body .animate-party-swing {
 
 /* --- LAYERED GLASS SPALTEN (AIRY, MODERN & HARMONIOUS) --- */
 main article {
-  background: rgba(18, 18, 26, 0.65) !important;
+  background: var(--bg-card, rgba(18, 18, 26, 0.65)) !important;
   backdrop-filter: blur(24px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(140%) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;

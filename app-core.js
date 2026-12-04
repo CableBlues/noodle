@@ -890,7 +890,7 @@ function getThemeFamily(theme) {
   return null;
 }
 
-var ALL_VALID_THEMES = window.ALL_VALID_THEMES = ['aurora', 'obsidian', 'botanical', 'latte', 'peach', 'ocean', 'code-night', 'matrix', 'ruby', 'cobalt', 'fruity-classic', 'fruity-studio'];
+var ALL_VALID_THEMES = window.ALL_VALID_THEMES = ['aurora', 'obsidian', 'botanical', 'latte', 'peach', 'ocean', 'code-night', 'matrix', 'ruby', 'cobalt', 'fruity-classic', 'fruity-studio', 'daylight', 'pastel', 'vintage', 'cyberpunk', 'future', 'soft3d'];
 
 const THEME_ALIASES = {
   'default': 'aurora',
@@ -898,7 +898,6 @@ const THEME_ALIASES = {
   'fruityloops': 'fruity-classic',
   'flstudio': 'fruity-studio',
   'fl-studio': 'fruity-studio',
-  'daylight': 'botanical',
   'paper': 'botanical',
   'aurora-violet': 'aurora',
   'lavender-cloud': 'aurora',
@@ -918,7 +917,6 @@ const THEME_ALIASES = {
   'charcoal': 'obsidian',
   'executive': 'obsidian',
   'ruby': 'peach',
-  'cyberpunk': 'peach',
   'neon-cyber': 'peach',
   'synthwave': 'peach',
   'sakura': 'peach',

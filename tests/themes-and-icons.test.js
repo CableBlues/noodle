@@ -21,7 +21,9 @@ describe('Distinct & Unique Human Themes (Production Code)', () => {
 
   it('smoothly maps legacy theme aliases to the distinct themes', () => {
     setTheme('daylight');
-    expect(document.body.classList.contains('theme-botanical')).toBe(true);
+    expect(document.body.classList.contains('theme-daylight')).toBe(true);
+    setTheme('cyberpunk');
+    expect(document.body.classList.contains('theme-cyberpunk')).toBe(true);
 
     setTheme('paper');
     expect(document.body.classList.contains('theme-botanical')).toBe(true);
