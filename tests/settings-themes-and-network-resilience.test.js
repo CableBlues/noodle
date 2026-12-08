@@ -66,18 +66,19 @@ describe('Einstellungen, Themes, Offline-Resilienz & Kryptografie', () => {
       expect(localStorage.getItem('flowPlannerTheme')).toBe('aurora');
       expect(window.currentTheme).toBe('aurora');
 
+      // fruity-classic wurde am 8.12.2026 entfernt und fällt auf aurora zurück
       window.setTheme('fruity');
-      expect(document.body.className).toContain('theme-fruity-classic');
-      expect(localStorage.getItem('flowPlannerTheme')).toBe('fruity-classic');
-      expect(window.currentTheme).toBe('fruity-classic');
+      expect(document.body.className).toContain('theme-aurora');
+      expect(localStorage.getItem('flowPlannerTheme')).toBe('aurora');
+      expect(window.currentTheme).toBe('aurora');
     });
 
-    it('fällt bei unbekannten oder manipulierten Theme-Strings sauber auf code-night zurück', () => {
+    it('fällt bei unbekannten oder manipulierten Theme-Strings sauber auf aurora zurück', () => {
       window.setTheme('evil-neon-theme-injection<script>');
 
-      expect(document.body.className).toContain('theme-code-night');
-      expect(localStorage.getItem('flowPlannerTheme')).toBe('code-night');
-      expect(window.currentTheme).toBe('code-night');
+      expect(document.body.className).toContain('theme-aurora');
+      expect(localStorage.getItem('flowPlannerTheme')).toBe('aurora');
+      expect(window.currentTheme).toBe('aurora');
     });
   });
 

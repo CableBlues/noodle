@@ -22,14 +22,15 @@ if (typeof globalThis !== 'undefined') {
   globalThis.HISTORY_KEY = HISTORY_KEY;
 }
 
-var ALL_VALID_THEMES = (typeof window !== 'undefined' && window.ALL_VALID_THEMES) || ['aurora', 'obsidian', 'botanical', 'latte', 'peach', 'ocean', 'code-night', 'matrix', 'ruby', 'cobalt', 'fruity-classic', 'fruity-studio', 'daylight', 'pastel', 'vintage', 'cyberpunk', 'future', 'soft3d'];
+var ALL_VALID_THEMES = (typeof window !== 'undefined' && window.ALL_VALID_THEMES) || ['botanical', 'aurora', 'daylight', 'vintage', 'cyberpunk'];
 if (typeof window !== 'undefined') window.ALL_VALID_THEMES = ALL_VALID_THEMES;
 var currentLang = (typeof window !== 'undefined' && window.currentLang) || (typeof localStorage !== 'undefined' && localStorage.getItem('flowPlannerLanguage')) || 'de';
 var rawTheme = (typeof window !== 'undefined' && window.currentTheme) || (typeof localStorage !== 'undefined' && localStorage.getItem('flowPlannerTheme')) || 'aurora';
-if (!ALL_VALID_THEMES.includes(rawTheme)) {
-  rawTheme = 'code-night';
-  try { if (typeof localStorage !== 'undefined') localStorage.setItem('flowPlannerTheme', 'code-night'); } catch(e) {}
-}
+// Entfernte Farbschemata (8.12.2026) auf das nächstähnliche umstellen, sonst Aurora.
+var REMOVED_THEME_FALLBACKS_STATE = { 'obsidian': 'aurora', 'ocean': 'aurora', 'code-night': 'aurora', 'cobalt': 'aurora', 'fruity-classic': 'aurora', 'fruity-studio': 'aurora', 'latte': 'vintage', 'sunset': 'vintage', 'peach': 'cyberpunk', 'ruby': 'cyberpunk', 'future': 'cyberpunk', 'matrix': 'botanical', 'pastel': 'daylight', 'soft3d': 'daylight' };
+if (REMOVED_THEME_FALLBACKS_STATE[rawTheme]) rawTheme = REMOVED_THEME_FALLBACKS_STATE[rawTheme];
+if (!ALL_VALID_THEMES.includes(rawTheme)) rawTheme = 'aurora';
+try { if (typeof localStorage !== 'undefined') localStorage.setItem('flowPlannerTheme', rawTheme); } catch(e) {}
 var currentTheme = rawTheme;
 var isMinimalist = (typeof localStorage !== 'undefined' && localStorage.getItem('flowPlannerMinimalist') === 'true');
 var openTaskAddColumns = (typeof window !== 'undefined' && window.openTaskAddColumns) || {};

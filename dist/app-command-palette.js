@@ -280,36 +280,44 @@ function getCommandPaletteActions() {
       }
     },
     {
-      id: 'cmd-theme-code-night',
-      title: tr({ de: 'Theme: Code Night (Tokyo Night & Neon Violett)', en: 'Theme: Code Night (Tokyo Night & Violet)' }),
+      id: 'cmd-theme-botanical',
+      title: tr({ de: 'Farbschema: Botanical Journal', en: 'Theme: Botanical Journal' }),
       category: tr({ de: 'Design', en: 'Design' }),
       icon: 'palette',
-      color: 'text-[#bb9af7]',
-      action: () => { if (typeof setTheme === 'function') setTheme('code-night'); }
+      color: 'text-emerald-400',
+      action: () => { if (typeof setTheme === 'function') setTheme('botanical'); }
     },
     {
-      id: 'cmd-theme-matrix',
-      title: tr({ de: 'Theme: Matrix Protocol (Classic Hacker Green)', en: 'Theme: Matrix Protocol (Hacker Green)' }),
+      id: 'cmd-theme-aurora',
+      title: tr({ de: 'Farbschema: Aurora Borealis', en: 'Theme: Aurora Borealis' }),
       category: tr({ de: 'Design', en: 'Design' }),
       icon: 'palette',
-      color: 'text-[#00ff41]',
-      action: () => { if (typeof setTheme === 'function') setTheme('matrix'); }
+      color: 'text-purple-400',
+      action: () => { if (typeof setTheme === 'function') setTheme('aurora'); }
     },
     {
-      id: 'cmd-theme-ruby',
-      title: tr({ de: 'Theme: Cyber Ruby (Red/Graphite)', en: 'Theme: Cyber Ruby (Red/Graphite)' }),
+      id: 'cmd-theme-daylight',
+      title: tr({ de: 'Farbschema: Hell (Daylight)', en: 'Theme: Light (Daylight)' }),
       category: tr({ de: 'Design', en: 'Design' }),
       icon: 'palette',
-      color: 'text-[#ff003c]',
-      action: () => { if (typeof setTheme === 'function') setTheme('ruby'); }
+      color: 'text-sky-300',
+      action: () => { if (typeof setTheme === 'function') setTheme('daylight'); }
     },
     {
-      id: 'cmd-theme-cobalt',
-      title: tr({ de: 'Theme: Cobalt Drive (Deep Space Blue)', en: 'Theme: Cobalt Drive (Deep Space Blue)' }),
+      id: 'cmd-theme-vintage',
+      title: tr({ de: 'Farbschema: Vintage', en: 'Theme: Vintage' }),
       category: tr({ de: 'Design', en: 'Design' }),
       icon: 'palette',
-      color: 'text-[#00f2ff]',
-      action: () => { if (typeof setTheme === 'function') setTheme('cobalt'); }
+      color: 'text-amber-400',
+      action: () => { if (typeof setTheme === 'function') setTheme('vintage'); }
+    },
+    {
+      id: 'cmd-theme-cyberpunk',
+      title: tr({ de: 'Farbschema: Cyberpunk Neon', en: 'Theme: Cyberpunk Neon' }),
+      category: tr({ de: 'Design', en: 'Design' }),
+      icon: 'palette',
+      color: 'text-fuchsia-400',
+      action: () => { if (typeof setTheme === 'function') setTheme('cyberpunk'); }
     },
     {
       id: 'cmd-open-onboarding',

@@ -890,7 +890,26 @@ function getThemeFamily(theme) {
   return null;
 }
 
-var ALL_VALID_THEMES = window.ALL_VALID_THEMES = ['aurora', 'obsidian', 'botanical', 'latte', 'peach', 'ocean', 'code-night', 'matrix', 'ruby', 'cobalt', 'fruity-classic', 'fruity-studio', 'daylight', 'pastel', 'vintage', 'cyberpunk', 'future', 'soft3d'];
+// Seit 8.12.2026 nur noch fünf Farbschemata (Entscheidung von Jannis).
+var ALL_VALID_THEMES = window.ALL_VALID_THEMES = ['botanical', 'aurora', 'daylight', 'vintage', 'cyberpunk'];
+
+// Entfernte Farbschemata: wer eines davon gespeichert hat, bekommt das nächstähnliche.
+const REMOVED_THEME_FALLBACKS = {
+  'obsidian': 'aurora',
+  'ocean': 'aurora',
+  'code-night': 'aurora',
+  'cobalt': 'aurora',
+  'fruity-classic': 'aurora',
+  'fruity-studio': 'aurora',
+  'latte': 'vintage',
+  'sunset': 'vintage',
+  'peach': 'cyberpunk',
+  'ruby': 'cyberpunk',
+  'future': 'cyberpunk',
+  'matrix': 'botanical',
+  'pastel': 'daylight',
+  'soft3d': 'daylight'
+};
 
 const THEME_ALIASES = {
   'default': 'aurora',
@@ -947,7 +966,8 @@ const THEME_ALIASES = {
 
 function setTheme(theme, skipRender = false) {
   if (THEME_ALIASES[theme]) theme = THEME_ALIASES[theme];
-  if (!ALL_VALID_THEMES.includes(theme)) theme = 'code-night';
+  if (REMOVED_THEME_FALLBACKS[theme]) theme = REMOVED_THEME_FALLBACKS[theme];
+  if (!ALL_VALID_THEMES.includes(theme)) theme = 'aurora';
   if (typeof window !== 'undefined') window.currentTheme = theme;
   if (typeof globalThis !== 'undefined') globalThis.currentTheme = theme;
   try { currentTheme = theme; } catch(e) {}

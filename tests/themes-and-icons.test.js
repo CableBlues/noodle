@@ -11,7 +11,7 @@ import '../app-core.js';
 
 describe('Distinct & Unique Human Themes (Production Code)', () => {
   it('applies all distinct themes including signature botanical with unique character and contrast', () => {
-    const distinctThemes = ['aurora', 'obsidian', 'botanical', 'latte', 'peach', 'ocean', 'code-night'];
+    const distinctThemes = ['botanical', 'aurora', 'daylight', 'vintage', 'cyberpunk'];
     distinctThemes.forEach(theme => {
       setTheme(theme);
       expect(document.body.classList.contains(`theme-${theme}`)).toBe(true);
@@ -32,7 +32,7 @@ describe('Distinct & Unique Human Themes (Production Code)', () => {
     expect(document.body.classList.contains('theme-botanical')).toBe(true);
 
     setTheme('honey-chamomile');
-    expect(document.body.classList.contains('theme-latte')).toBe(true);
+    expect(document.body.classList.contains('theme-vintage')).toBe(true);
 
     setTheme('sage-breeze');
     expect(document.body.classList.contains('theme-botanical')).toBe(true);
@@ -41,13 +41,13 @@ describe('Distinct & Unique Human Themes (Production Code)', () => {
     expect(document.body.classList.contains('theme-aurora')).toBe(true);
 
     setTheme('peach-cashmere');
-    expect(document.body.classList.contains('theme-peach')).toBe(true);
+    expect(document.body.classList.contains('theme-cyberpunk')).toBe(true);
 
     setTheme('lagoon');
-    expect(document.body.classList.contains('theme-ocean')).toBe(true);
+    expect(document.body.classList.contains('theme-aurora')).toBe(true);
 
     setTheme('terracotta-sun');
-    expect(document.body.classList.contains('theme-latte')).toBe(true);
+    expect(document.body.classList.contains('theme-vintage')).toBe(true);
   });
 });
 
@@ -69,5 +69,26 @@ describe('Multilingual Icon Detection with Unicode Accents (Production Code)', (
     expect(window.getTaskIconDetails('Wäsche aufhängen').icon).toBe('shirt');
     expect(window.getTaskIconDetails('Nägel schneiden').icon).toBe('scissors');
     expect(window.getTaskIconDetails('Klo putzen').icon).toBe('sparkles');
+  });
+});
+
+describe('Reduzierte Farbschemata (8.12.2026)', () => {
+  it('kennt nur noch fünf Farbschemata', () => {
+    expect(window.ALL_VALID_THEMES).toEqual(['botanical', 'aurora', 'daylight', 'vintage', 'cyberpunk']);
+  });
+
+  it('stellt gespeicherte, entfernte Farbschemata auf das nächstähnliche um', () => {
+    const map = { obsidian: 'aurora', ocean: 'aurora', 'code-night': 'aurora', 'fruity-classic': 'aurora', 'fruity-studio': 'aurora', latte: 'vintage', sunset: 'vintage', peach: 'cyberpunk', future: 'cyberpunk', pastel: 'daylight', soft3d: 'daylight' };
+    Object.entries(map).forEach(([oldTheme, newTheme]) => {
+      setTheme(oldTheme);
+      expect(document.body.classList.contains(`theme-${newTheme}`)).toBe(true);
+      expect(localStorage.getItem('flowPlannerTheme')).toBe(newTheme);
+    });
+  });
+
+  it('zeigt im Optionen-Menü genau fünf Farbschema-Knöpfe', () => {
+    const html = fs.readFileSync(path.resolve(__dirname, '../index.html'), 'utf8');
+    const swatches = [...html.matchAll(/data-theme-swatch="([a-z0-9-]+)"/g)].map(m => m[1]);
+    expect(swatches.sort()).toEqual(['aurora', 'botanical', 'cyberpunk', 'daylight', 'vintage']);
   });
 });
