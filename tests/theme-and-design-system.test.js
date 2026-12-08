@@ -16,18 +16,25 @@ describe('Design-System & Theme-Konsistenz (Schritt 2)', () => {
   const cssMobile = fs.readFileSync(mobilePath, 'utf8');
 
   describe('1. Theme-Definitionen und CSS Custom Properties', () => {
-    const ALL_23_THEMES = [
-      'aurora', 'obsidian', 'lavender', 'botanical', 'sage', 'matrix',
-      'latte', 'sand', 'sunset', 'honey', 'candlelight', 'peach',
-      'sakura', 'ruby', 'cyberpunk', 'ocean', 'fjord', 'cobalt',
-      'syntax', 'code-night', 'zen', 'fruity-classic', 'fruity-studio'
-    ];
+    // Seit 8.12.2026 nur noch fünf Farbschemata: die drei dunklen stehen in styles-base-1.css,
+    // die beiden hellen (daylight, vintage) in styles-themes.css.
+    const ALL_23_THEMES = ['aurora', 'botanical', 'cyberpunk'];
 
-    it('sollte alle 23 Themes in styles-base-1.css definieren', () => {
+    it('definiert die dunklen Farbschemata in styles-base-1.css', () => {
       ALL_23_THEMES.forEach(theme => {
         const themeSelectorRegex = new RegExp(`body\\.theme-${theme}[\\s,{]`);
         expect(themeSelectorRegex.test(cssBase1), `Theme ${theme} muss definiert sein`).toBe(true);
       });
+    });
+
+    it('definiert die hellen Farbschemata in styles-themes.css und keine entfernten mehr', () => {
+      const cssThemes = fs.readFileSync(path.resolve(__dirname, '../styles-themes.css'), 'utf8');
+      ['daylight', 'vintage'].forEach(theme => {
+        expect(new RegExp(`theme-${theme}[\\s,{)]`).test(cssThemes), `Theme ${theme} muss definiert sein`).toBe(true);
+      });
+      const removed = /\.theme-(obsidian|ocean|latte|sunset|peach|fruity-classic|fruity-studio|pastel|soft3d|future|code-night|matrix|ruby|cobalt)(?![\w-])/;
+      expect(removed.test(cssBase1)).toBe(false);
+      expect(removed.test(cssThemes)).toBe(false);
     });
 
     it('sollte für jedes Theme fundamentale CSS-Tokens bereitstellen', () => {
