@@ -95,21 +95,20 @@ describe('Optionen-Menü: aktiver Zustand (setTheme / setLanguage)', () => {
   });
 });
 
-describe('Nur Handy: Tools- und Optionen-Knopf in der ersten Kopfzeile', () => {
-  it('beide Knöpfe stehen in #mobile-header-logo (mobile-only) neben dem Logo', () => {
+describe('Nur Handy: Optionen-Knopf in der ersten Kopfzeile', () => {
+  it('der Optionen-Knopf steht in #mobile-header-logo (mobile-only) neben dem Logo; kein Tools-Knopf oben', () => {
     const row = doc.getElementById('mobile-header-logo');
     expect(row.classList.contains('mobile-only')).toBe(true);
     expect(row.querySelector('img[alt="Noodle Studio"]')).not.toBeNull();
-    const tools = row.querySelector('#mobile-header-tools-btn');
+    expect(row.querySelector('#mobile-header-tools-btn')).toBeNull();
     const opts = row.querySelector('#mobile-header-options-btn');
-    expect(tools.getAttribute('onclick')).toContain("switchMobileNavTab('tools')");
     expect(opts.getAttribute('onclick')).toContain('toggleMobileOptionsMenu(event)');
     expect(opts.getAttribute('aria-controls')).toBe('panel-settings-dropdown');
   });
 
-  it('die untere Navigationsleiste ist unverändert (5 Tabs)', () => {
+  it('die untere Navigationsleiste hat Tools direkt nach Planer (5 Tabs)', () => {
     const ids = [...doc.querySelectorAll('#mobile-bottom-nav .mobile-nav-item')].map(b => b.id);
-    expect(ids).toEqual(['mob-nav-planer', 'mob-nav-focus', 'mob-nav-audio', 'mob-nav-tools', 'mob-nav-menu']);
+    expect(ids).toEqual(['mob-nav-planer', 'mob-nav-tools', 'mob-nav-focus', 'mob-nav-audio', 'mob-nav-menu']);
   });
 
   it('Handy-Stile liegen in styles-mobile.css (Desktop blendet den Bereich aus)', () => {
