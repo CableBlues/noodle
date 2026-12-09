@@ -374,8 +374,9 @@ if (typeof document !== 'undefined') {
     // 5. Settings Dropdown
     const settingsEl = document.getElementById('panel-settings-dropdown');
     const settingsContainer = document.getElementById('header-btn-options-container');
+    const settingsMobileBtn = document.getElementById('mobile-header-options-btn');
     if (settingsEl && !settingsEl.classList.contains('hidden')) {
-      if (!settingsEl.contains(e.target) && (!settingsContainer || !settingsContainer.contains(e.target))) {
+      if (!settingsEl.contains(e.target) && (!settingsContainer || !settingsContainer.contains(e.target)) && (!settingsMobileBtn || !settingsMobileBtn.contains(e.target))) {
         settingsEl.classList.add('hidden');
       }
     }

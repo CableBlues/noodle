@@ -52,12 +52,14 @@ describe('Einstellungen, Themes, Offline-Resilienz & Kryptografie', () => {
       expect(localStorage.getItem('flowPlannerTheme')).toBe('aurora');
       expect(window.currentTheme).toBe('aurora');
 
-      // Aktiver Glow-Ring auf dem Swatch-Button
+      // Aktiver Farbschema-Kreis (Ring + Häkchen über .is-active)
       const auroraBtn = document.querySelector('[data-theme-swatch="aurora"]');
-      expect(auroraBtn.classList.contains('ring-2')).toBe(true);
+      expect(auroraBtn.classList.contains('is-active')).toBe(true);
+      expect(auroraBtn.getAttribute('aria-pressed')).toBe('true');
 
       const midnightBtn = document.querySelector('[data-theme-swatch="midnight"]');
-      expect(midnightBtn.classList.contains('ring-2')).toBe(false);
+      expect(midnightBtn.classList.contains('is-active')).toBe(false);
+      expect(midnightBtn.getAttribute('aria-pressed')).toBe('false');
     });
 
     it('löst Theme-Aliase wie "dark" und "fruity" korrekt auf', () => {

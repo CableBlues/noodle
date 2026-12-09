@@ -922,3 +922,52 @@
     margin-right: 4px !important;
   }
 }
+
+/* ========================================================================== */
+/* NUR HANDY: Tools- und Optionen-Knopf oben rechts in der ersten Kopfzeile    */
+/* (neben dem Logo). Desktop bleibt unverändert, da .mobile-only dort          */
+/* ausgeblendet ist. Untere Navigationsleiste bleibt wie sie ist.              */
+/* ========================================================================== */
+.mobile-header-quick { display: none; }
+@media (max-width: 768px) {
+  #mobile-header-logo {
+    justify-content: space-between !important;
+    padding-right: 2px !important;
+  }
+  .mobile-header-quick {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .mobile-header-quick-btn {
+    height: 34px;
+    padding: 0 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgb(var(--ov, 255 255 255) / 13%);
+    border-radius: 12px;
+    background: rgb(var(--ov, 255 255 255) / 5%);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .mobile-header-quick-btn--icon { width: 34px; padding: 0; justify-content: center; }
+  .mobile-header-quick-icon { width: 16px; height: 16px; flex-shrink: 0; }
+  html body #app header #mobile-header-options-btn.is-active {
+    border-color: var(--accent) !important;
+    background: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+  }
+
+  /* Optionen-Menü hängt auf dem Handy an <body> und folgt dem Farbschema
+     (statt der festen dunklen Fläche der übrigen Handy-Popups) */
+  body #panel-settings-dropdown.opt-menu {
+    background: var(--bg-modal, #12101e) !important;
+    background-color: var(--bg-modal, #12101e) !important;
+    color: var(--text-main) !important;
+  }
+}

@@ -2540,6 +2540,84 @@ function openRecipeModal() {
   if (typeof switchCookingTab === 'function') switchCookingTab('recipes');
 }
 
+/**
+ * Nur Handy: Optionen-Menü über den Knopf oben rechts im mobilen Kopfbereich öffnen/schließen.
+ * Das Panel steckt am Desktop im Optionen-Knopf der Desktop-Kopfzeile, die auf dem Handy
+ * ausgeblendet ist (display:none). Deshalb wird es auf dem Handy an <body> gehängt und
+ * beim Wechsel zurück auf Desktop-Breite wieder an seinen ursprünglichen Platz gesetzt.
+ */
+const MOBILE_OPTIONS_QUERY = '(max-width: 768px)';
+
+function isMobileOptionsLayout() {
+  try { return window.matchMedia(MOBILE_OPTIONS_QUERY).matches; } catch (e) { return window.innerWidth <= 768; }
+}
+
+function placeSettingsDropdown(mobile) {
+  const panel = document.getElementById('panel-settings-dropdown');
+  if (!panel) return null;
+  if (mobile) {
+    if (panel.parentElement !== document.body) document.body.appendChild(panel);
+  } else {
+    const home = document.getElementById('header-btn-options-container');
+    if (home && panel.parentElement !== home) {
+      home.appendChild(panel);
+      panel.style.removeProperty('top');
+    }
+  }
+  return panel;
+}
+
+function setMobileOptionsExpanded(open) {
+  const btn = document.getElementById('mobile-header-options-btn');
+  if (btn) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.classList.toggle('is-active', open);
+  }
+}
+
+function toggleMobileOptionsMenu(event) {
+  if (event) { try { event.stopPropagation(); } catch (e) { /* ignore */ } }
+  const panel = placeSettingsDropdown(true);
+  if (!panel) return;
+  const willOpen = panel.classList.contains('hidden');
+  if (willOpen) {
+    // Direkt unter dem (zweizeiligen) mobilen Kopfbereich anzeigen
+    const header = document.querySelector('#app header');
+    const bottom = header ? Math.round(header.getBoundingClientRect().bottom) : 0;
+    if (bottom > 0) panel.style.setProperty('top', `${bottom + 6}px`, 'important');
+    panel.classList.remove('hidden', 'noodle-panel-peeking');
+    if (typeof renderLucideIcons === 'function') { try { renderLucideIcons(false, panel); } catch (e) { /* ignore */ } }
+  } else {
+    panel.classList.add('hidden');
+  }
+  setMobileOptionsExpanded(willOpen);
+}
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  // Beim Wechsel Handy <-> Desktop das Panel an den passenden Platz setzen
+  try {
+    const mq = window.matchMedia(MOBILE_OPTIONS_QUERY);
+    const onChange = () => {
+      if (!mq.matches) {
+        placeSettingsDropdown(false);
+        setMobileOptionsExpanded(false);
+      }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  } catch (e) { /* matchMedia nicht verfügbar */ }
+  // aria-expanded des Handy-Knopfs mit dem tatsächlichen Zustand des Panels abgleichen
+  document.addEventListener('click', () => {
+    setTimeout(() => {
+      const panel = document.getElementById('panel-settings-dropdown');
+      setMobileOptionsExpanded(Boolean(panel && !panel.classList.contains('hidden') && isMobileOptionsLayout()));
+    }, 0);
+  });
+}
+
+window.toggleMobileOptionsMenu = toggleMobileOptionsMenu;
+if (typeof globalThis !== 'undefined') globalThis.toggleMobileOptionsMenu = toggleMobileOptionsMenu;
+
 /** No-op safety hook: some buttons call this after opening a modal. */
 function closeHubModal() {
   const hub = document.getElementById('modal-mobile-quick-menu');

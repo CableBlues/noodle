@@ -155,7 +155,19 @@
       <!-- [WORKSPACE ▾] — [AKTUELLE LISTE ▾ / TIMER] — [UNDO] [+]                -->
       <!-- ====================================================================== -->
       <div id="mobile-header-bar" class="mobile-only w-full flex flex-wrap items-center justify-between gap-1.5 select-none relative z-10">
-      <div id="mobile-header-logo" class="mobile-only basis-full flex items-center justify-start select-none pointer-events-none" style="min-height:32px;"><div class="inline-flex flex-col items-center"><img src="logo-noodle.png" alt="Noodle Studio" class="h-[28px] w-auto max-w-none object-contain" /><span class="mt-0.5 text-[9px] font-extrabold font-display tracking-[0.3em] text-purple-300 uppercase leading-none">Studio</span></div></div>
+      <!-- Erste Zeile (nur Handy): Logo links, Tools & Optionen rechts -->
+      <div id="mobile-header-logo" class="mobile-only basis-full flex items-center justify-between select-none" style="min-height:32px;">
+        <div class="inline-flex flex-col items-center pointer-events-none"><img src="logo-noodle.png" alt="Noodle Studio" class="h-[28px] w-auto max-w-none object-contain" /><span class="mt-0.5 text-[9px] font-extrabold font-display tracking-[0.3em] text-purple-300 uppercase leading-none">Studio</span></div>
+        <div id="mobile-header-quick" class="mobile-header-quick">
+          <button id="mobile-header-tools-btn" type="button" onclick="switchMobileNavTab('tools')" class="mobile-header-quick-btn" title="Tools" aria-label="Tools öffnen" data-i18n-aria-label="opt_open_tools">
+            <i data-lucide="wrench" class="mobile-header-quick-icon"></i>
+            <span class="mobile-header-quick-label" data-i18n="mobile_nav_tools">Tools</span>
+          </button>
+          <button id="mobile-header-options-btn" type="button" onclick="toggleMobileOptionsMenu(event)" class="mobile-header-quick-btn mobile-header-quick-btn--icon" title="Optionen" aria-label="Optionen öffnen" aria-haspopup="true" aria-expanded="false" aria-controls="panel-settings-dropdown" data-i18n-aria-label="opt_open_menu">
+            <i data-lucide="settings" class="mobile-header-quick-icon"></i>
+          </button>
+        </div>
+      </div>
         <!-- 1. Links: Workspace Switcher -->
         <div class="relative flex items-center shrink-0">
           <button id="mobile-header-ws-btn" type="button" onclick="toggleMobileWorkspaceSheet(event)" class="h-[34px] px-2.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 active:scale-95 border border-purple-400/35 text-purple-200 transition flex items-center gap-1.5 cursor-pointer shadow-xs shrink-0" title="Arbeitsbereich wechseln">
@@ -2299,76 +2311,79 @@
               <span class="text-xs sm:text-[13px] font-bold text-sky-300 group-hover/opt:text-sky-100 hidden xl:inline" data-i18n="settings">Options</span>
             </button>
 
-            <div id="panel-settings-dropdown" onmouseenter="showPanelHover('settings-dropdown')" onmouseleave="hidePanelHover('settings-dropdown')" class="hidden absolute right-0 z-[120] w-[310px] sm:w-[330px] max-h-[min(88vh,720px)] overflow-y-auto bg-[#0c1017]/98 border border-sky-400/40 p-3.5 rounded-3xl shadow-2xl backdrop-blur-xl flex flex-col gap-3 text-left animate-fade-in custom-scrollbar" data-action="stopPropagation" data-stop-propagation="true" style="top: calc(100% + 10px);">
-              <!-- Title & Close -->
-              <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                <div class="flex items-center gap-2">
-                  <div class="w-6 h-6 rounded-lg bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300">
-                    <i data-lucide="settings" class="w-3.5 h-3.5"></i>
-                  </div>
-                  <h4 class="font-bold text-xs font-display text-sky-300" data-i18n="settings_dropdown_title">Optionen & Einstellungen</h4>
+            <div id="panel-settings-dropdown" onmouseenter="showPanelHover('settings-dropdown')" onmouseleave="hidePanelHover('settings-dropdown')" class="opt-menu hidden absolute right-0 z-[120] w-[336px] sm:w-[352px] max-h-[min(88vh,720px)] overflow-y-auto shadow-2xl flex flex-col text-left animate-fade-in custom-scrollbar" data-action="stopPropagation" data-stop-propagation="true" style="top: calc(100% + 10px);">
+              <!-- Titelzeile & Schließen (Struktur bleibt für die Fenster-Steuerung erhalten) -->
+              <div class="opt-titlebar flex items-center justify-between border-b">
+                <div class="opt-title-wrap">
+                  <i data-lucide="settings" class="opt-title-icon"></i>
+                  <h4 class="opt-title" data-i18n="settings_dropdown_title">Optionen & Einstellungen</h4>
                 </div>
-                <button data-action="togglePanel" data-action-args='["settings-dropdown"]' aria-label="Settings schließen" class="text-sky-300/80 hover:text-rose-300 text-xs font-bold p-1 px-1.5 rounded-lg hover:bg-rose-500/15 transition cursor-pointer" data-i18n-aria-label="ui_f77b828a">✕</button>
+                <button type="button" data-action="togglePanel" data-action-args='["settings-dropdown"]' aria-label="Settings schließen" class="opt-close" data-i18n-aria-label="ui_f77b828a">✕</button>
               </div>
 
-              <!-- SECTION 1: SPRACHE (Übertitel: Cyan) -->
-              <div class="space-y-1">
-                <div class="text-[9px] font-bold uppercase tracking-wider text-cyan-300 font-mono flex items-center justify-between" data-i18n="settings_section_lang">
-                  <span data-i18n="quick_lang_select">Sprache wählen</span>
+              <!-- ABSCHNITT 1: SPRACHE -->
+              <section class="opt-section" aria-labelledby="opt-heading-language">
+                <h5 id="opt-heading-language" class="opt-heading" data-i18n="opt_section_language">Sprache</h5>
+                <div class="opt-lang-grid" role="group" aria-labelledby="opt-heading-language">
+                  <button type="button" data-action="setLanguage" data-action-args='["de"]' data-lang-option="de" class="opt-lang" aria-pressed="false" title="Deutsch" aria-label="Deutsch">🇩🇪</button>
+                  <button type="button" data-action="setLanguage" data-action-args='["en"]' data-lang-option="en" class="opt-lang" aria-pressed="false" title="English" aria-label="English">🇬🇧</button>
+                  <button type="button" data-action="setLanguage" data-action-args='["fr"]' data-lang-option="fr" class="opt-lang" aria-pressed="false" title="Français" aria-label="Français">🇫🇷</button>
+                  <button type="button" data-action="setLanguage" data-action-args='["it"]' data-lang-option="it" class="opt-lang" aria-pressed="false" title="Italiano" aria-label="Italiano">🇮🇹</button>
+                  <button type="button" data-action="setLanguage" data-action-args='["es"]' data-lang-option="es" class="opt-lang" aria-pressed="false" title="Español" aria-label="Español">🇪🇸</button>
+                  <button type="button" data-action="setLanguage" data-action-args='["el"]' data-lang-option="el" class="opt-lang" aria-pressed="false" title="Ελληνικά" aria-label="Ελληνικά">🇬🇷</button>
                 </div>
-                <div class="grid grid-cols-6 gap-1 p-1 bg-black/40 border border-white/10 rounded-xl shadow-inner">
-                  <button data-action="setLanguage" data-action-args='["de"]' class="h-6.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.12] active:scale-90 text-sm flex items-center justify-center transition-all hover:scale-105 cursor-pointer border border-transparent hover:border-sky-400/40" title="Deutsch">🇩🇪</button>
-                  <button data-action="setLanguage" data-action-args='["en"]' class="h-6.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.12] active:scale-90 text-sm flex items-center justify-center transition-all hover:scale-105 cursor-pointer border border-transparent hover:border-sky-400/40" title="English">🇬🇧</button>
-                  <button data-action="setLanguage" data-action-args='["fr"]' class="h-6.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.12] active:scale-90 text-sm flex items-center justify-center transition-all hover:scale-105 cursor-pointer border border-transparent hover:border-sky-400/40" title="Français">🇫🇷</button>
-                  <button data-action="setLanguage" data-action-args='["it"]' class="h-6.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.12] active:scale-90 text-sm flex items-center justify-center transition-all hover:scale-105 cursor-pointer border border-transparent hover:border-sky-400/40" title="Italiano">🇮🇹</button>
-                  <button data-action="setLanguage" data-action-args='["es"]' class="h-6.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.12] active:scale-90 text-sm flex items-center justify-center transition-all hover:scale-105 cursor-pointer border border-transparent hover:border-sky-400/40" title="Español">🇪🇸</button>
-                  <button data-action="setLanguage" data-action-args='["el"]' class="h-6.5 rounded-lg bg-white/[0.03] hover:bg-white/[0.12] active:scale-90 text-sm flex items-center justify-center transition-all hover:scale-105 cursor-pointer border border-transparent hover:border-sky-400/40" title="Ελληνικά">🇬🇷</button>
-                </div>
-              </div>
+              </section>
 
-              <!-- SECTION 2: THEMES (Übertitel: Amber) -->
-              <div class="space-y-1 pt-1 border-t border-white/5">
-                <div class="text-[9px] font-bold uppercase tracking-wider text-amber-300 font-mono flex items-center justify-between">
-                  <span data-i18n="settings_section_theme">Farbschema</span>
+              <!-- ABSCHNITT 2: FARBSCHEMA (fünf Schemata, Name unter dem Kreis) -->
+              <section class="opt-section" aria-labelledby="opt-heading-theme">
+                <h5 id="opt-heading-theme" class="opt-heading" data-i18n="opt_section_theme">Farbschema</h5>
+                <div class="opt-swatch-grid" role="group" aria-labelledby="opt-heading-theme">
+                  <button type="button" data-action="setTheme" data-action-args='["botanical"]' data-theme-swatch="botanical" class="opt-swatch" aria-pressed="false" title="Botanical Journal">
+                    <span class="opt-swatch-dot opt-swatch-dot--botanical" aria-hidden="true"><svg class="opt-swatch-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="opt-swatch-name" data-i18n="theme_name_botanical">Botanical</span>
+                  </button>
+                  <button type="button" data-action="setTheme" data-action-args='["aurora"]' data-theme-swatch="aurora" class="opt-swatch" aria-pressed="false" title="Aurora Borealis">
+                    <span class="opt-swatch-dot opt-swatch-dot--aurora" aria-hidden="true"><svg class="opt-swatch-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="opt-swatch-name" data-i18n="theme_name_aurora">Aurora</span>
+                  </button>
+                  <button type="button" data-action="setTheme" data-action-args='["daylight"]' data-theme-swatch="daylight" class="opt-swatch" aria-pressed="false" title="Hell">
+                    <span class="opt-swatch-dot opt-swatch-dot--daylight" aria-hidden="true"><svg class="opt-swatch-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="opt-swatch-name" data-i18n="theme_name_daylight">Hell</span>
+                  </button>
+                  <button type="button" data-action="setTheme" data-action-args='["vintage"]' data-theme-swatch="vintage" class="opt-swatch" aria-pressed="false" title="Vintage">
+                    <span class="opt-swatch-dot opt-swatch-dot--vintage" aria-hidden="true"><svg class="opt-swatch-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="opt-swatch-name" data-i18n="theme_name_vintage">Vintage</span>
+                  </button>
+                  <button type="button" data-action="setTheme" data-action-args='["cyberpunk"]' data-theme-swatch="cyberpunk" class="opt-swatch" aria-pressed="false" title="Cyberpunk Neon">
+                    <span class="opt-swatch-dot opt-swatch-dot--cyberpunk" aria-hidden="true"><svg class="opt-swatch-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5.2-5.4" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="opt-swatch-name" data-i18n="theme_name_cyberpunk">Cyberpunk</span>
+                  </button>
                 </div>
-                <div class="grid grid-cols-8 gap-1.5 p-1.5 bg-black/40 border border-white/10 rounded-xl shadow-inner items-center justify-items-center">
-                  <!-- 1. Botanical -->
-                  <button data-action="setTheme" data-action-args='["botanical"]' data-theme-swatch="botanical" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-emerald-700 via-green-500 to-lime-300 border border-emerald-400/60 hover:scale-110 active:scale-90 transition-all cursor-pointer shadow-xs relative" title="Botanical Journal"></button>
-                  <!-- 2. Aurora -->
-                  <button data-action="setTheme" data-action-args='["aurora"]' data-theme-swatch="aurora" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-purple-800 via-purple-500 to-pink-400 border border-purple-400/60 hover:scale-110 active:scale-90 transition-all cursor-pointer shadow-xs relative" title="Aurora Borealis"></button>
-                  <!-- 8. Cyberpunk -->
-                  <button data-action="setTheme" data-action-args='["cyberpunk"]' data-theme-swatch="cyberpunk" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-fuchsia-600 via-pink-500 to-cyan-400 border border-fuchsia-400/60 hover:scale-110 active:scale-90 transition-all cursor-pointer shadow-xs relative" title="Cyberpunk Neon"></button>
-                                  <button data-action="setTheme" data-action-args='["daylight"]' data-theme-swatch="daylight" title="Hell" aria-label="Hell" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-white via-sky-100 to-blue-400 border border-slate-300 hover:scale-110 active:scale-95 transition cursor-pointer shadow-sm shrink-0"></button>
-                  <button data-action="setTheme" data-action-args='["vintage"]' data-theme-swatch="vintage" title="Vintage" aria-label="Vintage" class="w-[21px] h-[21px] rounded-full bg-gradient-to-tr from-amber-200 via-amber-700 to-red-900 border border-amber-700 hover:scale-110 active:scale-95 transition cursor-pointer shadow-sm shrink-0"></button>
-                </div>
-              </div>
+              </section>
 
-              <!-- SECTION 3: EINSTELLUNGEN & SYNC -->
-              <div class="pt-1.5 border-t border-white/10 space-y-1.5">
-                <div class="text-[9px] font-bold uppercase tracking-wider text-purple-300 font-mono flex items-center justify-between">
-                  <span><span data-i18n="mobile_options">Optionen</span> & Sync</span>
-                </div>
-                <div class="grid grid-cols-2 gap-1.5">
+              <!-- ABSCHNITT 3: EINSTELLUNGEN & SYNC -->
+              <section class="opt-section" aria-labelledby="opt-heading-more">
+                <h5 id="opt-heading-more" class="opt-heading" data-i18n="opt_section_more">Einstellungen & Sync</h5>
+                <div class="opt-action-grid">
                   <!-- 1. Alle Einstellungen (Großes Menü inkl. Impressum, Datenschutz & Lizenzen) -->
-                  <button onclick="openSettingsModal('general'); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="py-1.5 px-2 bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 hover:text-white border border-purple-500/30 hover:border-purple-400/50 rounded-xl text-[11px] font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95" title="Großes Einstellungsmenü öffnen" data-i18n-title="ui_9a300b49">
-                    <i data-lucide="sliders" class="w-3.5 h-3.5 text-purple-300 shrink-0"></i>
-                    <span class="truncate" data-i18n="mobile_quick_settings_title">Mehr</span>
+                  <button type="button" onclick="openSettingsModal('general'); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="opt-action" title="Großes Einstellungsmenü öffnen" data-i18n-title="ui_9a300b49">
+                    <i data-lucide="sliders-horizontal" class="opt-action-icon"></i>
+                    <span class="opt-action-label" data-i18n="mobile_quick_settings_title">Mehr</span>
                   </button>
-
                   <!-- 2. Geräte koppeln & Sync -->
-                  <button onclick="openP2PSyncModal(); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="py-1.5 px-2 bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 hover:text-white border border-teal-500/30 hover:border-teal-400/50 rounded-xl text-[11px] font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-xs active:scale-95" title="Geräte koppeln & Cloud-Sync" data-i18n-title="ui_41f43881">
-                    <i data-lucide="smartphone" class="w-3.5 h-3.5 text-teal-300 shrink-0"></i>
-                    <span class="truncate"><span data-i18n="ui_4425de85">Geräte</span> & Sync</span>
+                  <button type="button" onclick="openP2PSyncModal(); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="opt-action" title="Geräte koppeln & Cloud-Sync" data-i18n-title="ui_41f43881">
+                    <i data-lucide="smartphone" class="opt-action-icon"></i>
+                    <span class="opt-action-label" data-i18n="opt_devices_sync">Geräte & Sync</span>
                   </button>
                 </div>
 
-                <div id="options-logout-container" class="hidden pt-1 border-t border-white/10 mt-1.5">
-                  <button type="button" onclick="handleLogout(); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="w-full py-1.5 px-2 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 hover:text-rose-100 border border-rose-500/30 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
-                    <i data-lucide="log-out" class="w-3.5 h-3.5 text-rose-400"></i>
-                    <span>Konto abmelden 🚪</span>
+                <div id="options-logout-container" class="hidden opt-logout-row">
+                  <button type="button" onclick="handleLogout(); document.getElementById('panel-settings-dropdown').classList.add('hidden');" class="opt-action opt-action--danger">
+                    <i data-lucide="log-out" class="opt-action-icon"></i>
+                    <span class="opt-action-label" data-i18n="opt_logout">Abmelden</span>
                   </button>
                 </div>
-              </div>
+              </section>
             </div>
           </div>
 
