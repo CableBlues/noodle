@@ -633,7 +633,7 @@ const GuidedAssistant = {
       '#guided-assistant-btn:hover,#guided-assistant-btn:focus-visible{opacity:1;filter:brightness(1.1)}#guided-assistant-btn:active{transform:translateX(-50%) scale(.95)}',
       '#guided-assistant-btn svg{width:18px;height:18px}',
       '@media (min-width:769px){#guided-assistant-btn.ga-inline{position:static;transform:none;left:auto;top:auto;width:38px;height:38px;border-radius:12px;background:rgba(99,102,241,.10);border:1px solid rgba(165,180,252,.28);box-shadow:none;opacity:.8;z-index:auto;flex-shrink:0;color:#c7d2fe}#guided-assistant-btn.ga-inline:hover,#guided-assistant-btn.ga-inline:focus-visible{background:rgba(99,102,241,.22);opacity:1;filter:none}#guided-assistant-btn.ga-inline:active{transform:scale(.95)}#header-search-btn{display:none!important}}',
-      '@media (max-width:768px){#guided-assistant-btn{top:22px;z-index:2147483000;left:50%;right:auto;transform:translateX(-50%);width:36px;height:36px}}',
+      '@media (max-width:768px){#guided-assistant-btn{top:22px;z-index:2147483000;left:50%;right:auto;transform:translateX(-50%);width:36px;height:36px}#guided-assistant-btn.ga-mobile-inline{position:static;transform:none;left:auto;top:auto;right:auto;z-index:auto;width:30px;height:30px;border-radius:10px;opacity:.85;box-shadow:none;flex-shrink:0}#guided-assistant-btn.ga-mobile-inline svg{width:16px;height:16px}}',
       '#voice-control-btn{display:none!important}',
       '@media (max-width:768px){#guided-assistant{padding-bottom:88px;align-items:flex-start;padding-top:12px}#guided-assistant .ga-card{max-height:calc(100vh - 100px)}}',
       '@media (prefers-reduced-motion:no-preference){#guided-assistant .ga-card{animation:gaIn .18s ease-out}@keyframes gaIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}}'
@@ -917,16 +917,30 @@ const GuidedAssistant = {
     this._handleResult({ notUnderstood: true });
   },
 
-  /** Desktop: der Knopf sitzt in der Kopfzeile dort, wo früher die Suche war. Sonst schwebt er oben mittig. */
+  /**
+   * Desktop: der Knopf sitzt in der Kopfzeile dort, wo früher die Suche war.
+   * Handy: er steht in der Mini-Knopfleiste oben rechts (vor dem Menü-Knopf), damit er nicht
+   * das Datum/Wetter-Widget in der Mitte der mobilen Kopfzeile überlappt. Ohne diese Leiste
+   * (z. B. in Tests) schwebt er wie zuvor oben mittig.
+   */
   _placeFab(btn) {
     const search = document.getElementById('header-search-btn');
     let wide = false;
     try { wide = !!(window.matchMedia && window.matchMedia('(min-width:769px)').matches); } catch (e) { wide = false; }
     if (wide && search && search.parentNode) {
+      btn.classList.remove('ga-mobile-inline');
       if (btn.parentNode !== search.parentNode) search.parentNode.insertBefore(btn, search);
       btn.classList.add('ga-inline');
+      return;
+    }
+    btn.classList.remove('ga-inline');
+    const quick = document.getElementById('mobile-header-quick');
+    const menuBtn = document.getElementById('mobile-header-options-btn');
+    if (quick && menuBtn && menuBtn.parentNode === quick) {
+      if (btn.parentNode !== quick || btn.nextSibling !== menuBtn) quick.insertBefore(btn, menuBtn);
+      btn.classList.add('ga-mobile-inline');
     } else {
-      btn.classList.remove('ga-inline');
+      btn.classList.remove('ga-mobile-inline');
       if (btn.parentNode !== document.body) document.body.appendChild(btn);
     }
   },

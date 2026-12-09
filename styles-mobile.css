@@ -971,3 +971,55 @@
     color: var(--text-main) !important;
   }
 }
+
+/* ========================================================================== */
+/* NUR HANDY: Datum/Wetter/Kalender + "Was nun?" + Brainstorming oben zentral  */
+/* in der ersten Kopfzeile (Slot #mobile-header-date-slot, zwischen Logo und  */
+/* Menü-Knopf). Dieselben DOM-Elemente wie am Desktop werden per JS           */
+/* (placeDateWeatherWidget / placeMobileQuickButtons in app-tasks.js) hierher */
+/* verschoben statt dupliziert, daher die Ausnahmen von der pauschalen        */
+/* "display:none"-Regel weiter oben.                                         */
+/* ========================================================================== */
+@media (max-width: 768px) {
+  #mobile-header-date-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  #date-container.mobile-header-date-widget,
+  #btn-whatnow-dance.mobile-header-icon-btn,
+  #btn-header-brainstorm.mobile-header-icon-btn {
+    display: flex !important;
+  }
+
+  #date-container.mobile-header-date-widget {
+    height: 30px;
+    padding: 0 6px !important;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  #date-container.mobile-header-date-widget #date-weather-badge,
+  #date-container.mobile-header-date-widget #date-display {
+    height: 22px;
+  }
+
+  .mobile-header-icon-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px;
+    padding: 0 !important;
+    flex-shrink: 0;
+  }
+  .mobile-header-icon-btn span:not([data-lucide]) {
+    display: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Auf sehr schmalen Handys: Brainstorming-Knopf weicht zuerst (Was-nun hat Priorität) */
+  #mobile-header-date-slot #btn-header-brainstorm.mobile-header-icon-btn {
+    display: none !important;
+  }
+}
