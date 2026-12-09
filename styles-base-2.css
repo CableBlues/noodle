@@ -473,7 +473,7 @@ body.theme-cyberpunk #panel-settings-dropdown.opt-menu { --opt-r: 4px; }
   filter: none;
 }
 
-/* Farbschemata: klare Kreise (29 px, 1 px Rand, keine Unschärfe) mit Namen darunter */
+/* Farbschemata: klare Kreise (28 px, 1 px Rand, keine Unschärfe) mit Namen darunter */
 #panel-settings-dropdown .opt-swatch-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin: 0 -8px; }
 #panel-settings-dropdown .opt-swatch {
   min-width: 0;
@@ -489,7 +489,7 @@ body.theme-cyberpunk #panel-settings-dropdown.opt-menu { --opt-r: 4px; }
 #panel-settings-dropdown .opt-swatch-dot {
   position: relative;
   display: block;
-  width: 29px; height: 29px;
+  width: 28px; height: 28px;
   box-sizing: border-box;
   border-radius: 50%;
   border: 1px solid rgb(var(--ov, 255 255 255) / 24%);
