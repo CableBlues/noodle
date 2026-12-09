@@ -158,6 +158,8 @@
       <!-- Erste Zeile (nur Handy): Logo links, Menü (inkl. Einstellungen) rechts -->
       <div id="mobile-header-logo" class="mobile-only basis-full flex items-center justify-between select-none" style="min-height:32px;">
         <div class="inline-flex flex-col items-center pointer-events-none"><img src="logo-noodle.png" alt="Noodle Studio" class="h-[28px] w-auto max-w-none object-contain" /><span class="mt-0.5 text-[9px] font-extrabold font-display tracking-[0.3em] text-purple-300 uppercase leading-none">Studio</span></div>
+        <!-- Mitte (nur Handy): Aufnahmeplatz für Wetter & Datum/Kalender (per JS vom Desktop-Platz hierher verschoben) -->
+        <div id="mobile-header-date-slot" class="flex-1 flex items-center justify-center min-w-0 px-1"></div>
         <div id="mobile-header-quick" class="mobile-header-quick">
           <button id="mobile-header-options-btn" type="button" onclick="openMobileMenuDrawer(event)" class="mobile-header-quick-btn mobile-header-quick-btn--icon" title="Menü" aria-label="Menü öffnen" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-menu-drawer" data-i18n-aria-label="opt_open_menu">
             <i data-lucide="menu" class="mobile-header-quick-icon"></i>
@@ -1973,6 +1975,8 @@
         </button>
 
         <!-- Wetter & Datum mit Monatskalender -->
+        <!-- Anker: zeigt den Platz dieses Elements am Desktop (für die Rückkehr vom mobilen Slot per JS) -->
+        <span id="date-container-desktop-anchor" class="hidden" aria-hidden="true"></span>
         <div id="date-container" class="hidden sm:flex items-center justify-center h-[38px] px-2 sm:px-2.5 lg:px-3 rounded-xl shrink-0 transition-all duration-200 relative group select-none">
           <div class="flex items-center gap-1 sm:gap-1.5 px-0.5">
             <!-- Wetter & Temperatur Pill (Sky) -->

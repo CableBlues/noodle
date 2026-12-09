@@ -2595,11 +2595,74 @@ function toggleMobileOptionsMenu(event) {
   setMobileOptionsExpanded(willOpen);
 }
 
+/**
+ * Nur Handy: Wetter- & Datum/Kalender-Widget (#date-container) oben zentral in der ersten
+ * Kopfzeile anzeigen (Slot #mobile-header-date-slot), zwischen Logo und Menü-Knopf. Das Widget
+ * bleibt dasselbe DOM-Element wie am Desktop (keine doppelten IDs), wird also je nach Breite
+ * dorthin bzw. zurück an seinen Desktop-Platz (Anker #date-container-desktop-anchor) verschoben.
+ */
+function placeDateWeatherWidget(mobile) {
+  const widget = document.getElementById('date-container');
+  if (!widget) return null;
+  if (mobile) {
+    const slot = document.getElementById('mobile-header-date-slot');
+    if (slot && widget.parentElement !== slot) slot.appendChild(widget);
+    widget.classList.add('mobile-header-date-widget');
+    widget.classList.remove('hidden', 'sm:flex');
+    widget.classList.add('flex');
+  } else {
+    const anchor = document.getElementById('date-container-desktop-anchor');
+    if (anchor && widget.parentElement !== anchor.parentElement) {
+      anchor.parentElement.insertBefore(widget, anchor.nextSibling);
+    }
+    widget.classList.remove('mobile-header-date-widget', 'flex');
+    widget.classList.add('hidden', 'sm:flex');
+  }
+  return widget;
+}
+
+/**
+ * "Was nun?"- und Brainstorming-Knopf auf dem Handy als kompakte Icon-Knöpfe direkt neben
+ * das Datum/Wetter-Widget in der Kopfzeile stellen (gleiches DOM-Element wie am Desktop,
+ * keine Duplikate). Reihenfolge im Slot: Datum/Wetter, Was-nun, Brainstorming.
+ */
+function placeMobileQuickButtons(mobile) {
+  const slot = document.getElementById('mobile-header-date-slot');
+  const whatnow = document.getElementById('btn-whatnow-dance');
+  const brainstorm = document.getElementById('btn-header-brainstorm');
+  [whatnow, brainstorm].forEach((btn) => {
+    if (!btn) return;
+    if (!btn.dataset.desktopParent) {
+      // Ursprünglichen Desktop-Platz einmalig merken, um später dorthin zurückzukehren
+      btn.dataset.desktopParent = '1';
+      btn._desktopNextSibling = btn.nextSibling;
+      btn._desktopParentEl = btn.parentElement;
+    }
+    if (mobile) {
+      if (slot && btn.parentElement !== slot) slot.appendChild(btn);
+      btn.classList.add('mobile-header-icon-btn');
+    } else {
+      const parentEl = btn._desktopParentEl;
+      if (parentEl && btn.parentElement !== parentEl) {
+        if (btn._desktopNextSibling && btn._desktopNextSibling.parentElement === parentEl) {
+          parentEl.insertBefore(btn, btn._desktopNextSibling);
+        } else {
+          parentEl.appendChild(btn);
+        }
+      }
+      btn.classList.remove('mobile-header-icon-btn');
+    }
+  });
+  return { whatnow, brainstorm };
+}
+
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   // Beim Wechsel Handy <-> Desktop das Panel an den passenden Platz setzen
   try {
     const mq = window.matchMedia(MOBILE_OPTIONS_QUERY);
     const onChange = () => {
+      placeDateWeatherWidget(mq.matches);
+      placeMobileQuickButtons(mq.matches);
       if (!mq.matches) {
         placeSettingsDropdown(false);
         setMobileOptionsExpanded(false);
@@ -2607,6 +2670,16 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     };
     if (mq.addEventListener) mq.addEventListener('change', onChange);
     else if (mq.addListener) mq.addListener(onChange);
+    // Direkt beim Laden einmal an die richtige Stelle setzen
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        placeDateWeatherWidget(mq.matches);
+        placeMobileQuickButtons(mq.matches);
+      });
+    } else {
+      placeDateWeatherWidget(mq.matches);
+      placeMobileQuickButtons(mq.matches);
+    }
   } catch (e) { /* matchMedia nicht verfügbar */ }
   // aria-expanded des Handy-Knopfs mit dem tatsächlichen Zustand des Panels abgleichen
   document.addEventListener('click', () => {
@@ -2619,6 +2692,10 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
 
 window.toggleMobileOptionsMenu = toggleMobileOptionsMenu;
 if (typeof globalThis !== 'undefined') globalThis.toggleMobileOptionsMenu = toggleMobileOptionsMenu;
+window.placeDateWeatherWidget = placeDateWeatherWidget;
+if (typeof globalThis !== 'undefined') globalThis.placeDateWeatherWidget = placeDateWeatherWidget;
+window.placeMobileQuickButtons = placeMobileQuickButtons;
+if (typeof globalThis !== 'undefined') globalThis.placeMobileQuickButtons = placeMobileQuickButtons;
 
 /** No-op safety hook: some buttons call this after opening a modal. */
 function closeHubModal() {
