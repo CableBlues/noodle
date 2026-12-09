@@ -386,3 +386,172 @@ canvas#spectrum-canvas,
 .group:focus-within .group-focus-within\:pointer-events-auto {
   pointer-events: auto !important;
 }
+
+/* ========================================================================== */
+/* OPTIONEN-MENÜ (#panel-settings-dropdown) – gilt für ALLE Ansichten          */
+/* Ruhige Abschnitte, einheitliche Radien/Rahmen, Farbschema-Kreise mit Namen. */
+/* Farben kommen aus den Theme-Variablen (--ov, --text-main, --accent …),      */
+/* damit helle (daylight, vintage) und dunkle Schemata gleich gut lesbar sind. */
+/* ========================================================================== */
+#panel-settings-dropdown.opt-menu {
+  --opt-r: 12px;
+  --opt-line: rgb(var(--ov, 255 255 255) / 9%);
+  --opt-fill: rgb(var(--ov, 255 255 255) / 4%);
+  --opt-fill-hover: rgb(var(--ov, 255 255 255) / 8%);
+  --opt-border: rgb(var(--ov, 255 255 255) / 13%);
+  --opt-danger: #fda4af;
+  padding: 16px 16px 18px;
+  gap: 18px;
+  border-radius: calc(var(--opt-r) + 6px) !important;
+  font-family: var(--font-family);
+  color: var(--text-main);
+}
+body.theme-vintage #panel-settings-dropdown.opt-menu { --opt-r: 6px; }
+body.theme-cyberpunk #panel-settings-dropdown.opt-menu { --opt-r: 4px; }
+:is(body.theme-daylight, body.theme-vintage) #panel-settings-dropdown.opt-menu { --opt-danger: #be123c; }
+
+/* Titelzeile */
+#panel-settings-dropdown .opt-titlebar {
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--opt-line) !important;
+}
+#panel-settings-dropdown .opt-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#panel-settings-dropdown .opt-title-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--text-muted); }
+#panel-settings-dropdown .opt-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-main);
+}
+#panel-settings-dropdown .opt-close {
+  width: 28px; height: 28px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid transparent;
+  border-radius: calc(var(--opt-r) - 4px);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px; line-height: 1;
+  cursor: pointer;
+}
+#panel-settings-dropdown .opt-close:hover { background: var(--opt-fill-hover); color: var(--text-main); }
+
+/* Abschnitte & Überschriften (normale Schreibweise, normale UI-Schrift) */
+#panel-settings-dropdown .opt-section { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+#panel-settings-dropdown .opt-section + .opt-section { padding-top: 16px; border-top: 1px solid var(--opt-line); }
+#panel-settings-dropdown .opt-heading {
+  margin: 0;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+/* Sprachen: ruhige Flaggen-Knöpfe, aktive Sprache deutlich markiert */
+#panel-settings-dropdown .opt-lang-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+#panel-settings-dropdown .opt-lang {
+  height: 34px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; line-height: 1;
+  border: 1px solid var(--opt-line);
+  border-radius: calc(var(--opt-r) - 2px);
+  background: var(--opt-fill);
+  cursor: pointer;
+  filter: saturate(0.8);
+}
+#panel-settings-dropdown .opt-lang:hover { background: var(--opt-fill-hover); border-color: var(--opt-border); }
+#panel-settings-dropdown .opt-lang.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  filter: none;
+}
+
+/* Farbschemata: klare Kreise (34 px, 1 px Rand, keine Unschärfe) mit Namen darunter */
+#panel-settings-dropdown .opt-swatch-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin: 0 -8px; }
+#panel-settings-dropdown .opt-swatch {
+  min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  padding: 6px 0 5px;
+  border: 1px solid transparent;
+  border-radius: var(--opt-r);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+#panel-settings-dropdown .opt-swatch:hover { background: var(--opt-fill); }
+#panel-settings-dropdown .opt-swatch-dot {
+  position: relative;
+  display: block;
+  width: 34px; height: 34px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--ov, 255 255 255) / 24%);
+}
+#panel-settings-dropdown .opt-swatch-dot--botanical { background: linear-gradient(135deg, #4ade80 0%, #15803d 100%); }
+#panel-settings-dropdown .opt-swatch-dot--aurora    { background: linear-gradient(135deg, #a78bfa 0%, #3b82f6 100%); }
+#panel-settings-dropdown .opt-swatch-dot--daylight  { background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%); border-color: #94a3b8; }
+#panel-settings-dropdown .opt-swatch-dot--vintage   { background: linear-gradient(135deg, #f8edd3 0%, #d39a3c 100%); border-color: #a98d5c; }
+#panel-settings-dropdown .opt-swatch-dot--cyberpunk { background: linear-gradient(135deg, #ff2bd6 0 50%, #00e5ff 50% 100%); }
+#panel-settings-dropdown .opt-swatch-name {
+  max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 11.5px; line-height: 1.25; letter-spacing: -0.005em;
+}
+#panel-settings-dropdown .opt-swatch.is-active .opt-swatch-dot {
+  box-shadow: 0 0 0 2px var(--bg-modal, #0a1222), 0 0 0 4px var(--accent);
+}
+#panel-settings-dropdown .opt-swatch.is-active .opt-swatch-name { color: var(--text-main); font-weight: 600; }
+#panel-settings-dropdown .opt-swatch-check {
+  display: none;
+  position: absolute; right: -5px; bottom: -5px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--text-main);
+  border: 2px solid var(--bg-modal, #0a1222);
+  box-sizing: content-box;
+  stroke: var(--bg-modal, #0a1222);
+}
+#panel-settings-dropdown .opt-swatch.is-active .opt-swatch-check { display: block; }
+
+/* Mehr / Geräte & Sync: zwei gleich gestaltete, ruhige Knöpfe */
+#panel-settings-dropdown .opt-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#panel-settings-dropdown .opt-action {
+  min-width: 0; height: 40px; padding: 0 12px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid var(--opt-border);
+  border-radius: var(--opt-r);
+  background: var(--opt-fill);
+  color: var(--text-main);
+  font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1;
+  cursor: pointer;
+}
+#panel-settings-dropdown .opt-action:hover { background: var(--opt-fill-hover); border-color: rgb(var(--ov, 255 255 255) / 20%); }
+#panel-settings-dropdown .opt-action-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--text-muted); }
+#panel-settings-dropdown .opt-action-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#panel-settings-dropdown .opt-logout-row { margin-top: 8px; }
+#panel-settings-dropdown .opt-logout-row .opt-action { width: 100%; }
+#panel-settings-dropdown .opt-action--danger,
+#panel-settings-dropdown .opt-action--danger .opt-action-icon { color: var(--opt-danger); }
+#panel-settings-dropdown .opt-action--danger { border-color: color-mix(in srgb, var(--opt-danger) 35%, transparent); }
+
+/* Ruhiges Verhalten: das allgemeine "Hüpfen/Aufhellen" der App-Knöpfe hier abschalten */
+html body #panel-settings-dropdown button:hover,
+html body #app #panel-settings-dropdown button:hover,
+html body #panel-settings-dropdown button:active,
+html body #app #panel-settings-dropdown button:active {
+  transform: none !important;
+  box-shadow: none !important;
+}
+html body #app #panel-settings-dropdown button:hover,
+html body #panel-settings-dropdown button:hover { filter: none; }
+#panel-settings-dropdown :is(.opt-lang, .opt-swatch, .opt-action, .opt-close):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

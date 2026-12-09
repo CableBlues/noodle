@@ -295,41 +295,42 @@
   left: auto !important;
 }
 
-#header-btn-options-container button {
+/* Nur der Optionen-Knopf selbst (direktes Kind), nicht die Knöpfe im Menü darin */
+#header-btn-options-container > button {
   background-color: rgba(168, 85, 247, 0.15) !important;
   border: 1.5px solid rgba(168, 85, 247, 0.5) !important;
   color: #c084fc !important;
   box-shadow: 0 0 12px rgba(168, 85, 247, 0.25) !important;
 }
 
-#header-btn-options-container button:hover {
+#header-btn-options-container > button:hover {
   background-color: rgba(168, 85, 247, 0.28) !important;
   border-color: #a855f7 !important;
   color: #e9d5ff !important;
   box-shadow: 0 0 18px rgba(168, 85, 247, 0.5) !important;
 }
 
-#header-btn-options-container button i,
-#header-btn-options-container button svg,
-#header-btn-options-container button [data-lucide] {
+#header-btn-options-container > button i,
+#header-btn-options-container > button svg,
+#header-btn-options-container > button [data-lucide] {
   color: #c084fc !important;
   stroke: #c084fc !important;
 }
 
-#header-btn-options-container button:hover i,
-#header-btn-options-container button:hover svg,
-#header-btn-options-container button:hover [data-lucide] {
+#header-btn-options-container > button:hover i,
+#header-btn-options-container > button:hover svg,
+#header-btn-options-container > button:hover [data-lucide] {
   color: #e9d5ff !important;
   stroke: #e9d5ff !important;
 }
 
-#header-btn-options-container button span {
+#header-btn-options-container > button span {
   color: #c084fc !important;
   display: inline-block !important;
   font-weight: 700 !important;
 }
 
-#header-btn-options-container button:hover span {
+#header-btn-options-container > button:hover span {
   color: #e9d5ff !important;
 }
 
