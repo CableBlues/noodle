@@ -981,15 +981,12 @@ function setTheme(theme, skipRender = false) {
   }
   try { localStorage.setItem('flowPlannerTheme', theme); } catch(e) {}
 
-  // Update theme swatches active glow ring
+  // Aktives Farbschema markieren (Ring + Häkchen über .is-active, siehe styles-base-2.css)
   if (typeof document !== 'undefined') {
     document.querySelectorAll('[data-theme-swatch]').forEach(el => {
-      const swTheme = el.getAttribute('data-theme-swatch');
-      if (swTheme === theme) {
-        el.classList.add('ring-2', 'ring-white', 'scale-110', 'shadow-lg');
-      } else {
-        el.classList.remove('ring-2', 'ring-white', 'scale-110', 'shadow-lg');
-      }
+      const isActive = el.getAttribute('data-theme-swatch') === theme;
+      el.classList.toggle('is-active', isActive);
+      el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
   }
   if (!skipRender && typeof renderApp === 'function') {
@@ -1036,6 +1033,14 @@ function setLanguage(lang, skipRender = false) {
   try { currentLang = lang; } catch(e) {}
   try { localStorage.setItem('flowPlannerLanguage', lang); } catch(e) {}
   if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = lang;
+  // Aktive Sprache im Optionen-Menü markieren
+  if (typeof document !== 'undefined') {
+    document.querySelectorAll('[data-lang-option]').forEach(el => {
+      const isActive = el.getAttribute('data-lang-option') === lang;
+      el.classList.toggle('is-active', isActive);
+      el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+  }
   if (typeof translateUserTasks === 'function') translateUserTasks(oldLang, lang);
   translateUI();
   const textEl = document.getElementById('minimal-mode-btn-text');
