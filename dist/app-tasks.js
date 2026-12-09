@@ -2541,7 +2541,9 @@ function openRecipeModal() {
 }
 
 /**
- * Nur Handy: Optionen-Menü über den Knopf oben rechts im mobilen Kopfbereich öffnen/schließen.
+ * Nur Handy: Optionen-Panel (Farbschema & Sprache) öffnen/schließen. Erreichbar über den
+ * "Farbschema & Sprache"-Knopf in der Menü-Schublade (nicht mehr über einen eigenen
+ * Kopfzeilen-Knopf, der jetzt die Menü-Schublade selbst öffnet).
  * Das Panel steckt am Desktop im Optionen-Knopf der Desktop-Kopfzeile, die auf dem Handy
  * ausgeblendet ist (display:none). Deshalb wird es auf dem Handy an <body> gehängt und
  * beim Wechsel zurück auf Desktop-Breite wieder an seinen ursprünglichen Platz gesetzt.
@@ -2568,7 +2570,7 @@ function placeSettingsDropdown(mobile) {
 }
 
 function setMobileOptionsExpanded(open) {
-  const btn = document.getElementById('mobile-header-options-btn');
+  const btn = document.getElementById('mobile-menu-theme-lang-btn');
   if (btn) {
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.classList.toggle('is-active', open);

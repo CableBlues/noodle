@@ -95,20 +95,21 @@ describe('Optionen-Menü: aktiver Zustand (setTheme / setLanguage)', () => {
   });
 });
 
-describe('Nur Handy: Optionen-Knopf in der ersten Kopfzeile', () => {
-  it('der Optionen-Knopf steht in #mobile-header-logo (mobile-only) neben dem Logo; kein Tools-Knopf oben', () => {
+describe('Nur Handy: ein Menü-Knopf oben rechts (öffnet Menü-Schublade inkl. Einstellungen)', () => {
+  it('der Menü-Knopf steht in #mobile-header-logo (mobile-only) neben dem Logo; kein Tools- oder Options-Knopf oben', () => {
     const row = doc.getElementById('mobile-header-logo');
     expect(row.classList.contains('mobile-only')).toBe(true);
     expect(row.querySelector('img[alt="Noodle Studio"]')).not.toBeNull();
     expect(row.querySelector('#mobile-header-tools-btn')).toBeNull();
-    const opts = row.querySelector('#mobile-header-options-btn');
-    expect(opts.getAttribute('onclick')).toContain('toggleMobileOptionsMenu(event)');
-    expect(opts.getAttribute('aria-controls')).toBe('panel-settings-dropdown');
+    const menuBtn = row.querySelector('#mobile-header-options-btn');
+    expect(menuBtn.getAttribute('onclick')).toContain('openMobileMenuDrawer(event)');
+    expect(menuBtn.getAttribute('aria-controls')).toBe('mobile-menu-drawer');
+    expect(menuBtn.querySelector('[data-lucide="menu"]')).not.toBeNull();
   });
 
-  it('die untere Navigationsleiste hat Tools direkt nach Planer (5 Tabs)', () => {
+  it('die untere Navigationsleiste hat Tools direkt nach Planer und keinen eigenen Menü-Tab mehr (4 Tabs)', () => {
     const ids = [...doc.querySelectorAll('#mobile-bottom-nav .mobile-nav-item')].map(b => b.id);
-    expect(ids).toEqual(['mob-nav-planer', 'mob-nav-tools', 'mob-nav-focus', 'mob-nav-audio', 'mob-nav-menu']);
+    expect(ids).toEqual(['mob-nav-planer', 'mob-nav-tools', 'mob-nav-focus', 'mob-nav-audio']);
   });
 
   it('Handy-Stile liegen in styles-mobile.css (Desktop blendet den Bereich aus)', () => {
@@ -117,14 +118,41 @@ describe('Nur Handy: Optionen-Knopf in der ersten Kopfzeile', () => {
     expect(css).toContain('.mobile-header-quick-btn');
   });
 
-  it('toggleMobileOptionsMenu öffnet/schließt das Panel und setzt aria-expanded', async () => {
+  it('die Menü-Schublade enthält einen Einstellungen-Abschnitt (Farbschema & Sprache), der das echte Options-Panel öffnet', () => {
+    const drawer = doc.getElementById('mobile-menu-drawer');
+    expect(drawer).not.toBeNull();
+    const themeLangBtn = drawer.querySelector('#mobile-menu-theme-lang-btn');
+    expect(themeLangBtn).not.toBeNull();
+    expect(themeLangBtn.getAttribute('onclick')).toContain('toggleMobileOptionsMenu(event)');
+    expect(themeLangBtn.getAttribute('aria-controls')).toBe('panel-settings-dropdown');
+    expect(drawer.querySelector('[data-i18n="opt_section_theme_lang"]')).not.toBeNull();
+  });
+
+  it('openMobileMenuDrawer/closeMobileMenuDrawer zeigen die Schublade und setzen aria-expanded am Menü-Knopf', async () => {
+    document.body.innerHTML = `
+      <div id="app"><header>${doc.getElementById('mobile-header-logo').outerHTML}</header>
+      ${doc.getElementById('mobile-menu-drawer').outerHTML}</div>`;
+    await import('../utils.js');
+    const drawer = document.getElementById('mobile-menu-drawer');
+    const btn = document.getElementById('mobile-header-options-btn');
+    expect(typeof window.openMobileMenuDrawer).toBe('function');
+    window.openMobileMenuDrawer();
+    expect(drawer.classList.contains('hidden')).toBe(false);
+    expect(btn.getAttribute('aria-expanded')).toBe('true');
+    window.closeMobileMenuDrawer();
+    expect(drawer.classList.contains('hidden')).toBe(true);
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('toggleMobileOptionsMenu öffnet/schließt das Options-Panel und setzt aria-expanded am Farbschema&Sprache-Knopf', async () => {
     document.body.innerHTML = `
       <div id="app"><header>${doc.getElementById('mobile-header-logo').outerHTML}
         <div id="header-btn-options-container">${doc.getElementById('panel-settings-dropdown').outerHTML}</div>
-      </header></div>`;
+      </header>
+      ${doc.getElementById('mobile-menu-drawer').outerHTML}</div>`;
     await import('../app-tasks.js');
     const panel = document.getElementById('panel-settings-dropdown');
-    const btn = document.getElementById('mobile-header-options-btn');
+    const btn = document.getElementById('mobile-menu-theme-lang-btn');
     expect(typeof window.toggleMobileOptionsMenu).toBe('function');
     window.toggleMobileOptionsMenu({ stopPropagation() {} });
     expect(panel.classList.contains('hidden')).toBe(false);

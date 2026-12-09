@@ -2,7 +2,7 @@
  * @file styles-mobile.css
  * @description
  * Responsive Layout- und Touch-Regeln für Smartphones und kompakte Viewports (`max-width: 768px`).
- * Steuert die 5-Tab-Bottom-Navigation, Bottom-Sheet-Modals und verhindert iOS-Auto-Zooming.
+ * Steuert die 4-Tab-Bottom-Navigation (Menü sitzt oben rechts), Bottom-Sheet-Modals und verhindert iOS-Auto-Zooming.
  */
 
 /* Auf Desktop standardmäßig ausblenden */
@@ -146,7 +146,7 @@
     }
   }
 
-  /* ---------------- 3. FESTE BOTTOM NAVIGATION BAR (DAUMENZONE) ---------------- */
+  /* ---------------- 3. FESTE BOTTOM NAVIGATION BAR (DAUMENZONE, 4 TABS) ---------------- */
   #mobile-bottom-nav {
     display: flex !important;
     position: fixed !important;
@@ -924,9 +924,9 @@
 }
 
 /* ========================================================================== */
-/* NUR HANDY: Tools- und Optionen-Knopf oben rechts in der ersten Kopfzeile    */
-/* (neben dem Logo). Desktop bleibt unverändert, da .mobile-only dort          */
-/* ausgeblendet ist. Untere Navigationsleiste bleibt wie sie ist.              */
+/* NUR HANDY: Menü-Knopf oben rechts in der ersten Kopfzeile (neben dem Logo). */
+/* Öffnet die Menü-Schublade (Sync, Backup, Statistik, Farbschema & Sprache,   */
+/* Pause). Desktop bleibt unverändert, da .mobile-only dort ausgeblendet ist.  */
 /* ========================================================================== */
 .mobile-header-quick { display: none; }
 @media (max-width: 768px) {

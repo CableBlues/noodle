@@ -155,12 +155,12 @@
       <!-- [WORKSPACE ▾] — [AKTUELLE LISTE ▾ / TIMER] — [UNDO] [+]                -->
       <!-- ====================================================================== -->
       <div id="mobile-header-bar" class="mobile-only w-full flex flex-wrap items-center justify-between gap-1.5 select-none relative z-10">
-      <!-- Erste Zeile (nur Handy): Logo links, Tools & Optionen rechts -->
+      <!-- Erste Zeile (nur Handy): Logo links, Menü (inkl. Einstellungen) rechts -->
       <div id="mobile-header-logo" class="mobile-only basis-full flex items-center justify-between select-none" style="min-height:32px;">
         <div class="inline-flex flex-col items-center pointer-events-none"><img src="logo-noodle.png" alt="Noodle Studio" class="h-[28px] w-auto max-w-none object-contain" /><span class="mt-0.5 text-[9px] font-extrabold font-display tracking-[0.3em] text-purple-300 uppercase leading-none">Studio</span></div>
         <div id="mobile-header-quick" class="mobile-header-quick">
-          <button id="mobile-header-options-btn" type="button" onclick="toggleMobileOptionsMenu(event)" class="mobile-header-quick-btn mobile-header-quick-btn--icon" title="Optionen" aria-label="Optionen öffnen" aria-haspopup="true" aria-expanded="false" aria-controls="panel-settings-dropdown" data-i18n-aria-label="opt_open_menu">
-            <i data-lucide="settings" class="mobile-header-quick-icon"></i>
+          <button id="mobile-header-options-btn" type="button" onclick="openMobileMenuDrawer(event)" class="mobile-header-quick-btn mobile-header-quick-btn--icon" title="Menü" aria-label="Menü öffnen" aria-haspopup="true" aria-expanded="false" aria-controls="mobile-menu-drawer" data-i18n-aria-label="opt_open_menu">
+            <i data-lucide="menu" class="mobile-header-quick-icon"></i>
           </button>
         </div>
       </div>
@@ -3510,7 +3510,7 @@
       </div>
     </div>
 
-    <!-- NATIVE MOBILE BOTTOM NAVIGATION BAR (5 TABS) -->
+    <!-- NATIVE MOBILE BOTTOM NAVIGATION BAR (4 TABS, Menü sitzt oben rechts) -->
     <nav id="mobile-bottom-nav">
       <button onclick="switchMobileNavTab('planer')" id="mob-nav-planer" class="mobile-nav-item active">
         <i data-lucide="layout-grid"></i>
@@ -3527,10 +3527,6 @@
       <button onclick="switchMobileNavTab('audio')" id="mob-nav-audio" class="mobile-nav-item">
         <i data-lucide="headphones"></i>
         <span data-i18n="mobile_nav_audio">Audio</span>
-      </button>
-      <button data-action="openMobileMenuDrawer" id="mob-nav-menu" class="mobile-nav-item">
-        <i data-lucide="menu"></i>
-        <span data-i18n="mobile_nav_menu">Menü</span>
       </button>
     </nav>
 
@@ -5387,13 +5383,9 @@
             <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0 text-purple-300"></i>
             <span data-i18n="mobile_stats_report">Statistik / Bericht</span>
           </button>
-          <button data-action="closeMobileMenuDrawer; openSettingsModal" data-action-args='[[],["general"]]' class="p-3 bg-white/[0.04] border border-white/10 rounded-2xl text-left hover:bg-white/[0.08] transition flex items-center gap-2.5 text-xs font-bold text-gray-200">
+          <button id="mobile-menu-theme-lang-btn" type="button" onclick="event.stopPropagation(); closeMobileMenuDrawer(); toggleMobileOptionsMenu(event);" class="p-3 bg-white/[0.04] border border-white/10 rounded-2xl text-left hover:bg-white/[0.08] transition flex items-center gap-2.5 text-xs font-bold text-gray-200" aria-haspopup="true" aria-expanded="false" aria-controls="panel-settings-dropdown">
             <i data-lucide="palette" class="w-4 h-4 shrink-0 text-purple-300"></i>
-            <span data-i18n="mobile_themes">Farbschemas</span>
-          </button>
-          <button data-action="closeMobileMenuDrawer; openSettingsModal" data-action-args='[[],["general"]]' class="p-3 bg-white/[0.04] border border-white/10 rounded-2xl text-left hover:bg-white/[0.08] transition flex items-center gap-2.5 text-xs font-bold text-gray-200">
-            <i data-lucide="globe" class="w-4 h-4 shrink-0 text-blue-400"></i>
-            <span data-i18n="mobile_language">Sprache</span>
+            <span data-i18n="opt_section_theme_lang">Farbschema &amp; Sprache</span>
           </button>
           <button onclick="closeMobileMenuDrawer(); openSafeSpaceModal();" class="p-3 bg-sky-500/15 border border-sky-400/40 rounded-2xl text-left hover:bg-sky-500/25 transition flex items-center gap-2.5 text-xs font-bold text-sky-300">
             <i data-lucide="coffee" class="w-4 h-4 shrink-0 text-sky-300"></i>
