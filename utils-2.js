@@ -375,8 +375,9 @@ if (typeof document !== 'undefined') {
     const settingsEl = document.getElementById('panel-settings-dropdown');
     const settingsContainer = document.getElementById('header-btn-options-container');
     const settingsMobileBtn = document.getElementById('mobile-header-options-btn');
+    const settingsMenuDrawerBtn = document.getElementById('mobile-menu-theme-lang-btn');
     if (settingsEl && !settingsEl.classList.contains('hidden')) {
-      if (!settingsEl.contains(e.target) && (!settingsContainer || !settingsContainer.contains(e.target)) && (!settingsMobileBtn || !settingsMobileBtn.contains(e.target))) {
+      if (!settingsEl.contains(e.target) && (!settingsContainer || !settingsContainer.contains(e.target)) && (!settingsMobileBtn || !settingsMobileBtn.contains(e.target)) && (!settingsMenuDrawerBtn || !settingsMenuDrawerBtn.contains(e.target))) {
         settingsEl.classList.add('hidden');
       }
     }

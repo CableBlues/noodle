@@ -1682,11 +1682,21 @@ function openMobileMenuDrawer() {
     drawer.classList.remove('hidden');
     if (typeof lucide !== 'undefined') lucide.createIcons();
   }
+  const btn = document.getElementById('mobile-header-options-btn');
+  if (btn) {
+    btn.setAttribute('aria-expanded', 'true');
+    btn.classList.add('is-active');
+  }
 }
 
 function closeMobileMenuDrawer() {
   const drawer = document.getElementById('mobile-menu-drawer');
   if (drawer) drawer.classList.add('hidden');
+  const btn = document.getElementById('mobile-header-options-btn');
+  if (btn) {
+    btn.setAttribute('aria-expanded', 'false');
+    btn.classList.remove('is-active');
+  }
 }
 
 function openMobileToolsSheet() {
