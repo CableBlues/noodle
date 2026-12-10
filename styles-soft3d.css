@@ -1,0 +1,46 @@
+/*
+  Soft 3D – weiche Tiefenoptik für die echten Dashboard-Elemente.
+  Additiv (Verlauf, Doppelschatten, Lichtkante, Press-Effekt), keine
+  Struktur- oder Layoutänderung, keine neuen Scripts/Animationen.
+  Zielt auf die tatsächlich sichtbaren Elemente:
+  - main article  (die Spalten-Karten: Haushalt / To-Do / Heute, siehe
+    styles-base-1.css "main article")
+  - #btn-whatnow-dance (der echte "Was nun?"-Knopf im Header)
+*/
+
+main article.column-card-breathing {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.12)) !important;
+  box-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.25) inset !important;
+}
+
+main article.column-card-breathing:hover {
+  box-shadow:
+    0 14px 32px -6px rgba(0, 0, 0, 0.65),
+    0 3px 8px rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.14) inset !important;
+}
+
+#btn-whatnow-dance {
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.12));
+  box-shadow:
+    0 6px 16px rgba(249, 115, 22, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.2) inset;
+}
+
+#btn-whatnow-dance:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow:
+    0 2px 8px rgba(249, 115, 22, 0.25),
+    0 1px 0 rgba(255, 255, 255, 0.25) inset !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #btn-whatnow-dance:active {
+    transform: none;
+  }
+}
