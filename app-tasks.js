@@ -2262,7 +2262,7 @@ function renderMobileCategoryTabs() {
     </button>
   `;
 
-  bar.innerHTML = allListsBtnHtml + tabsHtml + addListBtnHtml;
+  bar.innerHTML = tabsHtml + addListBtnHtml;
   renderLucideIcons(false, bar);
   if (typeof updateMobileHeaderUI === 'function') updateMobileHeaderUI();
 }
