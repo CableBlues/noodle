@@ -8,7 +8,7 @@
  * verlässlich auch ohne bestehende Internetverbindung.
  */
 
-const CACHE_NAME = 'noodle-cache-v1219610500';
+const CACHE_NAME = 'noodle-cache-v1675715394';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
