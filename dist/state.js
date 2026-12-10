@@ -73,13 +73,13 @@ function reorderNotesBeforeTermine(arr) {
 }
 
 // Helper to ensure 'todo' is positioned before 'daily' (Heute)
-function reorderTodoBeforeDaily(arr) {
+function reorderDailyBeforeTodo(arr) {
   if (!Array.isArray(arr)) return arr;
   const dailyIdx = arr.findIndex(([id]) => id === 'daily');
   const todoIdx = arr.findIndex(([id]) => id === 'todo');
-  if (dailyIdx !== -1 && todoIdx !== -1 && todoIdx > dailyIdx) {
-    const [todoItem] = arr.splice(todoIdx, 1);
-    arr.splice(dailyIdx, 0, todoItem);
+  if (dailyIdx !== -1 && todoIdx !== -1 && dailyIdx > todoIdx) {
+    const [dailyItem] = arr.splice(dailyIdx, 1);
+    arr.splice(todoIdx, 0, dailyItem);
   }
   return arr;
 }
@@ -100,16 +100,16 @@ function reorderDoneBeforeOccasionally(arr) {
 function loadCategoriesOrder() {
   try {
     const saved = localStorage.getItem('flowPlannerCategoriesOrder') || localStorage.getItem('flow_categories_order');
-    if (saved) return reorderDoneBeforeOccasionally(reorderTodoBeforeDaily(reorderNotesBeforeTermine(JSON.parse(saved))));
+    if (saved) return reorderDoneBeforeOccasionally(reorderDailyBeforeTodo(reorderNotesBeforeTermine(JSON.parse(saved))));
   } catch (e) {
     console.warn('[State] loadCategoriesOrder warning:', e);
   }
-  
-  // Standard-Layout (To Do vor Heute, Erledigt vor Gelegentlich)
+
+  // Standard-Layout (Heute vor To Do, Erledigt vor Gelegentlich)
   return [
     ['weekly', 'home'],
-    ['todo', 'list-todo'],
     ['daily', 'sun'],
+    ['todo', 'list-todo'],
     ['notes', 'file-text'],
     ['termine', 'calendar'],
     ['done', 'check-circle-2'],
