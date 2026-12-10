@@ -420,8 +420,10 @@
   }
 
   /* ---------------- 6. SPALTEN-NAVIGATION IM PLANER (KATEGORIE-PILLS) ---------------- */
+  /* Auf Wunsch (Jannis, 10.12.2026) komplett ausgeblendet: Listenwechsel läuft jetzt
+     nur noch über den Haushalt/Listen-Button oben im Header (zeigt ohnehin alle Listen). */
   .mobile-category-tabs {
-    display: flex !important;
+    display: none !important;
     width: 100% !important;
     overflow-x: auto !important;
     overflow-y: hidden !important;
